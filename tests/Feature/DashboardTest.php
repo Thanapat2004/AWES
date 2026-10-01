@@ -3,14 +3,19 @@
 use App\Models\User;
 
 test('guests are redirected to the login page', function () {
-    $response = $this->get(route('dashboard'));
-    $response->assertRedirect(route('login'));
+    $this->get(route('dashboard'))->assertRedirect(route('login'));
+    $this->get('/')->assertRedirect(route('login'));
 });
 
-test('authenticated users can visit the dashboard', function () {
+test('users without a role only see the no-access notice', function () {
     $user = User::factory()->create();
-    $this->actingAs($user);
 
-    $response = $this->get(route('dashboard'));
-    $response->assertOk();
+    $this->actingAs($user)->get(route('dashboard'))
+        ->assertInertia(fn ($page) => $page->component('teacher/no-profile'));
+
+    $this->actingAs($user)->get(route('teacher.evaluations.index'))->assertRedirect(route('dashboard'));
 });
+
+test('removed starter kit pages are gone', function (string $uri) {
+    $this->actingAs(User::factory()->create())->get($uri)->assertNotFound();
+})->with(['/settings', '/settings/profile', '/settings/security', '/settings/appearance', '/register']);

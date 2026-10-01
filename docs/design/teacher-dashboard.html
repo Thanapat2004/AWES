@@ -1,0 +1,667 @@
+<!-- ต้นแบบ UI จาก designer — ใช้อ้างอิงหน้าตาเท่านั้น ดูกติกาใน docs/teacher-dashboard.md -->
+<!doctype html>
+<html lang="th">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@100;200;300;400;500;600;700;800;900&amp;family=Sarabun:wght@300;400;500;600;700&amp;display=swap"
+            rel="stylesheet"
+        />
+        <link
+            href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
+            rel="stylesheet"
+        />
+        <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+        <script id="tailwind-config">
+            try {
+                tailwind.config = {
+                    darkMode: 'class',
+                    theme: {
+                        extend: {
+                            colors: {
+                                'on-error-container': '#93000a',
+                                'tertiary-fixed': '#e0e3e5',
+                                'surface-container-lowest': '#ffffff',
+                                'surface-dim': '#d2d9f4',
+                                outline: '#757684',
+                                'primary-container': '#1e40af',
+                                'on-secondary-fixed': '#0d1c2e',
+                                'on-secondary-container': '#57657a',
+                                error: '#ba1a1a',
+                                'on-surface-variant': '#444653',
+                                'surface-container-low': '#f2f3ff',
+                                'inverse-primary': '#b8c4ff',
+                                'secondary-container': '#d5e3fc',
+                                'on-surface': '#131b2e',
+                                'surface-container': '#eaedff',
+                                'primary-fixed-dim': '#b8c4ff',
+                                'error-container': '#ffdad6',
+                                'on-error': '#ffffff',
+                                'on-tertiary-fixed-variant': '#444749',
+                                background: '#faf8ff',
+                                'on-secondary': '#ffffff',
+                                secondary: '#515f74',
+                                'on-primary-fixed-variant': '#173bab',
+                                'inverse-on-surface': '#eef0ff',
+                                'outline-variant': '#c4c5d5',
+                                'on-tertiary': '#ffffff',
+                                'surface-container-high': '#e2e7ff',
+                                'on-background': '#131b2e',
+                                'secondary-fixed-dim': '#b9c7df',
+                                'secondary-fixed': '#d5e3fc',
+                                'surface-tint': '#3755c3',
+                                'primary-fixed': '#dde1ff',
+                                'on-primary-container': '#a8b8ff',
+                                'inverse-surface': '#283044',
+                                'surface-variant': '#dae2fd',
+                                'on-primary-fixed': '#001453',
+                                'tertiary-container': '#484c4e',
+                                'on-tertiary-fixed': '#191c1e',
+                                'on-primary': '#ffffff',
+                                surface: '#faf8ff',
+                                'surface-bright': '#faf8ff',
+                                primary: '#00288e',
+                                'on-secondary-fixed-variant': '#3a485b',
+                                'on-tertiary-container': '#b9bcbe',
+                                tertiary: '#323537',
+                                'tertiary-fixed-dim': '#c4c7c9',
+                            },
+                            borderRadius: {
+                                DEFAULT: '0.125rem',
+                                lg: '0.25rem',
+                                xl: '0.5rem',
+                                full: '0.75rem',
+                            },
+                            spacing: {
+                                gutter: '24px',
+                                sm: '8px',
+                                'container-max': '1440px',
+                                xs: '4px',
+                                base: '4px',
+                                '2xl': '48px',
+                                lg: '24px',
+                                '3xl': '64px',
+                                xl: '32px',
+                                md: '16px',
+                            },
+                            fontFamily: {
+                                'label-sm': ['Be Vietnam Pro', 'Sarabun'],
+                                'label-md': ['Be Vietnam Pro', 'Sarabun'],
+                                'headline-lg': ['Be Vietnam Pro', 'Sarabun'],
+                                'body-md': ['Be Vietnam Pro', 'Sarabun'],
+                                'display-lg': ['Be Vietnam Pro', 'Sarabun'],
+                                'headline-md': ['Be Vietnam Pro', 'Sarabun'],
+                                'body-sm': ['Be Vietnam Pro', 'Sarabun'],
+                                'body-lg': ['Be Vietnam Pro', 'Sarabun'],
+                                'headline-sm': ['Be Vietnam Pro', 'Sarabun'],
+                            },
+                            fontSize: {
+                                'label-sm': [
+                                    '12px',
+                                    { lineHeight: '16px', fontWeight: '600' },
+                                ],
+                                'label-md': [
+                                    '14px',
+                                    {
+                                        lineHeight: '20px',
+                                        letterSpacing: '0.01em',
+                                        fontWeight: '500',
+                                    },
+                                ],
+                                'headline-lg': [
+                                    '28px',
+                                    {
+                                        lineHeight: '36px',
+                                        letterSpacing: '-0.01em',
+                                        fontWeight: '600',
+                                    },
+                                ],
+                                'body-md': [
+                                    '16px',
+                                    { lineHeight: '24px', fontWeight: '400' },
+                                ],
+                                'display-lg': [
+                                    '36px',
+                                    {
+                                        lineHeight: '44px',
+                                        letterSpacing: '-0.02em',
+                                        fontWeight: '700',
+                                    },
+                                ],
+                                'headline-md': [
+                                    '24px',
+                                    { lineHeight: '32px', fontWeight: '600' },
+                                ],
+                                'body-sm': [
+                                    '14px',
+                                    { lineHeight: '20px', fontWeight: '400' },
+                                ],
+                                'body-lg': [
+                                    '18px',
+                                    { lineHeight: '28px', fontWeight: '400' },
+                                ],
+                                'headline-sm': [
+                                    '20px',
+                                    { lineHeight: '28px', fontWeight: '600' },
+                                ],
+                            },
+                        },
+                    },
+                };
+            } catch (_e) {}
+        </script>
+        <meta charset="utf-8" />
+    </head>
+    <body class="text-on-surface overflow-hidden bg-background">
+        <aside
+            id="side-nav"
+            class="bg-surface-container-low border-outline-variant py-lg px-md gap-sm fixed top-0 left-0 z-50 flex h-screen w-[280px] flex-col border-r"
+        >
+            <div class="gap-md px-sm mb-lg flex items-center">
+                <div
+                    class="flex h-10 w-10 items-center justify-center rounded-lg bg-primary"
+                >
+                    <span
+                        class="material-symbols-outlined text-white"
+                        style="font-variation-settings: 'FILL' 1"
+                        >school</span
+                    >
+                </div>
+                <div>
+                    <h1
+                        class="font-headline-md text-headline-md text-on-surface font-bold"
+                    >
+                        Academic Portal
+                    </h1>
+                    <p
+                        class="font-label-sm text-label-sm text-on-surface-variant"
+                    >
+                        Teacher Environment
+                    </p>
+                </div>
+            </div>
+            <nav class="gap-xs flex flex-1 flex-col">
+                <a
+                    href="#"
+                    class="gap-md px-md py-sm flex items-center rounded-lg bg-primary-container font-semibold text-on-primary-container transition-all"
+                    ><span class="material-symbols-outlined">dashboard</span
+                    ><span class="font-label-md text-label-md"
+                        >Dashboard</span
+                    ></a
+                >
+                <a
+                    href="#"
+                    class="gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high flex items-center rounded-lg transition-all"
+                    ><span class="material-symbols-outlined">assignment</span
+                    ><span class="font-label-md text-label-md"
+                        >รายการงาน</span
+                    ></a
+                >
+                <a
+                    href="#"
+                    class="gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high flex items-center rounded-lg transition-all"
+                    ><span class="material-symbols-outlined">fact_check</span
+                    ><span class="font-label-md text-label-md"
+                        >ส่งแบบประเมิน</span
+                    ></a
+                >
+            </nav>
+            <button
+                class="mt-lg py-md gap-sm flex w-full items-center justify-center rounded-lg bg-primary font-semibold text-white transition-transform active:scale-95"
+            >
+                <span class="material-symbols-outlined">add_circle</span
+                ><span>New Evaluation</span>
+            </button>
+            <div
+                class="border-outline-variant pt-md gap-xs mt-auto flex flex-col border-t"
+            >
+                <a
+                    href="#"
+                    class="gap-md px-md py-sm text-on-surface-variant hover:bg-surface-container-high flex items-center rounded-lg transition-all"
+                    ><span class="material-symbols-outlined">settings</span
+                    ><span class="font-label-md text-label-md"
+                        >Settings</span
+                    ></a
+                >
+                <a
+                    href="#"
+                    class="gap-md px-md py-sm text-error flex items-center rounded-lg transition-all hover:bg-error-container"
+                    ><span class="material-symbols-outlined">logout</span
+                    ><span class="font-label-md text-label-md">Logout</span></a
+                >
+            </div>
+        </aside>
+        <main class="ml-[280px] flex h-screen flex-col">
+            <header
+                class="bg-surface px-gutter border-outline-variant sticky top-0 z-40 flex h-16 w-full items-center justify-between border-b"
+            >
+                <div class="gap-md flex items-center">
+                    <h2
+                        class="font-headline-sm text-headline-sm font-bold text-primary"
+                    >
+                        MIS DISS
+                    </h2>
+                </div>
+                <div class="gap-xl flex items-center">
+                    <div class="relative hidden lg:block">
+                        <span
+                            class="material-symbols-outlined text-on-surface-variant absolute top-1/2 left-3 -translate-y-1/2"
+                            >search</span
+                        ><input
+                            type="text"
+                            placeholder="ค้นหารายการงานหรือข้อมูลนักเรียน..."
+                            class="pr-md bg-surface-container-low text-body-sm w-80 rounded-full border-none py-2 pl-10 focus:ring-2 focus:ring-primary"
+                        />
+                    </div>
+                    <div class="gap-md flex items-center">
+                        <button
+                            class="hover:bg-surface-container-low relative flex h-10 w-10 items-center justify-center rounded-full transition-colors"
+                        >
+                            <span class="material-symbols-outlined text-primary"
+                                >notifications</span
+                            ><span
+                                class="bg-error absolute top-2 right-2 h-2 w-2 rounded-full"
+                            ></span>
+                        </button>
+                        <button
+                            class="hover:bg-surface-container-low flex h-10 w-10 items-center justify-center rounded-full transition-colors"
+                        >
+                            <span class="material-symbols-outlined text-primary"
+                                >help</span
+                            >
+                        </button>
+                        <div class="bg-outline-variant mx-2 h-8 w-px"></div>
+                        <div
+                            class="gap-sm flex cursor-pointer items-center transition-opacity hover:opacity-80"
+                        >
+                            <div class="text-right">
+                                <p
+                                    class="font-label-md text-label-md text-on-surface font-bold"
+                                >
+                                    ศรชัย ตั้งใจสอน
+                                </p>
+                                <p
+                                    class="font-label-sm text-label-sm text-on-surface-variant"
+                                >
+                                    ครูประจำชั้น ม.3/1
+                                </p>
+                            </div>
+                            <div
+                                class="border-primary-fixed h-10 w-10 rounded-full border-2 bg-surface-container"
+                            ></div>
+                        </div>
+                    </div>
+                </div>
+            </header>
+            <section class="p-gutter flex-1 overflow-y-auto bg-background">
+                <div class="gap-lg mb-xl grid grid-cols-1 md:grid-cols-3">
+                    <div
+                        class="p-lg border-outline-variant flex flex-col justify-between rounded-xl border bg-white"
+                    >
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p
+                                    class="font-label-md text-label-md tracking-wider text-secondary uppercase"
+                                >
+                                    งานสัปดาห์นี้
+                                </p>
+                                <h3
+                                    class="font-display-lg text-display-lg mt-sm font-bold text-primary"
+                                >
+                                    12
+                                </h3>
+                            </div>
+                            <div
+                                class="bg-opacity-10 flex h-12 w-12 items-center justify-center rounded-full bg-primary-container text-primary"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[32px]"
+                                    >calendar_month</span
+                                >
+                            </div>
+                        </div>
+                        <div class="mt-md gap-xs flex items-center">
+                            <span
+                                class="text-success-600 text-label-sm font-bold"
+                                >+2</span
+                            ><span class="font-label-sm text-on-surface-variant"
+                                >เทียบกับสัปดาห์ก่อน</span
+                            >
+                        </div>
+                    </div>
+                    <div
+                        class="p-lg border-outline-variant flex flex-col justify-between rounded-xl border bg-white"
+                    >
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p
+                                    class="font-label-md text-label-md tracking-wider text-secondary uppercase"
+                                >
+                                    งานเลยกำหนด
+                                </p>
+                                <h3
+                                    class="font-display-lg text-display-lg text-error mt-sm font-bold"
+                                >
+                                    02
+                                </h3>
+                            </div>
+                            <div
+                                class="bg-opacity-30 text-error flex h-12 w-12 items-center justify-center rounded-full bg-error-container"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[32px]"
+                                    >priority_high</span
+                                >
+                            </div>
+                        </div>
+                        <div class="mt-md">
+                            <button
+                                class="font-label-md text-primary hover:underline"
+                            >
+                                คลิกเพื่อจัดการงานค้าง
+                            </button>
+                        </div>
+                    </div>
+                    <div
+                        class="p-lg border-outline-variant flex flex-col justify-between rounded-xl border bg-white"
+                    >
+                        <div class="flex items-start justify-between">
+                            <div>
+                                <p
+                                    class="font-label-md text-label-md tracking-wider text-secondary uppercase"
+                                >
+                                    แบบประเมินที่ต้องส่ง
+                                </p>
+                                <h3
+                                    class="font-display-lg text-display-lg text-on-surface mt-sm font-bold"
+                                >
+                                    08
+                                </h3>
+                            </div>
+                            <div
+                                class="bg-surface-container-highest flex h-12 w-12 items-center justify-center rounded-full text-secondary"
+                            >
+                                <span
+                                    class="material-symbols-outlined text-[32px]"
+                                    >task</span
+                                >
+                            </div>
+                        </div>
+                        <div class="mt-md">
+                            <div
+                                class="h-2 w-full rounded-full bg-surface-container"
+                            >
+                                <div
+                                    class="h-2 w-[65%] rounded-full bg-primary"
+                                ></div>
+                            </div>
+                            <p
+                                class="font-label-sm text-label-sm mt-xs text-on-surface-variant"
+                            >
+                                สำเร็จแล้ว 65%
+                            </p>
+                        </div>
+                    </div>
+                </div>
+                <div
+                    class="border-outline-variant flex flex-col overflow-hidden rounded-xl border bg-white shadow-sm"
+                >
+                    <div
+                        class="px-lg py-md border-outline-variant gap-md flex flex-col justify-between border-b md:flex-row md:items-center"
+                    >
+                        <h4
+                            class="font-headline-sm text-headline-sm text-on-surface"
+                        >
+                            รายการงานคณะครู
+                        </h4>
+                        <div
+                            class="bg-surface-container-low flex rounded-lg p-1"
+                        >
+                            <button
+                                class="px-lg py-sm font-label-md rounded-md bg-white text-primary shadow-sm"
+                            >
+                                งานประจำ (Routine)
+                            </button>
+                            <button
+                                class="px-lg py-sm font-label-md text-on-surface-variant rounded-md"
+                            >
+                                งานที่ได้รับมอบหมาย
+                            </button>
+                            <button
+                                class="px-lg py-sm font-label-md text-on-surface-variant rounded-md"
+                            >
+                                ประวัติงาน
+                            </button>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full border-collapse text-left">
+                            <thead class="bg-surface-container-low">
+                                <tr>
+                                    <th
+                                        class="px-lg py-md font-label-sm text-label-sm text-secondary"
+                                    >
+                                        หัวข้องาน
+                                    </th>
+                                    <th
+                                        class="px-lg py-md font-label-sm text-label-sm text-secondary"
+                                    >
+                                        แหล่งที่มา
+                                    </th>
+                                    <th
+                                        class="px-lg py-md font-label-sm text-label-sm text-secondary"
+                                    >
+                                        วันครบกำหนด
+                                    </th>
+                                    <th
+                                        class="px-lg py-md font-label-sm text-label-sm text-secondary"
+                                    >
+                                        สถานะ
+                                    </th>
+                                    <th
+                                        class="px-lg py-md font-label-sm text-label-sm text-right text-secondary"
+                                    >
+                                        การจัดการ
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-outline-variant divide-y">
+                                <tr>
+                                    <td class="px-lg py-lg">
+                                        <div class="flex flex-col">
+                                            <span class="font-bold"
+                                                >บันทึกการเช็คชื่อเข้าเรียน
+                                                คาบที่ 1-4</span
+                                            ><span
+                                                class="text-body-sm text-on-surface-variant"
+                                                >ประจำวันอังคารที่ 24 ต.ค.</span
+                                            >
+                                        </div>
+                                    </td>
+                                    <td class="px-lg py-lg">
+                                        <span
+                                            class="bg-surface-container-high text-label-sm rounded px-2 py-1"
+                                            >ประจำ</span
+                                        >
+                                    </td>
+                                    <td class="px-lg py-lg text-body-sm">
+                                        วันนี้, 16:30 น.
+                                    </td>
+                                    <td class="px-lg py-lg">
+                                        <span
+                                            class="text-label-sm inline-flex items-center gap-1 rounded-full bg-amber-100 px-3 py-1 text-amber-800"
+                                            ><span
+                                                class="h-1.5 w-1.5 rounded-full bg-amber-500"
+                                            ></span
+                                            >รอดำเนินการ</span
+                                        >
+                                    </td>
+                                    <td class="px-lg py-lg text-right">
+                                        <button
+                                            class="px-md rounded bg-primary py-1.5 text-white"
+                                        >
+                                            อัปเดต
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-lg py-lg">
+                                        <div class="flex flex-col">
+                                            <span class="font-bold"
+                                                >รายงานผลการเรียนกลางภาค
+                                                ปพ.5</span
+                                            ><span
+                                                class="text-body-sm text-on-surface-variant"
+                                                >วิชา คณิตศาสตร์พื้นฐาน
+                                                ม.3</span
+                                            >
+                                        </div>
+                                    </td>
+                                    <td class="px-lg py-lg">
+                                        <span
+                                            class="bg-opacity-10 text-label-sm rounded bg-primary-container px-2 py-1 text-primary"
+                                            >บริหาร</span
+                                        >
+                                    </td>
+                                    <td
+                                        class="px-lg py-lg text-body-sm text-error font-semibold"
+                                    >
+                                        พรุ่งนี้, 12:00 น.
+                                    </td>
+                                    <td class="px-lg py-lg">
+                                        <span
+                                            class="text-error text-label-sm inline-flex items-center gap-1 rounded-full bg-red-100 px-3 py-1"
+                                            ><span
+                                                class="bg-error h-1.5 w-1.5 rounded-full"
+                                            ></span
+                                            >เร่งด่วน</span
+                                        >
+                                    </td>
+                                    <td class="px-lg py-lg text-right">
+                                        <button
+                                            class="px-md rounded bg-primary py-1.5 text-white"
+                                        >
+                                            ส่งงาน
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-lg py-lg">
+                                        <div class="flex flex-col">
+                                            <span class="font-bold"
+                                                >ประเมินพฤติกรรมนักเรียนรายบุคคล
+                                                (SDQ)</span
+                                            ><span
+                                                class="text-body-sm text-on-surface-variant"
+                                                >นักเรียน ม.3/1 (40 คน)</span
+                                            >
+                                        </div>
+                                    </td>
+                                    <td class="px-lg py-lg">
+                                        <span
+                                            class="bg-surface-container-high text-label-sm rounded px-2 py-1"
+                                            >ประจำ</span
+                                        >
+                                    </td>
+                                    <td class="px-lg py-lg text-body-sm">
+                                        27 ต.ค. 2566
+                                    </td>
+                                    <td class="px-lg py-lg">
+                                        <span
+                                            class="text-label-sm inline-flex items-center gap-1 rounded-full bg-blue-100 px-3 py-1 text-blue-700"
+                                            ><span
+                                                class="h-1.5 w-1.5 rounded-full bg-blue-500"
+                                            ></span
+                                            >กำลังดำเนินการ</span
+                                        >
+                                    </td>
+                                    <td class="px-lg py-lg text-right">
+                                        <button
+                                            class="px-md rounded bg-primary py-1.5 text-white"
+                                        >
+                                            อัปเดต
+                                        </button>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td class="px-lg py-lg">
+                                        <div class="flex flex-col">
+                                            <span class="font-bold"
+                                                >จัดเตรียมสื่อการสอน Project
+                                                Based Learning</span
+                                            ><span
+                                                class="text-body-sm text-on-surface-variant"
+                                                >ห้องปฏิบัติการวิทยาศาสตร์</span
+                                            >
+                                        </div>
+                                    </td>
+                                    <td class="px-lg py-lg">
+                                        <span
+                                            class="bg-opacity-10 text-label-sm rounded bg-primary-container px-2 py-1 text-primary"
+                                            >บริหาร</span
+                                        >
+                                    </td>
+                                    <td class="px-lg py-lg text-body-sm">
+                                        30 ต.ค. 2566
+                                    </td>
+                                    <td class="px-lg py-lg">
+                                        <span
+                                            class="text-label-sm inline-flex items-center gap-1 rounded-full bg-green-100 px-3 py-1 text-green-700"
+                                            ><span
+                                                class="h-1.5 w-1.5 rounded-full bg-green-500"
+                                            ></span
+                                            >เสร็จสิ้น</span
+                                        >
+                                    </td>
+                                    <td class="px-lg py-lg text-right">
+                                        <button
+                                            class="px-md border-outline-variant text-on-surface-variant rounded border py-1.5"
+                                        >
+                                            รายละเอียด
+                                        </button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div
+                        class="px-lg py-md bg-surface-container-low border-outline-variant flex items-center justify-between border-t"
+                    >
+                        <span class="text-label-sm text-on-surface-variant"
+                            >แสดง 1-4 จากทั้งหมด 12 รายการ</span
+                        >
+                        <div class="gap-xs flex">
+                            <button
+                                class="border-outline-variant h-8 w-8 rounded border"
+                            >
+                                ‹</button
+                            ><button
+                                class="h-8 w-8 rounded bg-primary text-white"
+                            >
+                                1</button
+                            ><button
+                                class="border-outline-variant h-8 w-8 rounded border"
+                            >
+                                2</button
+                            ><button
+                                class="border-outline-variant h-8 w-8 rounded border"
+                            >
+                                3</button
+                            ><button
+                                class="border-outline-variant h-8 w-8 rounded border"
+                            >
+                                ›
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+        <button
+            class="bottom-lg right-lg fixed z-50 flex h-14 w-14 items-center justify-center rounded-full bg-primary text-white shadow-lg"
+        >
+            <span class="material-symbols-outlined text-3xl">edit_note</span>
+        </button>
+    </body>
+</html>

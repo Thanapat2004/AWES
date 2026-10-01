@@ -1,0 +1,1007 @@
+{
+    "size": "160x160",
+    "format": "webp",
+    "quality": 55,
+    "items": [
+        {
+            "name": "น.ส.มนฤทัย สุจริต",
+            "email": "monruethai@phanphit.ac.th",
+            "web_email": "monruethai@phanphit.ac.th",
+            "file": "monruethai.webp",
+            "bytes": 2144,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-2-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "น.ส.ฝนนภา มหาแก้ว",
+            "email": "phonnapa@phanphit.ac.th",
+            "web_email": "phonnapa@phanphit.ac.th",
+            "file": "phonnapa.webp",
+            "bytes": 1864,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-26-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นายสมพล อัตถะเรือง",
+            "email": "sompon@phanphit.ac.th",
+            "web_email": "sompon@phanphit.ac.th",
+            "file": "sompon.webp",
+            "bytes": 1794,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-339-scaled-e1773731724616-206x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางกัญญารัตน์ รักแม่",
+            "email": "kanyarat@phanphit.ac.th",
+            "web_email": "kanyarat@phanphit.ac.th",
+            "file": "kanyarat.webp",
+            "bytes": 1666,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-323-scaled-e1773731973960-239x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางกานต์รวี อัตถะเรือง",
+            "email": "sonthaya@phanphit.ac.th",
+            "web_email": "sonthaya@phanphit.ac.th",
+            "file": "sonthaya.webp",
+            "bytes": 2100,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-246-scaled-e1773731792992-234x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสุกัลยา ปั้นแจ่ม",
+            "email": "sukanlaya@phanphit.ac.th",
+            "web_email": "sukanlaya@phanphit.ac.th",
+            "file": "sukanlaya.webp",
+            "bytes": 1858,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-271-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางจารวี เธียรคุณนิธี",
+            "email": "jarawee@phanphit.ac.th",
+            "web_email": "jarawee@phanphit.ac.th",
+            "file": "jarawee.webp",
+            "bytes": 1946,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-318-scaled-e1773731043620-227x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางนิสิตา มาทา",
+            "email": "nisita@phanphit.ac.th",
+            "web_email": "nisita@phanphit.ac.th",
+            "file": "nisita.webp",
+            "bytes": 2034,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-33-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นายสิทธิพงษ์ เกตุเสนา",
+            "email": "sitthipong.k@phanphit.ac.th",
+            "web_email": "sittipong.k@phanphit.ac.th",
+            "file": "sitthipong.k.webp",
+            "bytes": 1900,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-160-scaled-e1773731817459-210x300.jpg",
+            "matched_by": "name",
+            "email_differs": true
+        },
+        {
+            "name": "นายปฐมพงษ์ กันทะยศ",
+            "email": "pathompong@phanphit.ac.th",
+            "web_email": "pathompong@phanphit.ac.th",
+            "file": "pathompong.webp",
+            "bytes": 1758,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-297-scaled-e1773731851821-212x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางประภัสสร เมืองมูล",
+            "email": "prapatsorn@phanphit.ac.th",
+            "web_email": "prapatsorn@phanphit.ac.th",
+            "file": "prapatsorn.webp",
+            "bytes": 2012,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-330-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางปรัชณา ยาวิชัย",
+            "email": "prachana@phanphit.ac.th",
+            "web_email": "prachana@phanphit.ac.th",
+            "file": "prachana.webp",
+            "bytes": 2056,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-82-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสาวนิชาภา จันทร์คำอ้าย",
+            "email": "nichapa@phanphit.ac.th",
+            "web_email": "nichapa@phanphit.ac.th",
+            "file": "nichapa.webp",
+            "bytes": 2044,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-386-scaled-e1773731878321-215x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นายวสันต์ ขันทบัว",
+            "email": "wasan@phanphit.ac.th",
+            "web_email": "wasan@phanphit.ac.th",
+            "file": "wasan.webp",
+            "bytes": 2076,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-477-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "น.ส.อรอนงค์ สุริภา",
+            "email": "onanong@phanphit.ac.th",
+            "web_email": "onanong@phanphit.ac.th",
+            "file": "onanong.webp",
+            "bytes": 1976,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-419-scaled-e1773732774344-233x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสินิทธ์ วงศ์ธิดาธร",
+            "email": "sinit@phanphit.ac.th",
+            "web_email": "sinit@phanphit.ac.th",
+            "file": "sinit.webp",
+            "bytes": 1868,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-407-scaled-e1773732747261-238x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางอรัญญา มงคลสิน",
+            "email": "arunya@phanphit.ac.th",
+            "web_email": "arunya@phanphit.ac.th",
+            "file": "arunya.webp",
+            "bytes": 1630,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-391-scaled-e1773732251613-214x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสาวกรทิตา สุขมามอญ",
+            "email": "kornthita@phanphit.ac.th",
+            "web_email": "kornthita@phanphit.ac.th",
+            "file": "kornthita.webp",
+            "bytes": 1716,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-71-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางธนัชชา ขันทบัว",
+            "email": "thanadcha@phanphit.ac.th",
+            "web_email": "thanadcha@phanphit.ac.th",
+            "file": "thanadcha.webp",
+            "bytes": 1858,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-171-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสาววิไลลักษณ์ ใจวงค์",
+            "email": "wilailak@phanphit.ac.th",
+            "web_email": "wilailak@phanphit.ac.th",
+            "file": "wilailak.webp",
+            "bytes": 1846,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-626-scaled-e1773732822974-228x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางอัญคณาพร สัญญา",
+            "email": "angkanaporn@phanphit.ac.th",
+            "web_email": "angkanaporn@phanphit.ac.th",
+            "file": "angkanaporn.webp",
+            "bytes": 1882,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-233-scaled-e1783933089821-230x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นายวิทยา มาทา",
+            "email": "wittaya@phanphit.ac.th",
+            "web_email": "wittaya@phanphit.ac.th",
+            "file": "wittaya.webp",
+            "bytes": 2146,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-470-scaled-e1773732721506-219x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสาวตรีชฎา ประวัง",
+            "email": "treechada@phanphit.ac.th",
+            "web_email": "treechada@phanphit.ac.th",
+            "file": "treechada.webp",
+            "bytes": 2154,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-183-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นายกฤษดา คำมาบุตร",
+            "email": "krisda@phanphit.ac.th",
+            "web_email": "krisda@phanphit.ac.th",
+            "file": "krisda.webp",
+            "bytes": 1904,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-605-scaled-e1773732845114-225x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสุมาลี นันตา",
+            "email": "sumalee@phanphit.ac.th",
+            "web_email": "sumalee@phanphit.ac.th",
+            "file": "sumalee.webp",
+            "bytes": 2034,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-241-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสาววราพร เขื่อนแก้ว",
+            "email": "waraporn@phanphit.ac.th",
+            "web_email": "waraporn@phanphit.ac.th",
+            "file": "waraporn.webp",
+            "bytes": 1770,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-568-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางเปรมกมล ใจตรง",
+            "email": "pramkamon@phanphit.ac.th",
+            "web_email": "pramkamon@phanphit.ac.th",
+            "file": "pramkamon.webp",
+            "bytes": 2198,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-177-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นายศุภโชค แสงทอง",
+            "email": "suppachok@phanphit.ac.th",
+            "web_email": "suppachok@phanphit.ac.th",
+            "file": "suppachok.webp",
+            "bytes": 1552,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/KRUBALL-scaled-e1773804761138-172x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางพัชรกันย์ กุลประภัสสร์",
+            "email": "patcharakan@phanphit.ac.th",
+            "web_email": "patcharakan@phanphit.ac.th",
+            "file": "patcharakan.webp",
+            "bytes": 1794,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-579-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นายปกรณ์กฤช กันทะเลิศ",
+            "email": "pakornkrit@phanphit.ac.th",
+            "web_email": "pakornkrit@phanphit.ac.th",
+            "file": "pakornkrit.webp",
+            "bytes": 1480,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/KRUTOY-scaled-e1773804814302-176x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสาววราภรณ์ แผงผล",
+            "email": "waraporn.pa@phanphit.ac.th",
+            "web_email": "waraporn.pa@phanphit.ac.th",
+            "file": "waraporn.pa.webp",
+            "bytes": 1808,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/PREAW-scaled-e1773804924294-180x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นายศิวกร กานันตา",
+            "email": "sivakorn@phanphit.ac.th",
+            "web_email": "sivakorn@phanphit.ac.th",
+            "file": "sivakorn.webp",
+            "bytes": 1578,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/SIVAKORN-2-e1773804873669-177x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นายสัจจา ทะนันใจ",
+            "email": "sajja@phanphit.ac.th",
+            "web_email": "sajja@phanphit.ac.th",
+            "file": "sajja.webp",
+            "bytes": 1830,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/KruPea-scaled-e1773804896214-191x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นายจิรภัทร ตาบัง",
+            "email": "jiraphat@phanphit.ac.th",
+            "web_email": "jiraphat@phanphit.ac.th",
+            "file": "jiraphat.webp",
+            "bytes": 1586,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/kruMM-scaled-e1773804849608-191x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางชลทิชา ชัยชนะ",
+            "email": "chonthichar@phanphit.ac.th",
+            "web_email": "chonticha@phanphit.ac.th",
+            "file": "chonthichar.webp",
+            "bytes": 1668,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/S__26157060-e1774331746822-215x300.jpg",
+            "matched_by": "name",
+            "email_differs": true
+        },
+        {
+            "name": "นางสาวอภิญญา กันจินะ",
+            "email": "aphinya@phanphit.ac.th",
+            "web_email": "aphinya@phanphit.ac.th",
+            "file": "aphinya.webp",
+            "bytes": 1740,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-147-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางกิ่งกมล ดอกเกี๋ยง",
+            "email": "kingkamol@phanphit.ac.th",
+            "web_email": "kingkamon@phanphit.ac.th",
+            "file": "kingkamol.webp",
+            "bytes": 1910,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-356-scaled-e1773732072937-226x300.jpg",
+            "matched_by": "name",
+            "email_differs": true
+        },
+        {
+            "name": "นางสาวภัททกา ท้าวคำหล่อ",
+            "email": "phatthaka@phanphit.ac.th",
+            "web_email": "benjamaporn@phanphit.ac.th",
+            "file": "phatthaka.webp",
+            "bytes": 1764,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-398-scaled-e1773732144353-228x300.jpg",
+            "matched_by": "name",
+            "email_differs": true
+        },
+        {
+            "name": "นางสาวสิริยากร พุทธโสโภคิน",
+            "email": "siriyakorn@phanphit.ac.th",
+            "web_email": "siriyakorn@phanphit.ac.th",
+            "file": "siriyakorn.webp",
+            "bytes": 2100,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-309-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสาวดารุณี อินชุม",
+            "email": "darunee.in@phanphit.ac.th",
+            "web_email": "darunee.in@phanphit.ac.th",
+            "file": "darunee.in.webp",
+            "bytes": 1830,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ครูดารุณี-อินชุม-199x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสาวจิตติยา ศรีประเสริฐ",
+            "email": "jittiya@phanphit.ac.th",
+            "web_email": "jittiya@phanphit.ac.th",
+            "file": "jittiya.webp",
+            "bytes": 2170,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/S__191209500_0-e1773732099225-237x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางจิราภัค แก้วร่วมวงศ์",
+            "email": "jirapak@phanphit.ac.th",
+            "web_email": "jirapak@phanphit.ac.th",
+            "file": "jirapak.webp",
+            "bytes": 1918,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-166-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสาวนรีกานต์ ธนะสอน",
+            "email": null,
+            "web_email": "nareekarn@phanphit.ac.th",
+            "file": "nareekarn.webp",
+            "bytes": 1654,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-587-200x300.jpg",
+            "matched_by": "name",
+            "email_differs": false
+        },
+        {
+            "name": "นายศราวุธ น้ำสา",
+            "email": "sarawut@phanphit.ac.th",
+            "web_email": "sarawut@phanphit.ac.th",
+            "file": "sarawut.webp",
+            "bytes": 2302,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-595-scaled-e1773732118568-212x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางจิรานุช บุญคง",
+            "email": "jiranut@phanphit.ac.th",
+            "web_email": "jiranut@phanphit.ac.th",
+            "file": "jiranut.webp",
+            "bytes": 1930,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-345-scaled-e1773732168859-250x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสาวพัชชาภรณ์ สุวรรณอาสน์",
+            "email": "phatchaporn@phanphit.ac.th",
+            "web_email": "phatchaporn@phanphit.ac.th",
+            "file": "phatchaporn.webp",
+            "bytes": 1788,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-154-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "น.ส.ปิติมา บูรณ์เจริญ",
+            "email": "pitima@phanphit.ac.th",
+            "web_email": "pitima@phanphit.ac.th",
+            "file": "pitima.webp",
+            "bytes": 1974,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/S__28762122-208x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสาวชนากานต์ ทาก๋อง",
+            "email": "chanakarn@phanphit.ac.th",
+            "web_email": "chanakarn@phanphit.ac.th",
+            "file": "chanakarn.webp",
+            "bytes": 1886,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-371-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางบุศรินทร์ ธรรมากาศ",
+            "email": "busarin@phanphit.ac.th",
+            "web_email": "busarin@phanphit.ac.th",
+            "file": "busarin.webp",
+            "bytes": 2446,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/05/ภาษาไทย-3-200x300.png",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางมาลี เจริญสุข",
+            "email": "malee@phanphit.ac.th",
+            "web_email": "malee@phanphit.ac.th",
+            "file": "malee.webp",
+            "bytes": 2488,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/05/ภาษาไทย-4-200x300.png",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางโชติกา มาลัย",
+            "email": "chotika@phanphit.ac.th",
+            "web_email": "chotika@phanphit.ac.th",
+            "file": "chotika.webp",
+            "bytes": 2418,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/05/ภาษาไทย-1-200x300.png",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสาวสุพัตรา งามสะอาด",
+            "email": null,
+            "web_email": "supattra@phanphit.ac.th",
+            "file": "supattra.webp",
+            "bytes": 3262,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/S__2359308_0-e1773809003738-214x300.jpg",
+            "matched_by": "name",
+            "email_differs": false
+        },
+        {
+            "name": "นางพิสมัย พัฒนากุล",
+            "email": "pissamai@phanphit.ac.th",
+            "web_email": "pissamai@phanphit.ac.th",
+            "file": "pissamai.webp",
+            "bytes": 2542,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/05/ภาษาไทย-2-200x300.png",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางนิภาพร ธรรมธิ",
+            "email": "nipaporn@phanphit.ac.th",
+            "web_email": "nipaporn@phanphit.ac.th",
+            "file": "nipaporn.webp",
+            "bytes": 3070,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/S__2424849_0-e1773843442677-216x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสุวรรณี ใจซื่อ",
+            "email": "suwannee@phanphit.ac.th",
+            "web_email": "suwannee@phanphit.ac.th",
+            "file": "suwannee.webp",
+            "bytes": 3144,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/S__2392068-e1773843467757-214x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางพัชรพร เตชะคณากรณ์",
+            "email": "patcharapohn@phanphit.ac.th",
+            "web_email": "patcharapohn@phanphit.ac.th",
+            "file": "patcharapohn.webp",
+            "bytes": 2350,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/05/ครูพัชรพร-เตชะคณากร-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสิรัญกรณ์ บ่อเงิน",
+            "email": "sirunyakorn@phanphit.ac.th",
+            "web_email": "sirunyakorn@phanphit.ac.th",
+            "file": "sirunyakorn.webp",
+            "bytes": 3290,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/S__2359359-e1773808941269-214x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางกัลยา เตชะ",
+            "email": "kanlaya@phanphit.ac.th",
+            "web_email": "kanlaya@phanphit.ac.th",
+            "file": "kanlaya.webp",
+            "bytes": 3166,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/S__2383882-e1773843499291-227x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นายเมธัส หน่อใหม่",
+            "email": "methus@phanphit.ac.th",
+            "web_email": "methus@phanphit.ac.th",
+            "file": "methus.webp",
+            "bytes": 2880,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/S__82370565-e1773843402344-216x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางกนกพร คณะโจทก์",
+            "email": "kanokporn@phanphit.ac.th",
+            "web_email": "kanokporn@phanphit.ac.th",
+            "file": "kanokporn.webp",
+            "bytes": 3196,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/S__2424848_0-e1773843535676-215x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นายศักดาวุฒิ ดอกกลาง",
+            "email": "sakdawut@phanphit.ac.th",
+            "web_email": "sakdawut@phanphit.ac.th",
+            "file": "sakdawut.webp",
+            "bytes": 1936,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-113-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสาวเสาวภา มณีมูล",
+            "email": "saowapa@phanphit.ac.th",
+            "web_email": "saowapa@phanphit.ac.th",
+            "file": "saowapa.webp",
+            "bytes": 1814,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-304-scaled-e1773733078861-229x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสาวอุบลรัตน์ เมืองมูล",
+            "email": "ubonrat@phanphit.ac.th",
+            "web_email": "ubonrat@phanphit.ac.th",
+            "file": "ubonrat.webp",
+            "bytes": 2130,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-94-scaled-e1773733010376-228x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสาวเมวิกา พุทธิมา",
+            "email": "maveka@phanphit.ac.th",
+            "web_email": "maveka@phanphit.ac.th",
+            "file": "maveka.webp",
+            "bytes": 2068,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-51-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางวรรณนภัส หาญชัยนิตยพันธ์",
+            "email": "wannapat@phanphit.ac.th",
+            "web_email": "wannapat@phanphit.ac.th",
+            "file": "wannapat.webp",
+            "bytes": 2086,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-289-scaled-e1773733052288-234x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "ว่าที่ ร.ต.กฤตยชญ์ ต่อมใจ",
+            "email": "krittayod@phanphit.ac.th",
+            "web_email": "krittayod@phanphit.ac.th",
+            "file": "krittayod.webp",
+            "bytes": 2080,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-20-scaled-e1773733127952-217x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางวิมล สุวรรณา",
+            "email": "wimol@phanphit.ac.th",
+            "web_email": "wimol@phanphit.ac.th",
+            "file": "wimol.webp",
+            "bytes": 1718,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-379-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสาวณัชธดาภรณ์ ตื้อแก้ว",
+            "email": "nuttadaporn@phanphit.ac.th",
+            "web_email": "nuttadaporn@phanphit.ac.th",
+            "file": "nuttadaporn.webp",
+            "bytes": 2042,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-77-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสาวจิราพร วงศ์ชัย",
+            "email": "jiraporn@phanphit.ac.th",
+            "web_email": "jiraporn@phanphit.ac.th",
+            "file": "jiraporn.webp",
+            "bytes": 1692,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-41-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางจันจิรา วงค์จุมปู",
+            "email": null,
+            "web_email": "janjira@phanphit.ac.th",
+            "file": "janjira.webp",
+            "bytes": 1910,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-46-200x300.jpg",
+            "matched_by": "name",
+            "email_differs": false
+        },
+        {
+            "name": "นายพิษณุ ปิงสมปาน",
+            "email": "phitsanu@phanphit.ac.th",
+            "web_email": "phitsanu@phanphit.ac.th",
+            "file": "phitsanu.webp",
+            "bytes": 1734,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-653-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสาวจุฑาทิพย์ ยะวัง",
+            "email": "jutathip@phanphit.ac.th",
+            "web_email": "jutathip@phanphit.ac.th",
+            "file": "jutathip.webp",
+            "bytes": 1924,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-283-scaled-e1773733102874-236x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางดรุณี เตชะตา",
+            "email": "darunee.te@phanphit.ac.th",
+            "web_email": "wadarunee.te@phanphit.ac.th",
+            "file": "darunee.te.webp",
+            "bytes": 1962,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-431-200x300.jpg",
+            "matched_by": "name",
+            "email_differs": true
+        },
+        {
+            "name": "น.ส.สุธิตา หมดทุกข์",
+            "email": "sutita@phanphit.ac.th",
+            "web_email": "sutita@phanphit.ac.th",
+            "file": "sutita.webp",
+            "bytes": 1718,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/S__45629445-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นายกฤชตัชญ์ สุริยนต์",
+            "email": "kittach@phanphit.ac.th",
+            "web_email": "kittach@phanphit.ac.th",
+            "file": "kittach.webp",
+            "bytes": 2196,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-58-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นายกฤษฎางค์ สุขเกษม",
+            "email": "kritsadang@phanphit.ac.th",
+            "web_email": "kritsadang@phanphit.ac.th",
+            "file": "kritsadang.webp",
+            "bytes": 2012,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-201-scaled-e1773731610845-209x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นายสายันต์ กันทะเดช",
+            "email": "sayun@phanphit.ac.th",
+            "web_email": "sayun@phanphit.ac.th",
+            "file": "sayun.webp",
+            "bytes": 2380,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-15-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นายนิชวัฒน์ ยถาธนานุกุล",
+            "email": "nichawat@phanphit.ac.th",
+            "web_email": "nichawat@phanphit.ac.th",
+            "file": "nichawat.webp",
+            "bytes": 1914,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/S__45629459-e1773732944595-228x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "ว่าที่ ร.ต.หญิงรัตติกา อริยะมั่ง",
+            "email": "rattika@phanphit.ac.th",
+            "web_email": "rattika@phanphit.ac.th",
+            "file": "rattika.webp",
+            "bytes": 1758,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-141-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสาวจุฑาเกศ เรืองอาจ",
+            "email": "jutakate@phanphit.ac.th",
+            "web_email": "jutakate@phanphit.ac.th",
+            "file": "jutakate.webp",
+            "bytes": 1870,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/C903BA0C-6BAC-49FA-BFC6-8276D320BB2D-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสาวพิสมัย วังหมื่น",
+            "email": "pitsamai@phanphit.ac.th",
+            "web_email": "pitsamai@phanphit.ac.th",
+            "file": "pitsamai.webp",
+            "bytes": 1890,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-277-scaled-e1773733200281-219x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นายอุเทน บุญตัน",
+            "email": null,
+            "web_email": "uten@phanphit.ac.th",
+            "file": "uten.webp",
+            "bytes": 2048,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-89-scaled-e1773733704598-216x300.jpg",
+            "matched_by": "name",
+            "email_differs": false
+        },
+        {
+            "name": "นายนนทพันธ์ ณ ลำปาง",
+            "email": "nontaphan@phanphit.ac.th",
+            "web_email": "nontaphan@phanphit.ac.th",
+            "file": "nontaphan.webp",
+            "bytes": 2226,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-100-scaled-e1773733723835-227x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสาวสุรัสวดี แก้วเมืองมา",
+            "email": null,
+            "web_email": "suratsawadee@phanphit.ac.th",
+            "file": "suratsawadee.webp",
+            "bytes": 1660,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/S__3973140-200x300.jpg",
+            "matched_by": "name",
+            "email_differs": false
+        },
+        {
+            "name": "นางสาวชมพูนุช ทองน่วม",
+            "email": "chompunuch@phanphit.ac.th",
+            "web_email": "chompunuch@phanphit.ac.th",
+            "file": "chompunuch.webp",
+            "bytes": 1786,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/12812-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นายจิรายุ ธรรมปัญโญ",
+            "email": "jirayu@phanphit.ac.th",
+            "web_email": "jirayu@phanphit.ac.th",
+            "file": "jirayu.webp",
+            "bytes": 1910,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-219-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นายวัชรพงษ์ สมศักดิ์",
+            "email": "watcharapong@phanphit.ac.th",
+            "web_email": "watcharapong@phanphit.ac.th",
+            "file": "watcharapong.webp",
+            "bytes": 1494,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/05/PPK-NEW-2026-2-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางดวงเดือน สมศักดิ์",
+            "email": "doungduean@phanphit.ac.th",
+            "web_email": "doungduean@phanphit.ac.th",
+            "file": "doungduean.webp",
+            "bytes": 1478,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/05/PPK-NEW-2026-1-e1778495264885-265x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นายภานุเบศ ดอนชัย",
+            "email": null,
+            "web_email": "panubas@phanphit.ac.th",
+            "file": "panubas.webp",
+            "bytes": 2372,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/05/KRU-BIW-250x300.jpg",
+            "matched_by": "name",
+            "email_differs": false
+        },
+        {
+            "name": "นายบดินทร์ กองเมือง",
+            "email": "bodin@phanphit.ac.th",
+            "web_email": "bordin@phanphit.ac.th",
+            "file": "bodin.webp",
+            "bytes": 1814,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/05/KRU-BIW2-e1778422482270-213x300.jpg",
+            "matched_by": "name",
+            "email_differs": true
+        },
+        {
+            "name": "นางสาวปาณิสรา แสงจันทร์",
+            "email": "panisara@phanphit.ac.th",
+            "web_email": "panisara@phanphit.ac.th",
+            "file": "panisara.webp",
+            "bytes": 2014,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/05/PPK-NEW-2026-1-225x300.png",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสาวปภาวี พิมพ์อุบล",
+            "email": null,
+            "web_email": "phapawee@phanphit.ac.th",
+            "file": "phapawee.webp",
+            "bytes": 2012,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/05/S__16449592-240x300.jpg",
+            "matched_by": "name",
+            "email_differs": false
+        },
+        {
+            "name": "นายกันต์พล เชื้อเมืองพาน",
+            "email": "kanpon@phanphit.ac.th",
+            "web_email": "kanpon@phanphit.ac.th",
+            "file": "kanpon.webp",
+            "bytes": 1998,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/05/PPK-NEW-2026-3-225x300.png",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสาวจารุณี ทายะ",
+            "email": "jarunee@phanphit.ac.th",
+            "web_email": "jarunee@phanphit.ac.th",
+            "file": "jarunee.webp",
+            "bytes": 3280,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/05/S__15048710_0-e1778578239427-272x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางพิชญาภา วงศ์ไชย",
+            "email": null,
+            "web_email": "pitchayapa@phanphit.ac.th",
+            "file": "pitchayapa.webp",
+            "bytes": 1452,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/07/นางพิชญาภา-วงศ์ไชย-1-e1784516989909-193x300.png",
+            "matched_by": "email(web)",
+            "email_differs": false
+        },
+        {
+            "name": "นายไกร ธรรมากาศ",
+            "email": "krai@phanphit.ac.th",
+            "web_email": "krai@phanphit.ac.th",
+            "file": "krai.webp",
+            "bytes": 2226,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/08/NPF_0322-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางษรวรัศศ์ วงค์อารยกร",
+            "email": "sownvaruth@phanphit.ac.th",
+            "web_email": "sownvaruth@phanphit.ac.th",
+            "file": "sownvaruth.webp",
+            "bytes": 1500,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/P1510226-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางธิดาสวรรค์ แก่นแก้ว",
+            "email": "thidasawan@phanphit.ac.th",
+            "web_email": "thidasawan@phanphit.ac.th",
+            "file": "thidasawan.webp",
+            "bytes": 2128,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-7-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นางสาวกมลวรรณ ธรรมสอน",
+            "email": "kamonwan@phanphit.ac.th",
+            "web_email": "kamonwan@phanphit.ac.th",
+            "file": "kamonwan.webp",
+            "bytes": 1848,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-507-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        },
+        {
+            "name": "นายศุภวัจน์ พรมตัน",
+            "email": "supawat@phanphit.ac.th",
+            "web_email": "supawat@phanphit.ac.th",
+            "file": "supawat.webp",
+            "bytes": 1864,
+            "source": "https://phanphit.ac.th/wp-content/uploads/2026/03/ppk-438-200x300.jpg",
+            "matched_by": "email",
+            "email_differs": false
+        }
+    ]
+}

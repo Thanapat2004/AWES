@@ -1,0 +1,118 @@
+import { Link, usePage } from '@inertiajs/react';
+import { TriangleAlert, UserRoundCog } from 'lucide-react';
+import type { CSSProperties, ReactNode } from 'react';
+import { useState } from 'react';
+import { useTranslation } from 'react-i18next';
+import { LocaleSync } from '@/components/language-switcher';
+import { TeacherSidebar } from '@/components/teacher/teacher-sidebar';
+import { TeacherTopbar } from '@/components/teacher/teacher-topbar';
+import { useCurrentUrl } from '@/hooks/use-current-url';
+import { leave as leaveImpersonation } from '@/routes/admin/impersonate';
+import { displayYear } from '@/i18n';
+import { edit as passwordEdit } from '@/routes/teacher/password';
+import {
+    Sheet,
+    SheetContent,
+    SheetDescription,
+    SheetTitle,
+} from '@/components/ui/sheet';
+
+/**
+ * Sidebar + topbar shell for every teacher page. Always light — dark mode is not designed yet.
+ */
+export default function TeacherLayout({ children }: { children: ReactNode }) {
+    const { t } = useTranslation();
+    const [menuOpen, setMenuOpen] = useState(false);
+    const { props } = usePage();
+    const { isCurrentUrl } = useCurrentUrl();
+    const periodName = (
+        props.currentPeriod as { name: string } | null | undefined
+    )?.name;
+    const mustChangePassword =
+        props.auth.user.must_change_password === true &&
+        !props.auth.impersonator &&
+        !isCurrentUrl(passwordEdit());
+
+    return (
+        <div
+            className="force-light min-h-screen bg-background pt-(--bar-h) text-foreground [color-scheme:light] print:pt-0"
+            style={
+                {
+                    '--bar-h': props.auth.impersonator ? '2.5rem' : '0px',
+                } as CSSProperties
+            }
+        >
+            <LocaleSync />
+            {props.auth.impersonator && (
+                <div className="fixed inset-x-0 top-0 z-[60] flex h-(--bar-h) items-center justify-center gap-3 overflow-hidden bg-amber-400 px-4 text-sm font-medium text-amber-950 print:hidden">
+                    <UserRoundCog className="size-4" />
+                    {t(
+                        'กำลังใช้งานในนาม {{name}} (โดย {{admin}}) — เปลี่ยนรหัสผ่านและส่งแบบประเมินไม่ได้',
+                        {
+                            name: props.auth.user.name,
+                            admin: props.auth.impersonator,
+                        },
+                    )}
+                    <Link
+                        href={leaveImpersonation()}
+                        as="button"
+                        className="rounded-md bg-amber-950 px-3 py-1 text-xs font-semibold text-amber-50 hover:bg-amber-900"
+                    >
+                        {t('กลับเป็นผู้ดูแล')}
+                    </Link>
+                </div>
+            )}
+            <aside className="fixed top-(--bar-h) bottom-0 left-0 z-50 hidden w-[300px] border-r lg:block print:hidden">
+                <TeacherSidebar />
+            </aside>
+
+            <Sheet open={menuOpen} onOpenChange={setMenuOpen}>
+                <SheetContent side="left" className="force-light w-[300px] p-0">
+                    <SheetTitle className="sr-only">{t('เมนู')}</SheetTitle>
+                    <SheetDescription className="sr-only">
+                        {t('เมนูหลักของครู')}
+                    </SheetDescription>
+                    <TeacherSidebar onNavigate={() => setMenuOpen(false)} />
+                </SheetContent>
+            </Sheet>
+
+            <main className="flex min-h-screen flex-col lg:ml-[300px] print:ml-0">
+                <TeacherTopbar
+                    title={periodName ?? props.brand.full}
+                    onMenuClick={() => setMenuOpen(true)}
+                />
+                <section className="flex-1 p-4 lg:p-6">
+                    {mustChangePassword && (
+                        <div className="mb-6 flex flex-col gap-3 rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-900 sm:flex-row sm:items-center sm:justify-between print:hidden">
+                            <span className="flex items-center gap-2">
+                                <TriangleAlert className="size-5 shrink-0" />
+                                {t(
+                                    'บัญชีนี้ยังใช้รหัสผ่านเริ่มต้น กรุณาเปลี่ยนรหัสผ่านเพื่อความปลอดภัย',
+                                )}
+                            </span>
+                            <Link
+                                href={passwordEdit()}
+                                className="shrink-0 rounded-lg bg-amber-600 px-4 py-2 text-center font-medium text-white hover:bg-amber-700"
+                            >
+                                {t('เปลี่ยนรหัสผ่าน')}
+                            </Link>
+                        </div>
+                    )}
+                    {children}
+                </section>
+                <SchoolFooter />
+            </main>
+        </div>
+    );
+}
+
+/** Small school line at the bottom of every signed-in page (the sign-in pages have their own). */
+function SchoolFooter() {
+    const { school } = usePage().props;
+
+    return (
+        <footer className="border-t px-4 py-4 text-center text-xs text-muted-foreground lg:px-6 print:hidden">
+            © {displayYear()} {school.name} {school.address}
+        </footer>
+    );
+}

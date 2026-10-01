@@ -22,4 +22,18 @@ class PasswordUpdateRequest extends FormRequest
             'password' => $this->passwordRules(),
         ];
     }
+
+    /**
+     * @return array<string, string>
+     */
+    public function messages(): array
+    {
+        return [
+            'current_password.required' => __('กรุณากรอกรหัสผ่านปัจจุบัน'),
+            'current_password.current_password' => __('รหัสผ่านปัจจุบันไม่ถูกต้อง'),
+            'password.required' => __('กรุณากรอกรหัสผ่านใหม่'),
+            'password.confirmed' => __('รหัสผ่านใหม่ทั้งสองช่องไม่ตรงกัน'),
+            'password.min' => __('รหัสผ่านใหม่ต้องมีอย่างน้อย :min ตัวอักษร'),
+        ];
+    }
 }

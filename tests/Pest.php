@@ -1,6 +1,9 @@
 <?php
 
+use App\Models\TeacherEvaluation;
+use App\Services\EvaluationFormState;
 use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Support\Facades\Storage;
 use Tests\TestCase;
 
 /*
@@ -15,8 +18,12 @@ use Tests\TestCase;
 */
 
 pest()->extend(TestCase::class)
- // ->use(RefreshDatabase::class)
+    ->use(RefreshDatabase::class)
     ->in('Feature');
+
+// Unit tests need the container for config() but no database
+pest()->extend(TestCase::class)
+    ->in('Unit');
 
 /*
 |--------------------------------------------------------------------------
@@ -44,7 +51,46 @@ expect()->extend('toBeOne', function () {
 |
 */
 
-function something()
+/**
+ * Edit-page state with every self-assessed item filled and all required evidence attached.
+ *
+ * @return array<string, mixed>
+ */
+function completeState(TeacherEvaluation $evaluation): array
 {
-    // ..
+    $evaluation->load(['componentScores', 'period.academicYear', 'teacher']);
+    $state = app(EvaluationFormState::class)->toState($evaluation);
+    $folder = EvaluationFormState::evidenceFolder($evaluation);
+    $file = function (string $name) use ($folder) {
+        Storage::disk('public')->put("{$folder}/{$name}", 'x');
+
+        return [['path' => "{$folder}/{$name}", 'name' => $name, 'size' => 1]];
+    };
+
+    $state['general'] = array_merge($state['general'], [
+        'position_at_eval' => 'ครู',
+        'school_name' => 'โรงเรียนพานพิทยาคม',
+        'grade_levels' => ['ม.4', 'ม.5'],
+        'subjects' => [['name' => 'ไมโครคอนโทรลเลอร์', 'code' => 'ว32287']],
+        'teaching_hours_per_week' => 19,
+    ]);
+
+    foreach ($state['c1']['part1'] as $i => $answer) {
+        $state['c1']['part1'][$i]['self'] = 4;
+        $state['c1']['part1'][$i]['evidence'] = $file("p1-{$i}.pdf");
+    }
+
+    $state['c1']['part2']['challenge_title'] = 'ประเด็นท้าทาย';
+    foreach (array_keys($state['c1']['part2']['items']) as $key) {
+        $state['c1']['part2']['items'][$key]['self'] = 3;
+    }
+    $state['c1']['part2']['achievement'] = ['students_total' => 120, 'students_level3_up' => 90, 'evidence' => $file('pp5.pdf')];
+
+    $state['c2']['self'] = 5;
+
+    foreach ($state['c3']['items'] as $i => $item) {
+        $state['c3']['items'][$i]['self'] = 3;
+    }
+
+    return $state;
 }

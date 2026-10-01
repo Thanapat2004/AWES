@@ -1,0 +1,383 @@
+<!-- ต้นแบบหน้าแบบประเมิน (AWES) — ใช้อ้างอิงหน้าตาเท่านั้น · กติกา/ข้อมูลอยู่ใน docs/evaluation-form.md -->
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>แบบประเมินผลการปฏิบัติงาน — ระบบประเมินภาระงานครูโรงเรียนพานพิทยาคม (mockup)</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { sans: ['Kanit', 'sans-serif'] },
+  colors: {
+    primary: '#00288e', 'primary-container': '#1e40af', 'on-primary-container': '#a8b8ff',
+    background: '#faf8ff', surface: '#faf8ff', 'surface-low': '#f2f3ff', 'surface-mid': '#eaedff', 'surface-high': '#e2e7ff',
+    'on-surface': '#131b2e', 'on-variant': '#444653', secondary: '#515f74', outline: '#c4c5d5',
+    error: '#ba1a1a', 'error-container': '#ffdad6'
+  } } } };
+</script>
+<style>
+  .lvl input { display:none }
+  .lvl label { cursor:pointer }
+  .lvl input:checked + label { background:#00288e; color:#fff; border-color:#00288e }
+  .step-panel { display:none } .step-panel.active { display:block }
+</style>
+</head>
+<body class="bg-background text-on-surface font-sans">
+
+<!-- Sidebar (เหมือน Teacher Dashboard) -->
+<aside class="hidden lg:flex fixed left-0 top-0 h-screen w-[280px] bg-surface-low border-r border-outline flex-col py-6 px-4 gap-2">
+  <div class="flex items-center gap-3 px-2 mb-6">
+    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white text-xl">🎓</div>
+    <div><p class="text-base font-bold leading-tight">ระบบประเมินภาระงานครู</p><p class="text-sm font-semibold text-on-variant">โรงเรียนพานพิทยาคม</p></div>
+  </div>
+  <a class="px-4 py-2 rounded-lg text-sm text-on-variant hover:bg-surface-high">Dashboard</a>
+  <a class="px-4 py-2 rounded-lg text-sm bg-primary-container text-on-primary-container font-semibold">แบบประเมินของฉัน</a>
+  <a class="px-4 py-2 rounded-lg text-sm text-on-variant hover:bg-surface-high">ส่ง SAR</a>
+</aside>
+
+<main class="lg:ml-[280px] min-h-screen pb-28">
+  <!-- Topbar -->
+  <header class="h-16 bg-surface border-b border-outline flex items-center justify-between px-6 sticky top-0 z-30">
+    <p class="text-xl font-bold text-primary">ระบบประเมินภาระงานครูโรงเรียนพานพิทยาคม</p>
+    <div class="flex items-center gap-4"><a class="flex items-center gap-2 px-3 py-1.5 rounded-lg border border-outline text-sm text-primary hover:bg-surface-low">📖 คู่มือการประเมิน</a>
+    <div class="text-right"><p class="text-sm font-bold">นายจิรภัทร ตาบัง</p><p class="text-xs text-on-variant">ครู ชำนาญการพิเศษ · เทคโนโลยี</p></div></div>
+  </header>
+
+  <div class="p-6 max-w-[1280px] mx-auto">
+    <!-- Heading -->
+    <div class="bg-white border border-outline rounded-xl p-6 mb-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
+      <div>
+        <p class="text-xs font-semibold text-secondary">แบบประเมินผลการปฏิบัติงานของข้าราชการครูและบุคลากรทางการศึกษา</p>
+        <h1 class="text-2xl font-semibold mt-1">ตำแหน่งครู วิทยฐานะครูชำนาญการพิเศษ</h1>
+        <p class="text-sm text-on-variant mt-1">รอบการประเมิน ครั้งที่ 2 (1 เม.ย. 2569 – 30 ก.ย. 2569)</p>
+      </div>
+      <div class="flex items-center gap-4">
+        <span class="inline-flex items-center gap-1 px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-xs font-semibold"><span class="w-1.5 h-1.5 rounded-full bg-blue-500"></span>กำลังดำเนินการ</span>
+        <div class="text-right"><p class="text-xs text-on-variant">คะแนนประเมินตนเอง</p><p class="text-3xl font-bold text-primary"><span id="grand">0.00</span><span class="text-base text-on-variant"> / 100</span></p></div>
+      </div>
+    </div>
+
+    <div class="grid grid-cols-1 lg:grid-cols-[240px_1fr] gap-6">
+      <!-- Stepper -->
+      <nav class="bg-white border border-outline rounded-xl p-3 h-fit lg:sticky lg:top-20 flex lg:flex-col gap-1 overflow-x-auto" id="stepper"></nav>
+
+      <!-- Panels -->
+      <div>
+        <!-- STEP 1 -->
+        <section class="step-panel" data-step="1">
+          <div class="bg-white border border-outline rounded-xl p-6">
+            <h2 class="text-xl font-semibold mb-1">ส่วนที่ 1 : ข้อมูลของผู้รับการประเมิน</h2>
+            <p class="text-sm text-on-variant mb-6">ข้อมูลดึงจากประวัติครูและรอบก่อน แก้ไขได้ก่อนส่ง</p>
+            <div class="grid md:grid-cols-2 gap-4 text-sm">
+              <label class="flex flex-col gap-1">ชื่อผู้รับการประเมิน<input disabled value="นายจิรภัทร ตาบัง" class="rounded-lg border-outline bg-surface-low px-3 py-2"></label>
+              <label class="flex flex-col gap-1">ตำแหน่ง / วิทยฐานะ<input disabled value="ครู · ชำนาญการพิเศษ (คศ.3)" class="rounded-lg border-outline bg-surface-low px-3 py-2"></label>
+              <label class="flex flex-col gap-1">เงินเดือน (บาท)<input value="39,020" class="rounded-lg border border-outline px-3 py-2"></label>
+              <label class="flex flex-col gap-1">สถานศึกษา / สังกัด<input value="โรงเรียนพานพิทยาคม · สพม.เชียงราย" class="rounded-lg border border-outline px-3 py-2"></label>
+              <div class="md:col-span-2 flex flex-col gap-1">สอนระดับชั้น
+                <div class="flex flex-wrap gap-2">
+                  <span class="px-3 py-1 rounded-full border border-outline">ม.1</span><span class="px-3 py-1 rounded-full border border-outline">ม.2</span><span class="px-3 py-1 rounded-full border border-outline">ม.3</span>
+                  <span class="px-3 py-1 rounded-full bg-primary text-white">ม.4</span><span class="px-3 py-1 rounded-full bg-primary text-white">ม.5</span><span class="px-3 py-1 rounded-full bg-primary text-white">ม.6</span>
+                </div>
+              </div>
+              <div class="md:col-span-2">
+                <p class="mb-1">วิชาที่สอน (ชื่อ + รหัส)</p>
+                <div class="space-y-2">
+                  <div class="flex gap-2"><input value="ไมโครคอนโทรลเลอร์" class="flex-1 rounded-lg border border-outline px-3 py-2"><input value="ว32287" class="w-32 rounded-lg border border-outline px-3 py-2"></div>
+                  <div class="flex gap-2"><input value="กระบวนการเทคโนโลยี 1" class="flex-1 rounded-lg border border-outline px-3 py-2"><input value="ว31291" class="w-32 rounded-lg border border-outline px-3 py-2"></div>
+                  <button class="text-primary text-sm">+ เพิ่มวิชา</button>
+                </div>
+              </div>
+              <label class="flex flex-col gap-1">ชั่วโมงการสอน (ชั่วโมง/สัปดาห์)<input value="19" class="rounded-lg border border-outline px-3 py-2"></label>
+            </div>
+            <h3 class="font-semibold mt-6 mb-2">จำนวนวันลาในรอบการประเมิน <span class="text-on-variant font-normal">(รวม 0 วัน)</span></h3>
+            <div class="overflow-x-auto"><table class="w-full text-sm">
+              <thead class="bg-surface-low text-secondary text-xs"><tr><th class="text-left p-2">ประเภท</th><th class="p-2">ครั้ง</th><th class="p-2">วัน</th></tr></thead>
+              <tbody class="divide-y divide-outline">
+                <tr><td class="p-2">ลาป่วย</td><td class="p-2"><input value="0" class="w-20 rounded border border-outline px-2 py-1 text-center"></td><td class="p-2"><input value="0" class="w-20 rounded border border-outline px-2 py-1 text-center"></td></tr>
+                <tr><td class="p-2">ลากิจ</td><td class="p-2"><input value="0" class="w-20 rounded border border-outline px-2 py-1 text-center"></td><td class="p-2"><input value="0" class="w-20 rounded border border-outline px-2 py-1 text-center"></td></tr>
+                <tr><td class="p-2">ลาอื่น ๆ <input placeholder="ระบุ" class="ml-2 w-32 rounded border border-outline px-2 py-1"></td><td class="p-2"><input value="0" class="w-20 rounded border border-outline px-2 py-1 text-center"></td><td class="p-2"><input value="0" class="w-20 rounded border border-outline px-2 py-1 text-center"></td></tr>
+              </tbody></table></div>
+          </div>
+        </section>
+
+        <!-- STEP 2 -->
+        <section class="step-panel" data-step="2">
+          <div class="bg-white border border-outline rounded-xl p-6 mb-4">
+            <h2 class="text-xl font-semibold">องค์ประกอบที่ 1 ตอนที่ 1 : ระดับความสำเร็จในการพัฒนางานตามมาตรฐานตำแหน่ง</h2>
+            <p class="text-sm text-on-variant mt-1">15 ตัวชี้วัด · ระดับ 1–4 · เต็ม 60 คะแนน · แนบหลักฐานอย่างน้อย 1 ไฟล์ต่อตัวชี้วัด</p>
+            <div class="flex flex-wrap gap-3 mt-4 text-xs">
+              <span class="px-2 py-1 rounded bg-surface-low">1 = ต่ำกว่าที่คาดหวังมาก</span><span class="px-2 py-1 rounded bg-surface-low">2 = ต่ำกว่าที่คาดหวัง</span><span class="px-2 py-1 rounded bg-surface-low">3 = ตามที่คาดหวัง</span><span class="px-2 py-1 rounded bg-surface-low">4 = สูงกว่าที่คาดหวัง</span>
+            </div>
+          </div>
+          <div id="part1"></div>
+        </section>
+
+        <!-- STEP 3 -->
+        <section class="step-panel" data-step="3">
+          <div class="bg-white border border-outline rounded-xl p-6 mb-4">
+            <h2 class="text-xl font-semibold">องค์ประกอบที่ 1 ตอนที่ 2 : ประเด็นท้าทายในการพัฒนาผลลัพธ์การเรียนรู้ของผู้เรียน</h2>
+            <p class="text-sm text-on-variant mt-1">3 รายการ · ฐาน 40 คะแนน → แปลงเป็น 20 คะแนน (× 20 ÷ 40)</p>
+            <label class="flex flex-col gap-1 mt-4 text-sm">ชื่อประเด็นท้าทาย (ตามข้อตกลง PA) <span class="text-error text-xs">* จำเป็น</span>
+              <input value="การพัฒนาทักษะการเขียนโปรแกรมควบคุมไมโครคอนโทรลเลอร์ด้วยการเรียนรู้แบบโครงงาน" class="rounded-lg border border-outline px-3 py-2"></label>
+          </div>
+          <div id="part2"></div>
+
+          <!-- เงื่อนไขโรงเรียน ก -->
+          <div class="bg-white border-2 border-primary/30 rounded-xl p-6 mb-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="font-semibold">ข้อมูลประกอบ ก) ผลสัมฤทธิ์ทางการเรียน <span class="text-xs text-on-variant font-normal">(ประกอบข้อ 2.1 เชิงปริมาณ)</span></h3>
+              <span class="px-3 py-1 rounded-full bg-surface-high text-primary text-xs font-semibold">ค่าเป้าหมายสถานศึกษา: ระดับ 3 ขึ้นไป ร้อยละ 68</span>
+            </div>
+            <div class="grid sm:grid-cols-3 gap-4 mt-4 text-sm">
+              <label class="flex flex-col gap-1">จำนวนนักเรียนทั้งหมด<input id="stTotal" type="number" value="120" class="rounded-lg border border-outline px-3 py-2"></label>
+              <label class="flex flex-col gap-1">นักเรียนระดับ 3 ขึ้นไป<input id="stL3" type="number" value="90" class="rounded-lg border border-outline px-3 py-2"></label>
+              <div class="flex flex-col gap-1">ร้อยละที่ได้<div class="flex items-center gap-2"><span id="stPct" class="text-2xl font-bold text-primary">75.00</span><span id="stBadge" class="px-2 py-1 rounded-full text-xs font-semibold bg-green-100 text-green-700">บรรลุเป้าหมาย</span></div></div>
+            </div>
+            <div class="mt-4 border-2 border-dashed border-outline rounded-lg p-4 text-sm text-on-variant text-center">ลากไฟล์ ปพ.5 / รายงานผลสัมฤทธิ์ มาวาง หรือ <span class="text-primary">เลือกไฟล์</span> <span class="text-error">* ต้องแนบ</span></div>
+          </div>
+
+          <!-- เงื่อนไขโรงเรียน ข -->
+          <div class="bg-white border-2 border-primary/30 rounded-xl p-6">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="font-semibold">ข้อมูลประกอบ ข) ผลงานของครูที่เกิดจากการพัฒนานักเรียนสู่ความเป็นเลิศ <span class="text-xs text-on-variant font-normal">(ประกอบข้อ 2.2 เชิงคุณภาพ)</span></h3>
+              <div class="flex gap-2 text-xs"><span class="px-2 py-1 rounded bg-purple-100 text-purple-700">นานาชาติ 0</span><span class="px-2 py-1 rounded bg-blue-100 text-blue-700">ชาติ 1</span><span class="px-2 py-1 rounded bg-teal-100 text-teal-700">ภาค 1</span></div>
+            </div>
+            <div class="overflow-x-auto mt-4"><table class="w-full text-sm">
+              <thead class="bg-surface-low text-secondary text-xs"><tr><th class="text-left p-2">ชื่อผลงาน / รางวัล</th><th class="text-left p-2">ระดับ</th><th class="text-left p-2">วันที่</th><th class="text-left p-2">นักเรียน</th><th class="text-left p-2">หลักฐาน</th><th></th></tr></thead>
+              <tbody class="divide-y divide-outline">
+                <tr><td class="p-2">เหรียญทอง การแข่งขันหุ่นยนต์ งานศิลปหัตถกรรมนักเรียน</td><td class="p-2"><select class="rounded border-outline text-sm py-1"><option>ผลงานระดับนานาชาติ</option><option selected>ผลงานระดับชาติ</option><option>ผลงานระดับภาค</option></select></td><td class="p-2">10 ธ.ค. 2568</td><td class="p-2">3 คน</td><td class="p-2 text-primary">เกียรติบัตร.pdf</td><td class="p-2 text-error">ลบ</td></tr>
+                <tr><td class="p-2">รองชนะเลิศอันดับ 1 IoT Innovation</td><td class="p-2"><select class="rounded border-outline text-sm py-1"><option>ผลงานระดับนานาชาติ</option><option>ผลงานระดับชาติ</option><option selected>ผลงานระดับภาค</option></select></td><td class="p-2">2 ก.พ. 2569</td><td class="p-2">2 คน</td><td class="p-2"><span class="px-2 py-0.5 rounded bg-error-container text-error text-xs">ต้องแนบ</span></td><td class="p-2 text-error">ลบ</td></tr>
+              </tbody></table></div>
+            <button class="mt-3 text-primary text-sm">+ เพิ่มผลงาน</button>
+          </div>
+        </section>
+
+        <!-- STEP 4 -->
+        <section class="step-panel" data-step="4">
+          <div class="bg-white border border-outline rounded-xl p-6 mb-4">
+            <h2 class="text-xl font-semibold">องค์ประกอบที่ 2 : การมีส่วนร่วมในการพัฒนาการศึกษา</h2>
+            <p class="text-sm text-on-variant mt-1">ความสำเร็จของงานที่ได้รับมอบหมายจากผู้บังคับบัญชา · ระดับ 1–5 × ค่าน้ำหนัก 2 = เต็ม 10 คะแนน</p>
+          </div>
+          <div class="grid md:grid-cols-2 gap-4 mb-4">
+            <div class="bg-white border border-outline rounded-xl p-5 text-sm">
+              <h3 class="font-semibold mb-3">ก) การมาทำงาน – ลา – มาสาย <span class="text-xs text-on-variant font-normal">(08.00 – 16.30 น.)</span></h3>
+              <div class="grid grid-cols-3 gap-3">
+                <div><p class="text-xs text-on-variant">วันลา (จากส่วนที่ 1)</p><p class="text-xl font-bold">0</p></div>
+                <label class="flex flex-col gap-1 text-xs">มาสายหลัง 08.00 น. (ครั้ง)<input value="0" class="rounded border border-outline px-2 py-1"></label>
+                <label class="flex flex-col gap-1 text-xs">กลับก่อน 16.30 น. (ครั้ง)<input value="0" class="rounded border border-outline px-2 py-1"></label>
+              </div>
+            </div>
+            <div class="bg-white border border-outline rounded-xl p-5 text-sm">
+              <h3 class="font-semibold mb-3">ข) ครูเวรประจำวัน (จ–ศ)</h3>
+              <div class="flex flex-wrap gap-2 mb-3"><span class="px-3 py-1 rounded-full bg-primary text-white text-xs">หน้าโรงเรียน</span><span class="px-3 py-1 rounded-full bg-primary text-white text-xs">โรงอาหาร</span><span class="px-3 py-1 rounded-full border border-outline text-xs">หน้าห้องน้ำ</span><span class="px-3 py-1 rounded-full border border-outline text-xs">อื่น ๆ</span></div>
+              <div class="flex gap-1 mb-3 text-xs"><span class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center">จ</span><span class="w-8 h-8 rounded-full border border-outline flex items-center justify-center">อ</span><span class="w-8 h-8 rounded-full bg-primary text-white flex items-center justify-center">พ</span><span class="w-8 h-8 rounded-full border border-outline flex items-center justify-center">พฤ</span><span class="w-8 h-8 rounded-full border border-outline flex items-center justify-center">ศ</span></div>
+              <div class="grid grid-cols-2 gap-3 text-xs">
+                <label class="flex flex-col gap-1">ได้รับมอบหมาย (ครั้ง)<input value="38" class="rounded border border-outline px-2 py-1"></label>
+                <label class="flex flex-col gap-1">ปฏิบัติจริง (ครั้ง)<input value="38" class="rounded border border-outline px-2 py-1"></label>
+              </div>
+              <p class="text-xs text-on-variant mt-2">ปฏิบัติเวร 38/38 = <b class="text-green-700">100%</b></p>
+            </div>
+            <div class="bg-white border border-outline rounded-xl p-5 text-sm md:col-span-2">
+              <h3 class="font-semibold mb-3">ค) การปฏิบัติหน้าที่ที่ได้รับมอบหมาย</h3>
+              <div class="flex flex-wrap gap-3 mb-3 text-xs">
+                <span class="px-3 py-1 rounded-full bg-green-100 text-green-700 font-semibold">✓ หัวหน้างาน 2 งานขึ้นไป (2 งาน)</span>
+                <span class="px-3 py-1 rounded-full bg-surface-low text-on-variant">☐ รองหัวหน้างาน 2 งานขึ้นไป (1 งาน)</span>
+              </div>
+              <table class="w-full text-sm"><thead class="bg-surface-low text-secondary text-xs"><tr><th class="text-left p-2">งาน (จาก sub_tasks)</th><th class="text-left p-2">ตำแหน่ง</th><th class="text-left p-2">คำสั่งแต่งตั้ง</th></tr></thead>
+                <tbody class="divide-y divide-outline">
+                  <tr><td class="p-2">งานเทคโนโลยีสารสนเทศ</td><td class="p-2">หัวหน้างาน</td><td class="p-2 text-primary">คำสั่ง 45-2569.pdf</td></tr>
+                  <tr><td class="p-2">งานประชาสัมพันธ์</td><td class="p-2">หัวหน้างาน</td><td class="p-2 text-primary">คำสั่ง 46-2569.pdf</td></tr>
+                  <tr><td class="p-2">งานทะเบียนวัดผล</td><td class="p-2">รองหัวหน้างาน</td><td class="p-2"><span class="px-2 py-0.5 rounded bg-error-container text-error text-xs">ต้องแนบ</span></td></tr>
+                </tbody></table>
+              <button class="mt-2 text-primary text-sm">+ เพิ่มงาน</button>
+            </div>
+            <div class="bg-white border border-outline rounded-xl p-5 text-sm md:col-span-2">
+              <h3 class="font-semibold mb-3">ง) พัฒนาคุณประโยชน์ให้กับองค์กร</h3>
+              <div class="flex gap-2"><input value="พัฒนาระบบลงเวลาออนไลน์ให้โรงเรียน" class="flex-1 rounded-lg border border-outline px-3 py-2"><span class="px-3 py-2 text-primary">แนบไฟล์</span></div>
+              <button class="mt-2 text-primary text-sm">+ เพิ่มรายการ</button>
+            </div>
+          </div>
+          <div class="bg-white border border-outline rounded-xl p-6">
+            <div class="grid md:grid-cols-[1fr_auto] gap-6 items-end">
+              <label class="flex flex-col gap-1 text-sm">ร้อยละงานที่ได้รับมอบหมายแล้วเสร็จ
+                <input id="c2pct" type="number" value="85" class="w-40 rounded-lg border border-outline px-3 py-2"></label>
+              <div class="text-sm"><p class="text-xs text-on-variant mb-1">ระดับการประเมินตนเอง (ระบบแนะนำ: <b id="c2hint">5</b>)</p><div class="lvl flex gap-1" id="c2lvl"></div></div>
+            </div>
+            <p class="text-sm mt-4">คะแนนที่ได้ = ระดับ × 2 = <b id="c2score" class="text-primary text-lg">10.00</b> / 10 · <span class="text-on-variant">ผู้บังคับบัญชา: —</span></p>
+          </div>
+        </section>
+
+        <!-- STEP 5 -->
+        <section class="step-panel" data-step="5">
+          <div class="bg-white border border-outline rounded-xl p-6">
+            <h2 class="text-xl font-semibold">องค์ประกอบที่ 3 : การปฏิบัติตนในการรักษาวินัย คุณธรรม จริยธรรม และจรรยาบรรณวิชาชีพ</h2>
+            <p class="text-sm text-on-variant mt-1 mb-4">10 รายการ · คะแนน 1–4 · คะแนนประเมิน = คะแนนรวม ÷ 4 (เต็ม 10)</p>
+            <div class="overflow-x-auto"><table class="w-full text-sm">
+              <thead class="bg-surface-low text-secondary text-xs"><tr><th class="p-2 w-8">ที่</th><th class="text-left p-2">รายการประเมิน</th><th class="p-2">ตนเอง (1–4)</th><th class="p-2">ผู้บังคับบัญชา</th></tr></thead>
+              <tbody id="c3" class="divide-y divide-outline"></tbody>
+              <tfoot><tr class="bg-surface-low font-semibold"><td></td><td class="p-2 text-right">คะแนนรวม / แปลงเป็นฐาน 10</td><td class="p-2 text-center"><span id="c3raw">0</span> / 40 → <span id="c3score" class="text-primary">0.00</span></td><td class="p-2 text-center">—</td></tr></tfoot>
+            </table></div>
+          </div>
+        </section>
+
+        <!-- STEP 6 -->
+        <section class="step-panel" data-step="6">
+          <div class="bg-white border border-outline rounded-xl p-6 mb-4">
+            <h2 class="text-xl font-semibold mb-4">ส่วนที่ 2 : สรุปผลการประเมิน</h2>
+            <table class="w-full text-sm">
+              <thead class="bg-surface-low text-secondary text-xs"><tr><th class="text-left p-3">องค์ประกอบการประเมิน</th><th class="p-3">คะแนนเต็ม</th><th class="p-3">ประเมินตนเอง</th><th class="p-3">ผู้บังคับบัญชา</th></tr></thead>
+              <tbody class="divide-y divide-outline">
+                <tr><td class="p-3">องค์ประกอบที่ 1 ประสิทธิภาพและประสิทธิผลการปฏิบัติงานตามมาตรฐานตำแหน่ง<p class="text-xs text-on-variant">ตอนที่ 1 <span id="s1a">0</span>/60 · ตอนที่ 2 <span id="s1b">0</span>/20</p></td><td class="p-3 text-center">80</td><td class="p-3 text-center font-semibold" id="s1">0.00</td><td class="p-3 text-center">—</td></tr>
+                <tr><td class="p-3">องค์ประกอบที่ 2 การมีส่วนร่วมในการพัฒนาการศึกษา</td><td class="p-3 text-center">10</td><td class="p-3 text-center font-semibold" id="s2">0.00</td><td class="p-3 text-center">—</td></tr>
+                <tr><td class="p-3">องค์ประกอบที่ 3 การปฏิบัติตนในการรักษาวินัย คุณธรรม จริยธรรม และจรรยาบรรณวิชาชีพ</td><td class="p-3 text-center">10</td><td class="p-3 text-center font-semibold" id="s3">0.00</td><td class="p-3 text-center">—</td></tr>
+              </tbody>
+              <tfoot><tr class="bg-surface-high font-bold"><td class="p-3">คะแนนรวม</td><td class="p-3 text-center">100</td><td class="p-3 text-center text-primary text-lg" id="sT">0.00</td><td class="p-3 text-center">—</td></tr></tfoot>
+            </table>
+            <p class="mt-3 text-sm">ระดับผลประเมิน (ตนเอง): <b id="sLevel" class="text-primary">—</b> <span class="text-xs text-on-variant">(ดีเด่น ≥90 · ดีมาก 80–89.99 · ดี 70–79.99 · พอใช้ 60–69.99 · ปรับปรุง ≤59.99)</span></p>
+          </div>
+          <div class="bg-white border border-outline rounded-xl p-6">
+            <h2 class="text-xl font-semibold mb-3">ส่วนที่ 3.1 : ผลการประเมินตนเอง</h2>
+            <label class="flex items-start gap-3 text-sm"><input type="checkbox" class="mt-1 rounded border-outline text-primary"> ข้าพเจ้าขอรับรองว่าได้ประเมินตนเองตรงตามความเป็นจริง</label>
+            <p class="text-xs text-on-variant mt-2">เมื่อกด "ส่งแบบประเมิน" ระบบจะบันทึกวันที่ลงนามเป็นวันนี้ และจะแก้ไขไม่ได้จนกว่าผู้บังคับบัญชาส่งกลับ</p>
+          </div>
+        </section>
+      </div>
+    </div>
+  </div>
+
+  <!-- Sticky action bar -->
+  <div class="fixed bottom-0 left-0 lg:left-[280px] right-0 bg-white border-t border-outline px-6 py-3 flex items-center justify-between z-40">
+    <span class="text-xs text-on-variant">บันทึกร่างอัตโนมัติ · ล่าสุด 14:32 น.</span>
+    <div class="flex gap-2">
+      <button id="prev" class="px-4 py-2 rounded-lg border border-outline text-sm">← ย้อนกลับ</button>
+      <button class="px-4 py-2 rounded-lg border border-primary text-primary text-sm">บันทึกร่าง</button>
+      <button id="next" class="px-4 py-2 rounded-lg bg-primary text-white text-sm">ถัดไป →</button>
+    </div>
+  </div>
+</main>
+
+<script>
+/* ---- mock data (ข้อความตามแบบฟอร์ม — ย่อเพื่อ mockup) ---- */
+const P1 = [
+ ['ด้านที่ 1 ด้านการจัดการเรียนรู้',[['1.1','สร้างและหรือพัฒนาหลักสูตร'],['1.2','ออกแบบการจัดการเรียนรู้'],['1.3','จัดกิจกรรมการเรียนรู้'],['1.4','สร้างและหรือพัฒนาสื่อ นวัตกรรม เทคโนโลยี และแหล่งเรียนรู้'],['1.5','วัดและประเมินผลการเรียนรู้'],['1.6','ศึกษา วิเคราะห์ และสังเคราะห์ เพื่อแก้ไขปัญหาหรือพัฒนาการเรียนรู้'],['1.7','จัดบรรยากาศที่ส่งเสริมและพัฒนาผู้เรียน'],['1.8','อบรมและพัฒนาคุณลักษณะที่ดีของผู้เรียน']]],
+ ['ด้านที่ 2 ด้านการส่งเสริมและสนับสนุนการจัดการเรียนรู้',[['2.1','จัดทำข้อมูลสารสนเทศของผู้เรียนและรายวิชา'],['2.2','ดำเนินการตามระบบดูแลช่วยเหลือผู้เรียน'],['2.3','ปฏิบัติงานวิชาการและงานอื่น ๆ ของสถานศึกษา'],['2.4','ประสานความร่วมมือกับผู้ปกครอง ภาคีเครือข่าย และหรือสถานประกอบการ']]],
+ ['ด้านที่ 3 ด้านการพัฒนาตนเองและวิชาชีพ',[['3.1','พัฒนาตนเองอย่างเป็นระบบและต่อเนื่อง'],['3.2','มีส่วนร่วมในการแลกเปลี่ยนเรียนรู้ทางวิชาชีพ'],['3.3','นำความรู้ ความสามารถ ทักษะ ที่ได้จากการพัฒนาตนเองและวิชาชีพมาใช้']]]
+];
+const DESC11 = 'ริเริ่ม พัฒนารายวิชาและหน่วยการเรียนรู้ ให้สอดคล้องกับมาตรฐานการเรียนรู้ และตัวชี้วัดหรือผลการเรียนรู้ตามหลักสูตร บริบทของสถานศึกษา ผู้เรียน และท้องถิ่น … และเป็นแบบอย่างที่ดีในการสร้างและหรือพัฒนาหลักสูตร';
+const P2 = [['method','1. วิธีดำเนินการ',20,'ดำเนินการถูกต้อง ครบถ้วน ตามระยะเวลาในข้อตกลง และสะท้อนระดับการปฏิบัติที่คาดหวังตามตำแหน่งและวิทยฐานะ'],
+            ['quantitative','2.1 ผลลัพธ์เชิงปริมาณ',10,'บรรลุเป้าหมายเชิงปริมาณได้ครบถ้วน ตามข้อตกลง ถูกต้อง เชื่อถือได้'],
+            ['qualitative','2.2 ผลลัพธ์เชิงคุณภาพ',10,'บรรลุเป้าหมายเชิงคุณภาพได้ครบถ้วน ถูกต้อง เชื่อถือได้ และปรากฏผลต่อคุณภาพผู้เรียนตามข้อตกลง']];
+const C3 = ['ยึดมั่นในสถาบันหลักของประเทศ อันได้แก่ ชาติ ศาสนา พระมหากษัตริย์ และการปกครองระบอบประชาธิปไตยอันมีพระมหากษัตริย์ทรงเป็นประมุข','มีความซื่อสัตย์ สุจริต มีจิตสำนึกที่ดี มีความรับผิดชอบต่อหน้าที่และต่อผู้เกี่ยวข้อง ในฐานะข้าราชการครูและบุคลากรทางการศึกษา','มีความกล้าคิด กล้าตัดสินใจ กล้าแสดงออก และกระทำในสิ่งที่ถูกต้อง ชอบธรรม','มีจิตอาสา จิตสาธารณะ มุ่งประโยชน์ส่วนรวม โดยไม่คำนึงถึงประโยชน์ส่วนตนหรือพวกพ้อง','มุ่งผลสัมฤทธิ์ของงาน มุ่งมั่นในการปฏิบัติงานอย่างเต็มกำลังความสามารถ โดยคำนึงถึงคุณภาพการศึกษาเป็นสำคัญ','ปฏิบัติหน้าที่อย่างเป็นธรรมและไม่เลือกปฏิบัติ','ดำรงตนเป็นแบบอย่างที่ดีและรักษาภาพลักษณ์ของข้าราชการครูและบุคลากรทางการศึกษา','เคารพศักดิ์ศรีความเป็นมนุษย์ คำนึงถึงสิทธิเด็ก และยอมรับความแตกต่างของบุคคล','ยึดถือและปฏิบัติตามจรรยาบรรณของวิชาชีพ','มีวินัยและการรักษาวินัย'];
+const STEPS = ['ข้อมูลผู้รับการประเมิน','องค์ประกอบ 1 ตอนที่ 1','องค์ประกอบ 1 ตอนที่ 2','องค์ประกอบที่ 2','องค์ประกอบที่ 3','สรุปและยืนยันส่ง'];
+
+const radios = (name, n, checked) => Array.from({length:n},(_,i)=>`<input type="radio" id="${name}-${i+1}" name="${name}" value="${i+1}" ${checked===i+1?'checked':''}><label for="${name}-${i+1}" title="${(n===5?['ร้อยละ 19.99 ลงมา','ร้อยละ 20.00–39.99','ร้อยละ 40.00–59.99','ร้อยละ 60.00–79.99','ร้อยละ 80.00 ขึ้นไป']:['ต่ำกว่าที่คาดหวังมาก','ต่ำกว่าที่คาดหวัง','ตามที่คาดหวัง','สูงกว่าที่คาดหวัง'])[i]}" class="w-9 h-9 flex items-center justify-center rounded-lg border border-outline text-sm">${i+1}</label>`).join('');
+
+/* Part 1 cards */
+document.getElementById('part1').innerHTML = P1.map(([title,items],gi)=>`
+ <details ${gi===0?'open':''} class="bg-white border border-outline rounded-xl mb-4 group">
+  <summary class="p-5 cursor-pointer flex justify-between items-center"><span class="font-semibold">${title}</span><span class="text-sm text-on-variant">คะแนนด้านนี้ <b class="text-primary" data-group="${gi}">0</b> / ${items.length*4}</span></summary>
+  <div class="px-5 pb-5 space-y-3">${items.map(([c,t],ii)=>`
+   <div class="border border-outline rounded-lg p-4">
+    <div class="flex flex-col md:flex-row md:items-start justify-between gap-3">
+     <div class="flex-1"><p class="font-semibold"><span class="text-primary">${c}</span> ${t}</p>
+      <details class="mt-1"><summary class="text-xs text-primary cursor-pointer">ดูรายละเอียดเกณฑ์ (ระดับที่คาดหวัง)</summary><p class="text-xs text-on-variant mt-1 leading-relaxed">${c==='1.1'?DESC11:'(ข้อความจาก config — ดู docs/evaluation-form.md หัวข้อ 2.1)'}</p></details></div>
+     <div class="flex items-center gap-4"><div><p class="text-xs text-on-variant mb-1">ตนเอง</p><div class="lvl flex gap-1">${radios('p1-'+c,4, gi===0&&ii<3?[4,3,4][ii]:null)}</div></div>
+      <div class="text-center"><p class="text-xs text-on-variant mb-1">ผู้บังคับบัญชา</p><p class="w-9 h-9 flex items-center justify-center text-on-variant">—</p></div></div>
+    </div>
+    <div class="mt-3 flex flex-wrap items-center gap-2 text-xs">${gi===0&&ii<2?'<span class="px-2 py-1 rounded bg-surface-low">📄 แผนการจัดการเรียนรู้_ว32287.pdf · 1.2 MB ✕</span>':'<span class="px-2 py-1 rounded bg-error-container text-error">ต้องแนบหลักฐาน</span>'}<span class="text-primary cursor-pointer">+ แนบไฟล์</span></div>
+   </div>`).join('')}</div>
+ </details>`).join('');
+
+/* Part 2 */
+document.getElementById('part2').innerHTML = P2.map(([k,t,full,d])=>`
+ <div class="bg-white border border-outline rounded-xl p-5 mb-4">
+  <div class="flex flex-col md:flex-row md:items-center justify-between gap-3">
+   <div class="flex-1"><p class="font-semibold">${t} <span class="text-xs text-on-variant font-normal">(${full} คะแนน · ระดับ 4/3/2/1 = ${[1,.75,.5,.25].map(x=>x*full).join(' / ')})</span></p><p class="text-xs text-on-variant mt-1">${d}</p></div>
+   <div class="flex items-center gap-4"><div class="lvl flex gap-1">${radios('p2-'+k,4, {method:4,quantitative:3,qualitative:4}[k])}</div><p class="text-sm w-16 text-right"><b class="text-primary" data-p2="${k}">0</b>/${full}</p></div>
+  </div>
+  <div class="mt-3 text-xs"><span class="text-primary cursor-pointer">+ แนบหลักฐาน</span></div>
+ </div>`).join('') + `<div class="bg-surface-high rounded-xl p-4 mb-4 text-sm flex justify-between"><span>คะแนนรวม <b id="p2raw">0</b> / 40 → แปลงเป็น (× 20 ÷ 40)</span><b class="text-primary text-lg" id="p2score">0.00 / 20</b></div>`;
+
+/* Comp 2 level */
+document.getElementById('c2lvl').innerHTML = radios('c2',5,5);
+/* Comp 3 */
+document.getElementById('c3').innerHTML = C3.map((t,i)=>`<tr><td class="p-2 text-center">${i+1}</td><td class="p-2">${t}</td><td class="p-2"><div class="lvl flex gap-1 justify-center">${radios('c3-'+i,4,4)}</div></td><td class="p-2 text-center text-on-variant">—</td></tr>`).join('');
+
+
+/* ---- คำชี้แจง (ข้อความจาก docs/evaluation-instructions.md — ของจริงมาจาก config) ---- */
+const INSTR = {
+ 1:{t:'ส่วนที่ 1 ข้อมูลของผู้รับการประเมิน',sum:'ตรวจชื่อ ตำแหน่ง เงินเดือน วิชาที่สอน ชั่วโมงสอน และวันลา <b>ในรอบการประเมินนี้</b> ระบบดึงข้อมูลเดิมมาให้แล้ว แก้เฉพาะที่ไม่ตรง',
+    steps:['ตรวจเงินเดือนปัจจุบันและสถานศึกษา','เลือกระดับชั้นที่สอน แล้วเพิ่มวิชาพร้อมรหัสวิชาให้ครบ','กรอกชั่วโมงสอนต่อสัปดาห์','กรอกวันลาแยกประเภท ทั้ง <b>จำนวนครั้ง</b> และ <b>จำนวนวัน</b> (ไม่ได้ลาใส่ 0)'],
+    off:'ส่วนที่ 1 : ข้อมูลของผู้รับการประเมิน เพื่อระบุรายละเอียดต่าง ๆ ที่เกี่ยวข้องกับตัวผู้รับการประเมิน — รอบการประเมิน ชื่อ ตำแหน่ง เงินเดือน สถานศึกษา สังกัด สอนระดับชั้น วิชา/รหัสวิชา ชั่วโมงการสอน จำนวนวันลาในรอบการประเมิน (ลาป่วย ลากิจ ลาอื่น ๆ — จำนวนครั้ง และจำนวนวัน)'},
+ 2:{t:'องค์ประกอบที่ 1 ตอนที่ 1 (60 คะแนน)',sum:'มี <b>15 ตัวชี้วัด</b> ใน 3 ด้าน (การจัดการเรียนรู้ 8 · การส่งเสริมและสนับสนุนฯ 4 · การพัฒนาตนเองและวิชาชีพ 3) เลือกระดับ <b>1–4</b> ต่อข้อ ระดับเท่ากับคะแนน · เต็ม <b>60</b>',
+    steps:['กด “ดูรายละเอียดเกณฑ์” เพื่ออ่านสิ่งที่ครูชำนาญการพิเศษถูกคาดหวัง','เทียบกับงานจริงในรอบนี้ แล้วเลือกระดับ 1–4','แนบหลักฐานอย่างน้อย 1 ไฟล์ต่อตัวชี้วัด'],
+    ex:'ระดับ 3 ทั้ง 15 ข้อ = <b>45 / 60</b> · ระดับ 4 จำนวน 5 ข้อ + ระดับ 3 จำนวน 10 ข้อ = 20 + 30 = <b>50 / 60</b>',
+    off:'การประเมินองค์ประกอบที่ 1 ตอนที่ 1 คะแนนรวม 60 คะแนน มีด้วยกัน 3 ด้าน 15 ตัวชี้วัด … ให้ผู้รับการประเมิน ประเมินตนเอง และให้ผู้บังคับบัญชาประเมิน โดยใช้เครื่องหมาย √ ในช่องระดับ และให้ใส่คะแนนในช่องคะแนน · ระดับ 1 ปฏิบัติได้ต่ำกว่าระดับการปฏิบัติที่คาดหวังมาก (1 คะแนน) · ระดับ 2 ต่ำกว่าที่คาดหวัง (2) · ระดับ 3 ตามที่คาดหวัง (3) · ระดับ 4 สูงกว่าที่คาดหวัง (4) โดยให้นำคะแนนรวมมาเป็นคะแนนระดับความสำเร็จฯ ที่มีฐานเป็นคะแนนเต็ม 60 คะแนน'},
+ 3:{t:'องค์ประกอบที่ 1 ตอนที่ 2 ประเด็นท้าทาย (20 คะแนน)',sum:'ประเมินงานตาม <b>ประเด็นท้าทายในข้อตกลง PA</b> 3 รายการ: วิธีดำเนินการ (20) · เชิงปริมาณ (10) · เชิงคุณภาพ (10) รวมฐาน <b>40</b> แล้วแปลงเป็น <b>20 คะแนน</b>',
+    steps:['พิมพ์ชื่อประเด็นท้าทายให้ตรงกับข้อตกลง PA','เลือกระดับ 3 รายการ และแนบหลักฐาน','กรอกผลสัมฤทธิ์ (ระบบเทียบกับเป้าหมายร้อยละ 68 ให้) — ประกอบข้อ 2.1','เพิ่มผลงานนักเรียนระดับนานาชาติ / ชาติ / ภาค (ถ้ามี) — ประกอบข้อ 2.2'],
+    ex:'ระดับ 4 (20) + ระดับ 3 (7.5) + ระดับ 4 (10) = 37.5 / 40 → 37.5 × 20 ÷ 40 = <b>18.75 / 20</b>',
+    school:'ค่าเป้าหมายของสถานศึกษา: ผลสัมฤทธิ์ทางการเรียนของนักเรียนคุณภาพระดับ 3 ขึ้นไป <b>ร้อยละ 68</b> · ผลงานของครูที่เกิดจากการพัฒนานักเรียนสู่ความเป็นเลิศ: <b>ระดับนานาชาติ · ระดับชาติ · ระดับภาค</b>',
+    off:'การประเมินองค์ประกอบที่ 1 ตอนที่ 2 คะแนนรวม 20 คะแนน ซึ่งมีรายการประเมิน 2 รายการ รายการละ 10 คะแนน … เกณฑ์การให้คะแนนระดับคุณภาพ 4 ระดับ: ระดับ 4 = 10.00 / 20.00 · ระดับ 3 = 7.50 / 15.00 · ระดับ 2 = 5.00 / 10.00 · ระดับ 1 = 2.50 / 5.00 (คะแนนเต็ม 10 / 20) · คะแนนประเมิน = คะแนนรวม × 20 ÷ 40'},
+ 4:{t:'องค์ประกอบที่ 2 การมีส่วนร่วม (10 คะแนน)',sum:'ดูจาก <b>ร้อยละของงานที่ผู้บังคับบัญชามอบหมายแล้วทำเสร็จ</b> เลือกระดับ <b>1–5</b> × ค่าน้ำหนัก 2 · เต็ม <b>10</b>',
+    steps:['กรอกข้อมูลประกอบ 4 หัวข้อ (มาทำงาน-ลา-มาสาย · เวรประจำวัน · หน้าที่ที่ได้รับมอบหมาย · คุณประโยชน์ต่อองค์กร)','กรอกร้อยละงานที่ได้รับมอบหมายแล้วเสร็จ — ระบบแนะนำระดับให้','ตรวจคะแนน (ระดับ × 2)'],
+    ex:'ได้รับมอบหมาย 20 งาน ทำเสร็จ 17 งาน = ร้อยละ 85 → ระดับ 5 → <b>10 / 10</b> · ร้อยละ 65 → ระดับ 4 → <b>8 / 10</b>',
+    school:'การมาทำงาน-ลา-มาสาย (เวลา 08.00–16.30 น.) · ครูเวรประจำวัน (จ–ศ) เช่น หน้าโรงเรียน โรงอาหาร หน้าห้องน้ำ · รับผิดชอบงานในตำแหน่ง<b>หัวหน้างาน 2 งานขึ้นไป</b> / <b>รองหัวหน้างาน 2 งานขึ้นไป</b> · พัฒนาคุณประโยชน์ให้กับองค์กร',
+    off:'การประเมินระดับความสำเร็จการมีส่วนร่วมในการพัฒนาการศึกษา คะแนนรวม 10 คะแนน โดยพิจารณาจากปริมาณงานที่ได้รับมอบหมายจากผู้บังคับบัญชาแล้วเสร็จ · ระดับ 1 ร้อยละ 19.99 ลงมา · ระดับ 2 ร้อยละ 20.00–39.99 · ระดับ 3 ร้อยละ 40.00–59.99 · ระดับ 4 ร้อยละ 60.00–79.99 · ระดับ 5 ร้อยละ 80.00 ขึ้นไป · คะแนนที่ได้ = ระดับการประเมิน × ค่าน้ำหนัก (2)'},
+ 5:{t:'องค์ประกอบที่ 3 วินัย คุณธรรม จริยธรรม (10 คะแนน)',sum:'มี <b>10 ข้อ</b> ให้คะแนน <b>1–4</b> ตามพฤติกรรมจริง ระบบนำคะแนนรวม (เต็ม 40) หาร 4 · เต็ม <b>10</b> · ไม่ต้องแนบหลักฐาน',
+    steps:['อ่านทีละข้อ แล้วเลือกคะแนน 1–4 ให้ครบ 10 ข้อ','ดูคะแนนรวมและคะแนนที่แปลงแล้วท้ายตาราง'],
+    ex:'ได้ 4 จำนวน 6 ข้อ + 3 จำนวน 4 ข้อ = 36 / 40 → 36 ÷ 4 = <b>9.00 / 10</b>',
+    off:'มีรายการประเมิน 10 รายการ โดยพิจารณาจากพฤติกรรมในการปฏิบัติตนในการรักษาวินัย คุณธรรม จริยธรรม และจรรยาบรรณวิชาชีพ · คะแนน 1 ต่ำกว่าระดับที่คาดหวังมาก · 2 ต่ำกว่าที่คาดหวัง · 3 ตามที่คาดหวัง · 4 สูงกว่าที่คาดหวัง · คะแนนประเมิน = คะแนนรวม ÷ 4'},
+ 6:{t:'ส่วนที่ 2 สรุปผล และส่วนที่ 3.1 รับรองตนเอง',sum:'ตรวจคะแนน 3 องค์ประกอบ (80 + 10 + 10 = <b>100</b>) ติ๊กรับรองว่าประเมินตามจริง แล้วกด <b>ส่งแบบประเมิน</b>',
+    steps:['ตรวจว่าทุกขั้นมี ✓ — ถ้ายังไม่ครบ ระบบพาไปยังข้อที่ขาด','ติ๊กรับรองการประเมินตนเอง','กดส่ง — ระบบบันทึกวันที่ลงนามและส่งให้ผู้บังคับบัญชา'],
+    ex:'องค์ประกอบ 1 = 50 + 18.75 = 68.75 · องค์ประกอบ 2 = 10 · องค์ประกอบ 3 = 9 → รวม <b>87.75 = ดีมาก</b>',
+    off:'สำหรับคะแนนองค์ประกอบที่ 1 ให้นำมาจากสรุปคะแนนรวมแบบประเมินองค์ประกอบที่ 1 · องค์ประกอบที่ 2 นำคะแนนจากระดับความสำเร็จการมีส่วนร่วมในการพัฒนาการศึกษา · องค์ประกอบที่ 3 นำคะแนนจากการประเมินการปฏิบัติตนฯ · ผลการประเมินมี 5 ระดับ: ดีเด่น (90.00 ขึ้นไป) ดีมาก (80.00–89.99) ดี (70.00–79.99) พอใช้ ปรับปรุง (59.99 ลงมา) · 3.1 ข้าพเจ้าขอรับรองว่าได้ประเมินตนเองตรงตามความเป็นจริง'}
+};
+function instrPanel(n){const d=INSTR[n];return `
+ <div class="bg-white border border-primary/40 rounded-xl mb-4 overflow-hidden" data-instr="${n}">
+  <div class="flex items-center justify-between px-5 py-3 bg-surface-high">
+   <p class="font-semibold text-primary">ℹ️ คำชี้แจง · ${d.t}</p>
+   <button class="text-xs text-primary" onclick="this.closest('[data-instr]').querySelector('.ib').classList.toggle('hidden'); this.textContent=this.textContent.includes('ย่อ')?'แสดงคำชี้แจง':'เข้าใจแล้ว ย่อคำชี้แจง'">เข้าใจแล้ว ย่อคำชี้แจง</button>
+  </div>
+  <div class="ib px-5 py-4 text-sm space-y-3">
+   <p class="text-base leading-relaxed">${d.sum}</p>
+   <div><p class="text-xs font-semibold text-secondary mb-1">วิธีกรอกในระบบ</p><ol class="list-decimal ml-5 space-y-0.5">${d.steps.map(s=>`<li>${s}</li>`).join('')}</ol></div>
+   ${d.ex?`<div class="bg-surface-low rounded-lg px-4 py-2"><span class="text-xs font-semibold text-secondary">ตัวอย่างการคิดคะแนน</span><p>${d.ex}</p></div>`:''}
+   ${d.school?`<div class="bg-amber-50 border border-amber-200 rounded-lg px-4 py-2"><span class="text-xs font-semibold px-2 py-0.5 rounded bg-amber-200 text-amber-900">เกณฑ์ของสถานศึกษา</span><p class="mt-1">${d.school}</p></div>`:''}
+   <details><summary class="text-xs text-primary cursor-pointer">อ่านคำชี้แจงฉบับเต็มตามแบบประเมิน</summary>
+    <div class="mt-2 border-l-4 border-primary pl-3 text-xs text-on-variant leading-relaxed"><span class="inline-block mb-1 px-2 py-0.5 rounded bg-surface-mid text-primary font-semibold">ข้อความตามแบบประเมินทางราชการ</span><p>${d.off}</p></div></details>
+  </div>
+ </div>`;}
+document.querySelectorAll('.step-panel').forEach(p=>p.insertAdjacentHTML('afterbegin',instrPanel(+p.dataset.step)));
+
+/* scoring (mockup — ของจริงคำนวณที่ server) */
+const val = n => +(document.querySelector(`input[name="${n}"]:checked`)?.value||0);
+function calc(){
+  let p1=0; P1.forEach(([_,items],gi)=>{let g=0; items.forEach(([c])=>g+=val('p1-'+c)); p1+=g; document.querySelector(`[data-group="${gi}"]`).textContent=g;});
+  const map={method:20,quantitative:10,qualitative:10}; let raw=0;
+  Object.entries(map).forEach(([k,f])=>{const s=val('p2-'+k)*f/4; raw+=s; document.querySelector(`[data-p2="${k}"]`).textContent=s;});
+  const p2=raw*20/40; document.getElementById('p2raw').textContent=raw; document.getElementById('p2score').textContent=p2.toFixed(2)+' / 20';
+  const pct=+document.getElementById('c2pct').value; const hint=pct>=80?5:pct>=60?4:pct>=40?3:pct>=20?2:1; document.getElementById('c2hint').textContent=hint;
+  const c2=val('c2')*2; document.getElementById('c2score').textContent=c2.toFixed(2);
+  let c3r=0; C3.forEach((_,i)=>c3r+=val('c3-'+i)); const c3=c3r/4; document.getElementById('c3raw').textContent=c3r; document.getElementById('c3score').textContent=c3.toFixed(2);
+  const c1=p1+p2, T=c1+c2+c3;
+  const set=(id,v)=>document.getElementById(id).textContent=v;
+  set('s1a',p1); set('s1b',p2.toFixed(2)); set('s1',c1.toFixed(2)); set('s2',c2.toFixed(2)); set('s3',c3.toFixed(2)); set('sT',T.toFixed(2)); set('grand',T.toFixed(2));
+  set('sLevel', T>=90?'ดีเด่น':T>=80?'ดีมาก':T>=70?'ดี':T>=60?'พอใช้':'ปรับปรุง');
+  const tot=+document.getElementById('stTotal').value, l3=+document.getElementById('stL3').value, sp=tot?l3/tot*100:0, b=document.getElementById('stBadge');
+  set('stPct',sp.toFixed(2)); b.textContent=sp>=68?'บรรลุเป้าหมาย':'ต่ำกว่าเป้าหมาย'; b.className='px-2 py-1 rounded-full text-xs font-semibold '+(sp>=68?'bg-green-100 text-green-700':'bg-error-container text-error');
+}
+document.addEventListener('change',calc); document.addEventListener('input',calc);
+
+/* stepper */
+let cur=2;
+function go(n){cur=Math.min(6,Math.max(1,n));
+  document.querySelectorAll('.step-panel').forEach(p=>p.classList.toggle('active',+p.dataset.step===cur));
+  document.getElementById('stepper').innerHTML=STEPS.map((s,i)=>`<button onclick="go(${i+1})" class="flex items-center gap-3 px-3 py-2 rounded-lg text-left text-sm whitespace-nowrap ${i+1===cur?'bg-primary-container text-on-primary-container font-semibold':'text-on-variant hover:bg-surface-low'}"><span class="w-6 h-6 shrink-0 rounded-full flex items-center justify-center text-xs ${i<1?'bg-green-600 text-white':i+1===cur?'bg-white text-primary':'border border-outline'}">${i<1?'✓':i+1}</span>${s}${i===1?' <span class="text-xs opacity-80">3/15</span>':''}</button>`).join('');
+  document.getElementById('next').textContent=cur===6?'ส่งแบบประเมิน':'ถัดไป →'; window.scrollTo(0,0);}
+document.getElementById('prev').onclick=()=>go(cur-1); document.getElementById('next').onclick=()=>go(cur+1);
+go(2); calc();
+</script>
+</body>
+</html>

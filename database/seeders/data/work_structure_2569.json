@@ -1,0 +1,593 @@
+{
+    "order_no": "431/2569",
+    "academic_year": "2569",
+    "groups": [
+        {
+            "code": "admin_affairs",
+            "name": "กลุ่มงานอำนวยการ",
+            "sort_order": 1
+        },
+        {
+            "code": "academic",
+            "name": "กลุ่มงานวิชาการ",
+            "sort_order": 2
+        },
+        {
+            "code": "student_affairs",
+            "name": "กลุ่มงานกิจการนักเรียน",
+            "sort_order": 3
+        },
+        {
+            "code": "general_admin",
+            "name": "กลุ่มงานบริหารทั่วไป",
+            "sort_order": 4
+        },
+        {
+            "code": "policy_planning",
+            "name": "กลุ่มงานนโยบายและแผนงาน",
+            "sort_order": 5
+        }
+    ],
+    "sections": [
+        {
+            "group": "admin_affairs",
+            "code": "1",
+            "title": "งานสำนักงานกลุ่มงานอำนวยการ",
+            "parent_code": null,
+            "sort_order": 1
+        },
+        {
+            "group": "admin_affairs",
+            "code": "2",
+            "title": "งานสารบรรณ",
+            "parent_code": null,
+            "sort_order": 2
+        },
+        {
+            "group": "admin_affairs",
+            "code": "3",
+            "title": "งานบุคลากร",
+            "parent_code": null,
+            "sort_order": 3
+        },
+        {
+            "group": "admin_affairs",
+            "code": "3.1",
+            "title": "คณะกรรมการดูแลและประสานงานครูต่างชาติ",
+            "parent_code": "3",
+            "sort_order": 4
+        },
+        {
+            "group": "admin_affairs",
+            "code": "4",
+            "title": "งานการเงินและบัญชี",
+            "parent_code": null,
+            "sort_order": 5
+        },
+        {
+            "group": "admin_affairs",
+            "code": "4.1",
+            "title": "งานการเงิน ระบบจ่ายตรงเงินเดือน",
+            "parent_code": "4",
+            "sort_order": 6
+        },
+        {
+            "group": "admin_affairs",
+            "code": "4.2",
+            "title": "งานการเงิน ระบบบำเหน็จบำนาญและสวัสดิการรักษาพยาบาล",
+            "parent_code": "4",
+            "sort_order": 7
+        },
+        {
+            "group": "admin_affairs",
+            "code": "4.3",
+            "title": "งานการเงิน การรับเงินนอกงบประมาณ",
+            "parent_code": "4",
+            "sort_order": 8
+        },
+        {
+            "group": "admin_affairs",
+            "code": "4.4",
+            "title": "งานการเงิน การจ่ายเงินนอกงบประมาณ",
+            "parent_code": "4",
+            "sort_order": 9
+        },
+        {
+            "group": "admin_affairs",
+            "code": "4.5",
+            "title": "งานการเงิน จ่ายเงินงบประมาณ",
+            "parent_code": "4",
+            "sort_order": 10
+        },
+        {
+            "group": "admin_affairs",
+            "code": "4.6",
+            "title": "งานบัญชี",
+            "parent_code": "4",
+            "sort_order": 11
+        },
+        {
+            "group": "admin_affairs",
+            "code": "5",
+            "title": "งานพัสดุ",
+            "parent_code": null,
+            "sort_order": 12
+        },
+        {
+            "group": "admin_affairs",
+            "code": "6",
+            "title": "งานตรวจสอบภายใน",
+            "parent_code": null,
+            "sort_order": 13
+        },
+        {
+            "group": "admin_affairs",
+            "code": "7",
+            "title": "งานยานพาหนะ",
+            "parent_code": null,
+            "sort_order": 14
+        },
+        {
+            "group": "admin_affairs",
+            "code": "8",
+            "title": "งานศูนย์บริหารการพัฒนาศักยภาพบุคคลเพื่อความเป็นเลิศ HCEC",
+            "parent_code": null,
+            "sort_order": 15
+        },
+        {
+            "group": "admin_affairs",
+            "code": "9",
+            "title": "งานประสานคณะกรรมการสถานศึกษาขั้นพื้นฐานโรงเรียนพานพิทยาคม",
+            "parent_code": null,
+            "sort_order": 16
+        },
+        {
+            "group": "admin_affairs",
+            "code": "10",
+            "title": "งานประสานมูลนิธิพานพิทยาคม และชมรมครูเก่าโรงเรียนพานพิทยาคม",
+            "parent_code": null,
+            "sort_order": 17
+        },
+        {
+            "group": "admin_affairs",
+            "code": "11",
+            "title": "งานสารสนเทศกลุ่มงานอำนวยการ",
+            "parent_code": null,
+            "sort_order": 18
+        },
+        {
+            "group": "admin_affairs",
+            "code": "12",
+            "title": "งานแผนงานและพัสดุกลุ่มงานอำนวยการ",
+            "parent_code": null,
+            "sort_order": 19
+        },
+        {
+            "group": "academic",
+            "code": "1",
+            "title": "งานสำนักงานกลุ่มงานวิชาการ",
+            "parent_code": null,
+            "sort_order": 20
+        },
+        {
+            "group": "academic",
+            "code": "2",
+            "title": "งานกลุ่มสาระการเรียนรู้",
+            "parent_code": null,
+            "sort_order": 21
+        },
+        {
+            "group": "academic",
+            "code": "3",
+            "title": "งานหลักสูตรและจัดการเรียนการสอน",
+            "parent_code": null,
+            "sort_order": 22
+        },
+        {
+            "group": "academic",
+            "code": "4",
+            "title": "งานวัดและประเมินผล",
+            "parent_code": null,
+            "sort_order": 23
+        },
+        {
+            "group": "academic",
+            "code": "5",
+            "title": "งานทะเบียน",
+            "parent_code": null,
+            "sort_order": 24
+        },
+        {
+            "group": "academic",
+            "code": "6",
+            "title": "งานนิเทศการจัดการศึกษา",
+            "parent_code": null,
+            "sort_order": 25
+        },
+        {
+            "group": "academic",
+            "code": "7",
+            "title": "งานรับนักเรียน",
+            "parent_code": null,
+            "sort_order": 26
+        },
+        {
+            "group": "academic",
+            "code": "8",
+            "title": "งานส่งเสริมและพัฒนาความเป็นเลิศของนักเรียน",
+            "parent_code": null,
+            "sort_order": 27
+        },
+        {
+            "group": "academic",
+            "code": "9",
+            "title": "งานวิจัยและพัฒนาคุณภาพการศึกษา",
+            "parent_code": null,
+            "sort_order": 28
+        },
+        {
+            "group": "academic",
+            "code": "10",
+            "title": "งานเรียนรวม",
+            "parent_code": null,
+            "sort_order": 29
+        },
+        {
+            "group": "academic",
+            "code": "11",
+            "title": "งานห้องสมุด",
+            "parent_code": null,
+            "sort_order": 30
+        },
+        {
+            "group": "academic",
+            "code": "12",
+            "title": "งานทวิศึกษาและห้องเรียนอาชีพ",
+            "parent_code": null,
+            "sort_order": 31
+        },
+        {
+            "group": "academic",
+            "code": "13",
+            "title": "งานกิจกรรมพัฒนาผู้เรียน",
+            "parent_code": null,
+            "sort_order": 32
+        },
+        {
+            "group": "academic",
+            "code": "14",
+            "title": "งานขับเคลื่อนกระบวนการ PLC : ชุมชนแห่งการเรียนรู้ทางวิชาชีพสู่สถานศึกษา",
+            "parent_code": null,
+            "sort_order": 33
+        },
+        {
+            "group": "academic",
+            "code": "15",
+            "title": "งานพัฒนาจัดการแหล่งเรียนรู้ของสถานศึกษา",
+            "parent_code": null,
+            "sort_order": 34
+        },
+        {
+            "group": "academic",
+            "code": "16",
+            "title": "งานเครือข่ายการศึกษา",
+            "parent_code": null,
+            "sort_order": 35
+        },
+        {
+            "group": "academic",
+            "code": "18",
+            "title": "งานโครงการสวนพฤษศาสตร์โรงเรียน",
+            "parent_code": null,
+            "sort_order": 36
+        },
+        {
+            "group": "student_affairs",
+            "code": "1",
+            "title": "งานสำนักงาน กลุ่มงานกิจการนักเรียน",
+            "parent_code": null,
+            "sort_order": 37
+        },
+        {
+            "group": "student_affairs",
+            "code": "2",
+            "title": "งานสวัสดิภาพนักเรียน",
+            "parent_code": null,
+            "sort_order": 38
+        },
+        {
+            "group": "student_affairs",
+            "code": "3",
+            "title": "งานระบบดูแลช่วยเหลือนักเรียน",
+            "parent_code": null,
+            "sort_order": 39
+        },
+        {
+            "group": "student_affairs",
+            "code": "4",
+            "title": "งานสถานศึกษาสีขาว ปลอดยาเสพติดและอบายมุข",
+            "parent_code": null,
+            "sort_order": 40
+        },
+        {
+            "group": "student_affairs",
+            "code": "5",
+            "title": "งานพัฒนาวินัยและความประพฤติของนักเรียน",
+            "parent_code": null,
+            "sort_order": 41
+        },
+        {
+            "group": "student_affairs",
+            "code": "5.1",
+            "title": "งานพัฒนาวินัยและความประพฤติของนักเรียน",
+            "parent_code": "5",
+            "sort_order": 42
+        },
+        {
+            "group": "student_affairs",
+            "code": "5.2",
+            "title": "งานหัวหน้าระดับชั้นและครูที่ปรึกษา",
+            "parent_code": "5",
+            "sort_order": 43
+        },
+        {
+            "group": "student_affairs",
+            "code": "6",
+            "title": "งานส่งเสริมคุณธรรมจริยธรรม",
+            "parent_code": null,
+            "sort_order": 44
+        },
+        {
+            "group": "student_affairs",
+            "code": "7",
+            "title": "งานสภานักเรียนและส่งเสริมประชาธิปไตยในโรงเรียน",
+            "parent_code": null,
+            "sort_order": 45
+        },
+        {
+            "group": "student_affairs",
+            "code": "8",
+            "title": "งานเชิดชูเกียรติการส่งเสริมคุณลักษณะอันพึงประสงค์",
+            "parent_code": null,
+            "sort_order": 46
+        },
+        {
+            "group": "student_affairs",
+            "code": "9",
+            "title": "งานกิจกรรมพัฒนาผู้เรียนและส่งเสริมความเป็นเลิศ",
+            "parent_code": null,
+            "sort_order": 47
+        },
+        {
+            "group": "student_affairs",
+            "code": "10",
+            "title": "งานประสานสมาคมโรงเรียนพานพิทยาคม",
+            "parent_code": null,
+            "sort_order": 48
+        },
+        {
+            "group": "general_admin",
+            "code": "1",
+            "title": "งานสำนักงานกลุ่มงานบริหารทั่วไป",
+            "parent_code": null,
+            "sort_order": 49
+        },
+        {
+            "group": "general_admin",
+            "code": "2",
+            "title": "งานสารบรรณ",
+            "parent_code": null,
+            "sort_order": 50
+        },
+        {
+            "group": "general_admin",
+            "code": "3",
+            "title": "งานพัสดุ",
+            "parent_code": null,
+            "sort_order": 51
+        },
+        {
+            "group": "general_admin",
+            "code": "4",
+            "title": "งานแผนงาน",
+            "parent_code": null,
+            "sort_order": 52
+        },
+        {
+            "group": "general_admin",
+            "code": "5",
+            "title": "งานข้อมูลสารสนเทศ",
+            "parent_code": null,
+            "sort_order": 53
+        },
+        {
+            "group": "general_admin",
+            "code": "6",
+            "title": "งานโภชนาการสาธารณูปโภค",
+            "parent_code": null,
+            "sort_order": 54
+        },
+        {
+            "group": "general_admin",
+            "code": "7",
+            "title": "งานอนามัยโรงเรียนและส่งเสริมสุขภาพ",
+            "parent_code": null,
+            "sort_order": 55
+        },
+        {
+            "group": "general_admin",
+            "code": "8",
+            "title": "งานสวัสดิการฌาปนกิจสงเคราะห์",
+            "parent_code": null,
+            "sort_order": 56
+        },
+        {
+            "group": "general_admin",
+            "code": "9",
+            "title": "งานสัมพันธ์ชุมชน และวันสำคัญ",
+            "parent_code": null,
+            "sort_order": 57
+        },
+        {
+            "group": "general_admin",
+            "code": "10",
+            "title": "งานอาคารสถานที่",
+            "parent_code": null,
+            "sort_order": 58
+        },
+        {
+            "group": "general_admin",
+            "code": "11",
+            "title": "งานนักการภารโรง และแม่บ้าน",
+            "parent_code": null,
+            "sort_order": 59
+        },
+        {
+            "group": "general_admin",
+            "code": "12",
+            "title": "งานสถานศึกษาปลอดภัย ป้องกันและบรรเทาสาธารณภัย",
+            "parent_code": null,
+            "sort_order": 60
+        },
+        {
+            "group": "general_admin",
+            "code": "13",
+            "title": "งานปฏิคม",
+            "parent_code": null,
+            "sort_order": 61
+        },
+        {
+            "group": "general_admin",
+            "code": "14",
+            "title": "งานโสตทัศนูปกรณ์",
+            "parent_code": null,
+            "sort_order": 62
+        },
+        {
+            "group": "general_admin",
+            "code": "15",
+            "title": "งานวงโยธวาทิต",
+            "parent_code": null,
+            "sort_order": 63
+        },
+        {
+            "group": "general_admin",
+            "code": "16",
+            "title": "งานโรงเรียนสร้างเสริมสุขภาวะ “พานพาสุข”",
+            "parent_code": null,
+            "sort_order": 64
+        },
+        {
+            "group": "policy_planning",
+            "code": "1",
+            "title": "งานสำนักงานกลุ่มงานนโยบายและแผนงาน",
+            "parent_code": null,
+            "sort_order": 65
+        },
+        {
+            "group": "policy_planning",
+            "code": "2",
+            "title": "งานแผนงานและงบประมาณ",
+            "parent_code": null,
+            "sort_order": 66
+        },
+        {
+            "group": "policy_planning",
+            "code": "3",
+            "title": "งานประกันคุณภาพการจัดการศึกษา",
+            "parent_code": null,
+            "sort_order": 67
+        },
+        {
+            "group": "policy_planning",
+            "code": "4",
+            "title": "งานเทคโนโลยีเพื่อการศึกษา",
+            "parent_code": null,
+            "sort_order": 68
+        },
+        {
+            "group": "policy_planning",
+            "code": "5",
+            "title": "งานโครงการห้องเรียนพิเศษวิทยาศาสตร์-คณิตศาสตร์",
+            "parent_code": null,
+            "sort_order": 69
+        },
+        {
+            "group": "policy_planning",
+            "code": "6",
+            "title": "งานโครงการห้องเรียนวิทยาศาสตร์พลังสิบ",
+            "parent_code": null,
+            "sort_order": 70
+        },
+        {
+            "group": "policy_planning",
+            "code": "7",
+            "title": "งานประชาสัมพันธ์ สื่อสาร และจัดทำวารสารโรงเรียน",
+            "parent_code": null,
+            "sort_order": 71
+        },
+        {
+            "group": "policy_planning",
+            "code": "8",
+            "title": "งานสื่อสารองค์กรและประชาสัมพันธ์ดิจิทัล",
+            "parent_code": null,
+            "sort_order": 72
+        },
+        {
+            "group": "policy_planning",
+            "code": "8.3",
+            "title": "งานระบบ DMC (Data Management Center)",
+            "parent_code": "9",
+            "sort_order": 73
+        },
+        {
+            "group": "policy_planning",
+            "code": "9",
+            "title": "งานระบบข้อมูลสารสนเทศ",
+            "parent_code": null,
+            "sort_order": 74
+        },
+        {
+            "group": "policy_planning",
+            "code": "9.1",
+            "title": "งานสารสนเทศกลุ่มงาน",
+            "parent_code": "9",
+            "sort_order": 75
+        },
+        {
+            "group": "policy_planning",
+            "code": "9.2",
+            "title": "งานสารสนเทศกลุ่มสาระการเรียนรู้",
+            "parent_code": "9",
+            "sort_order": 76
+        },
+        {
+            "group": "policy_planning",
+            "code": "10",
+            "title": "งานควบคุมภายใน",
+            "parent_code": null,
+            "sort_order": 77
+        },
+        {
+            "group": "policy_planning",
+            "code": "11",
+            "title": "งานส่งเสริมความเป็นเลิศด้านศิลปะ ดนตรีและนาฏศิลป์",
+            "parent_code": null,
+            "sort_order": 78
+        },
+        {
+            "group": "policy_planning",
+            "code": "12",
+            "title": "งานศูนย์ส่งเสริมการเรียนรู้ด้านภาษาสู่ความเป็นเลิศ (ภาษาอังกฤษ ภาษาจีน ภาษาญี่ปุ่น)",
+            "parent_code": null,
+            "sort_order": 79
+        },
+        {
+            "group": "policy_planning",
+            "code": "13",
+            "title": "งานส่งเสริมและสนับสนุนการดำเนินงานตามนโยบายต้นสังกัด",
+            "parent_code": null,
+            "sort_order": 80
+        }
+    ]
+}

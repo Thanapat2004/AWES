@@ -1,3 +1,5 @@
+import type { TeacherSummary } from '@/types/teacher-dashboard';
+
 export type User = {
     id: number;
     name: string;
@@ -12,6 +14,13 @@ export type User = {
 
 export type Auth = {
     user: User;
+    /** Present when the logged-in user has a teachers record */
+    teacher: TeacherSummary | null;
+    role: 'teacher' | 'supervisor' | 'admin' | null;
+    /** supervisor/admin only: submitted evaluations of the current period */
+    pendingReviews: number | null;
+    /** Name of the admin signed in as this user (docs/admin.md §5) */
+    impersonator: string | null;
 };
 
 export type Passkey = {

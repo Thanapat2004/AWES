@@ -5,11 +5,15 @@
 @source '../views';
 @source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
 
+/* Light mode only: nothing ever adds `.dark`, so `dark:` classes (shadcn) never apply. Keep this line —
+   without it Tailwind would follow the OS dark setting instead. */
 @custom-variant dark (&:is(.dark *));
 
 @theme {
     --font-sans:
-        'Instrument Sans', ui-sans-serif, system-ui, sans-serif,
+        /* Kanit has no CJK glyphs — Chinese falls back to the OS font (docs/i18n.md) */
+        'Kanit', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+        'Noto Sans SC', ui-sans-serif, system-ui, sans-serif,
         'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol',
         'Noto Color Emoji';
 
@@ -59,28 +63,35 @@
     --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-ring: var(--sidebar-ring);
+
+    /* Design tokens from docs/design/teacher-dashboard.html that shadcn has no slot for */
+    --color-primary-container: #1e40af;
+    --color-on-primary-container: #a8b8ff;
+    --color-error-container: #ffdad6;
+    --color-surface-container: #eaedff;
 }
 
-:root {
-    --background: oklch(1 0 0);
-    --foreground: oklch(0.145 0 0);
-    --card: oklch(1 0 0);
+:root,
+.force-light {
+    --background: #faf8ff;
+    --foreground: #131b2e;
+    --card: #ffffff;
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
-    --primary: oklch(0.205 0 0);
-    --primary-foreground: oklch(0.985 0 0);
+    --primary: #00288e;
+    --primary-foreground: #ffffff;
     --secondary: oklch(0.97 0 0);
-    --secondary-foreground: oklch(0.205 0 0);
-    --muted: oklch(0.97 0 0);
-    --muted-foreground: oklch(0.556 0 0);
-    --accent: oklch(0.97 0 0);
+    --secondary-foreground: #515f74;
+    --muted: #f2f3ff;
+    --muted-foreground: #444653;
+    --accent: #e2e7ff;
     --accent-foreground: oklch(0.205 0 0);
-    --destructive: oklch(0.577 0.245 27.325);
+    --destructive: #ba1a1a;
     --destructive-foreground: oklch(0.577 0.245 27.325);
-    --border: oklch(0.922 0 0);
-    --input: oklch(0.922 0 0);
-    --ring: oklch(0.87 0 0);
+    --border: #c4c5d5;
+    --input: #c4c5d5;
+    --ring: #00288e;
     --chart-1: oklch(0.646 0.222 41.116);
     --chart-2: oklch(0.6 0.118 184.704);
     --chart-3: oklch(0.398 0.07 227.392);
@@ -97,47 +108,227 @@
     --sidebar-ring: oklch(0.87 0 0);
 }
 
-.dark {
-    --background: oklch(0.145 0 0);
-    --foreground: oklch(0.985 0 0);
-    --card: oklch(0.145 0 0);
-    --card-foreground: oklch(0.985 0 0);
-    --popover: oklch(0.145 0 0);
-    --popover-foreground: oklch(0.985 0 0);
-    --primary: oklch(0.985 0 0);
-    --primary-foreground: oklch(0.205 0 0);
-    --secondary: oklch(0.269 0 0);
-    --secondary-foreground: oklch(0.985 0 0);
-    --muted: oklch(0.269 0 0);
-    --muted-foreground: oklch(0.708 0 0);
-    --accent: oklch(0.269 0 0);
-    --accent-foreground: oklch(0.985 0 0);
-    --destructive: oklch(0.396 0.141 25.723);
-    --destructive-foreground: oklch(0.637 0.237 25.331);
-    --border: oklch(0.269 0 0);
-    --input: oklch(0.269 0 0);
-    --ring: oklch(0.439 0 0);
-    --chart-1: oklch(0.488 0.243 264.376);
-    --chart-2: oklch(0.696 0.17 162.48);
-    --chart-3: oklch(0.769 0.188 70.08);
-    --chart-4: oklch(0.627 0.265 303.9);
-    --chart-5: oklch(0.645 0.246 16.439);
-    --sidebar: oklch(0.205 0 0);
-    --sidebar-foreground: oklch(0.985 0 0);
-    --sidebar-primary: oklch(0.985 0 0);
-    --sidebar-primary-foreground: oklch(0.985 0 0);
-    --sidebar-accent: oklch(0.269 0 0);
-    --sidebar-accent-foreground: oklch(0.985 0 0);
-    --sidebar-border: oklch(0.269 0 0);
-    --sidebar-ring: oklch(0.439 0 0);
-}
-
 @layer base {
+    /* Standard browser size (16px) — the earlier 112.5% zoom made every page too large */
+    html {
+        font-size: 100%;
+    }
+
     * {
         @apply border-border;
     }
 
     body {
         @apply bg-background text-foreground;
+    }
+
+    /* Kanit everywhere — code / log text too (no monospace font in the UI) */
+    code,
+    kbd,
+    samp,
+    pre {
+        font-family: var(--font-sans);
+    }
+}
+
+/* Printing (ทำเนียบ / คู่มือ): A4 with modest margins */
+@media print {
+    @page {
+        size: A4;
+        margin: 12mm;
+    }
+}
+
+/* ---------- ทำเนียบ: org chart connectors ---------- */
+
+/* Horizontal chart: parent → row of children joined by one bar */
+.org-children {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+.org-child {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    padding-top: 1.5rem;
+}
+.org-child::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    height: 1.5rem;
+    border-left: 2px solid var(--border);
+}
+.org-child::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -0.5rem;
+    right: -0.5rem;
+    border-top: 2px solid var(--border);
+}
+.org-child:first-child::after {
+    left: 50%;
+}
+.org-child:last-child::after {
+    right: 50%;
+}
+.org-child:only-child::after {
+    display: none;
+}
+.org-stem {
+    width: 0;
+    height: 1.5rem;
+    margin: 0 auto;
+    border-left: 2px solid var(--border);
+}
+
+/* Indented tree: vertical trunk + elbow into each node */
+.org-tree ul {
+    position: relative;
+    margin-left: 1.25rem;
+}
+.org-tree li {
+    position: relative;
+    padding-left: 1.75rem;
+}
+.org-tree li::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    border-left: 2px solid var(--border);
+}
+.org-tree li::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 1.75rem;
+    width: 1.5rem;
+    border-top: 2px solid var(--border);
+}
+.org-tree li:last-child::before {
+    bottom: auto;
+    height: 1.75rem;
+}
+
+/* ---------- แผนผังองค์กร (docs/org-chart.md) ---------- */
+.org-canvas-wrap {
+    position: relative;
+    height: calc(100vh - 260px);
+    min-height: 480px;
+    overflow: auto;
+    border: 1px solid var(--border);
+    border-radius: 0.75rem;
+    background: radial-gradient(#dfe3f5 1px, transparent 1px) 0 0 / 18px 18px;
+}
+.org-canvas-wrap:fullscreen {
+    height: 100vh;
+    border-radius: 0;
+    background-color: var(--background);
+}
+.org-canvas {
+    width: max-content;
+    min-width: 100%;
+    margin: 0 auto;
+    padding: 32px 28px 48px;
+}
+.org-node {
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgb(19 27 46 / 0.06);
+    outline: 3px solid transparent;
+    outline-offset: 2px;
+    transition:
+        box-shadow 0.15s,
+        outline-color 0.15s;
+}
+.org-person:hover {
+    box-shadow: 0 6px 18px rgb(19 27 46 / 0.14);
+}
+.org-person:focus-visible {
+    outline-color: var(--primary);
+}
+.org-hit {
+    outline: 3px solid #eda100 !important;
+    outline-offset: 2px;
+    box-shadow: 0 0 0 6px rgb(237 161 0 / 0.18) !important;
+}
+.org-vline {
+    width: 2px;
+    margin: 0 auto;
+    background: #9aa3c7;
+}
+.org-dash {
+    border-top: 2px dashed #9aa3c7;
+}
+.org-col {
+    position: relative;
+    flex: none;
+    width: 268px;
+}
+.org-col::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 2px;
+    height: 24px;
+    background: #9aa3c7;
+    transform: translateX(-1px);
+}
+.org-branch-bar {
+    position: absolute;
+    top: 0;
+    height: 2px;
+    background: #9aa3c7;
+}
+.org-section {
+    padding: 8px 10px;
+    border: 1px solid #e2e4ef;
+    border-left: 4px solid var(--g);
+    border-radius: 8px;
+    background: #fff;
+}
+.org-chip {
+    display: inline-flex;
+    align-items: center;
+    padding: 1px 8px;
+    border-radius: 9999px;
+    background: var(--gs);
+    color: var(--gi);
+    font-size: 11px;
+    font-weight: 500;
+}
+/* A3 landscape, whole chart on paper (Chrome named pages). Set on the body, not the chart, so the document never
+   switches back to the default page — that switch would add a blank last page. */
+body:has(.org-print-page) {
+    page: org-chart;
+}
+@page org-chart {
+    size: A3 landscape;
+    margin: 8mm;
+}
+@media print {
+    .org-canvas-wrap {
+        height: auto;
+        overflow: visible;
+        border: 0;
+        background: none;
+    }
+    .org-canvas {
+        zoom: 0.62 !important;
+        padding: 0;
+    }
+    .org-print-page {
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+    }
+    body:has(.org-print-page) .min-h-screen {
+        min-height: 0 !important;
     }
 }

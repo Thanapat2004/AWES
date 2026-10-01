@@ -42,3 +42,6 @@ yarn-error.log
 /boost.json
 /opencode.json
 /opencode.jsonc
+
+# Markdown docs stay local (not pushed to GitHub)
+*.md

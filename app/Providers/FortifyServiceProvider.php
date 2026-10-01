@@ -2,14 +2,18 @@
 
 namespace App\Providers;
 
-use App\Actions\Fortify\CreateNewUser;
 use App\Actions\Fortify\ResetUserPassword;
+use App\Models\User;
+use App\Support\ActivityLogger;
+use Illuminate\Auth\Events\Lockout;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\RateLimiter;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rules\Password;
+use Illuminate\Validation\ValidationException;
 use Inertia\Inertia;
 use Laravel\Fortify\Features;
 use Laravel\Fortify\Fortify;
@@ -40,7 +44,28 @@ class FortifyServiceProvider extends ServiceProvider
     private function configureActions(): void
     {
         Fortify::resetUserPasswordsUsing(ResetUserPassword::class);
-        Fortify::createUsersUsing(CreateNewUser::class);
+
+        // Sign in with email or username (docs/admin.md §2.3). The form field is still called "email".
+        Fortify::authenticateUsing(function (Request $request) {
+            $login = Str::lower(trim((string) $request->input(Fortify::username())));
+            $user = User::query()->where(str_contains($login, '@') ? 'email' : 'username', $login)->first();
+
+            if (! $user || ! Hash::check((string) $request->input('password'), $user->password)) {
+                return null;
+            }
+
+            // Right password but a disabled account: say so (only after the password matched, so it does not
+            // tell a guesser which usernames exist).
+            if (! $user->is_active) {
+                ActivityLogger::log('auth.failed', $user, 'เข้าสู่ระบบไม่สำเร็จ — บัญชีถูกปิดใช้งาน', extra: ['login' => $login, 'reason' => 'inactive'], userId: $user->id);
+
+                throw ValidationException::withMessages([
+                    Fortify::username() => __('บัญชีนี้ถูกปิดใช้งาน กรุณาติดต่อผู้ดูแลระบบ'),
+                ]);
+            }
+
+            return $user;
+        });
     }
 
     /**
@@ -67,12 +92,6 @@ class FortifyServiceProvider extends ServiceProvider
             'status' => $request->session()->get('status'),
         ]));
 
-        Fortify::registerView(fn () => Inertia::render('auth/register', [
-            'passwordRules' => Password::defaults()->toPasswordRulesString(),
-        ]));
-
-        Fortify::twoFactorChallengeView(fn () => Inertia::render('auth/two-factor-challenge'));
-
         Fortify::confirmPasswordView(fn () => Inertia::render('auth/confirm-password'));
     }
 
@@ -81,20 +100,17 @@ class FortifyServiceProvider extends ServiceProvider
      */
     private function configureRateLimiting(): void
     {
-        RateLimiter::for('two-factor', function (Request $request) {
-            return Limit::perMinute(5)->by($request->session()->get('login.id'));
-        });
-
         RateLimiter::for('login', function (Request $request) {
             $throttleKey = Str::transliterate(Str::lower($request->input(Fortify::username())).'|'.$request->ip());
 
-            return Limit::perMinute(5)->by($throttleKey);
-        });
+            // Blocked attempts are logged as auth.lockout (docs/admin.md §10) and get a Thai message.
+            return Limit::perMinute(5)->by($throttleKey)->response(function (Request $request, array $headers) {
+                event(new Lockout($request));
 
-        RateLimiter::for('passkeys', function (Request $request) {
-            return Limit::perMinute(10)->by(
-                ($request->input('credential.id') ?: $request->session()->getId()).'|'.$request->ip(),
-            );
+                return back()->withErrors([
+                    Fortify::username() => __('พยายามเข้าสู่ระบบหลายครั้งเกินไป กรุณารอ :seconds วินาทีแล้วลองใหม่', ['seconds' => $headers['Retry-After'] ?? 60]),
+                ])->onlyInput(Fortify::username());
+            });
         });
     }
 }

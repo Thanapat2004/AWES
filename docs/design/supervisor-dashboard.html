@@ -1,0 +1,243 @@
+<!-- ต้นแบบหน้าผู้บริหาร (MIS + ทำเนียบ) — ตัวเลขสถานะเป็นตัวอย่าง · ของจริงดึงจากฐานข้อมูล · ดู docs/supervisor.md -->
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ผู้บริหาร — ระบบประเมินภาระงานครูโรงเรียนพานพิทยาคม (mockup)</title>
+<link href="https://fonts.googleapis.com/css2?family=Kanit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config = { theme: { extend: {
+  fontFamily: { sans: ['Kanit', 'sans-serif'] },
+  colors: { primary:'#00288e', 'primary-container':'#1e40af', 'on-primary-container':'#a8b8ff', background:'#faf8ff',
+    'surface-low':'#f2f3ff','surface-mid':'#eaedff','surface-high':'#e2e7ff','on-surface':'#131b2e','on-variant':'#444653',
+    secondary:'#515f74', outline:'#c4c5d5', error:'#ba1a1a','error-container':'#ffdad6' } } } };
+</script>
+<style>.tab{display:none}.tab.active{display:block}@media print{aside,header,.noprint{display:none!important}main{margin:0!important}}
+:root,.viz-root{--s1:#86b6ef;--s2:#3987e5;--s3:#1c5cab;--s4:#0d366b;--bar:#2a78d6;--grid:#e1e0d9;--axis:#c3c2b7;--ink:#131b2e;--ink2:#52514e;--muted:#898781;--critical:#d03b3b;--good:#0ca30c}
+.card{background:#fff;border:1px solid #c4c5d5;border-radius:.75rem;padding:1.25rem}
+.stack{display:flex;gap:2px;border-radius:4px;overflow:hidden}
+.seg{height:100%;display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:#fff;cursor:default;transition:filter .1s}
+.seg:hover{filter:brightness(1.12)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12px;color:var(--ink2)}
+.legend i{display:inline-block;width:12px;height:12px;border-radius:2px;margin-right:4px;vertical-align:-1px}
+#tip{position:fixed;pointer-events:none;z-index:60;background:#fff;border:1px solid rgba(11,11,11,.1);box-shadow:0 4px 16px rgba(0,0,0,.12);border-radius:8px;padding:8px 10px;font-size:12px;min-width:170px;display:none}
+#tip .row{display:flex;align-items:center;gap:6px;justify-content:space-between}#tip .k{display:inline-block;width:12px;height:3px;border-radius:2px;margin-right:6px}
+#tip b{font-size:14px;color:var(--ink)}
+</style>
+</head>
+<body class="bg-background text-on-surface font-sans">
+<div id="tip" role="tooltip"></div>
+
+<aside class="hidden lg:flex fixed left-0 top-0 h-screen w-[280px] bg-surface-low border-r border-outline flex-col py-6 px-4 gap-1">
+  <div class="flex items-center gap-3 px-2 mb-6">
+    <div class="w-10 h-10 bg-primary rounded-lg flex items-center justify-center text-white text-xl">🎓</div>
+    <div><p class="text-base font-bold leading-tight">ระบบประเมินภาระงานครู</p><p class="text-sm font-semibold text-on-variant">โรงเรียนพานพิทยาคม</p></div>
+  </div>
+  <button onclick="show('mis')" data-nav="mis" class="nav text-left px-4 py-2 rounded-lg text-sm">ภาพรวม (MIS)</button>
+  <button class="text-left px-4 py-2 rounded-lg text-sm text-on-variant hover:bg-surface-high flex justify-between">แบบประเมินครู <span class="px-2 rounded-full bg-amber-200 text-amber-900 text-xs">23</span></button>
+  <button onclick="show('dir')" data-nav="dir" class="nav text-left px-4 py-2 rounded-lg text-sm">ทำเนียบบุคลากร</button>
+  <button class="text-left px-4 py-2 rounded-lg text-sm text-on-variant hover:bg-surface-high">คู่มือการประเมิน</button>
+  <div class="mt-auto border-t border-outline pt-3"><p class="px-4 py-2 text-sm text-on-variant">ตั้งค่า</p><p class="px-4 py-2 text-sm text-error">ออกจากระบบ</p></div>
+</aside>
+
+<main class="lg:ml-[280px] min-h-screen">
+  <header class="h-16 bg-background border-b border-outline flex items-center justify-between px-6 sticky top-0 z-30">
+    <p class="text-xl font-bold text-primary">ระบบประเมินภาระงานครูโรงเรียนพานพิทยาคม</p>
+    <div class="flex items-center gap-3"><div class="text-right"><p class="text-sm font-bold">นายไกร ธรรมากาศ</p><p class="text-xs text-on-variant">ผู้อำนวยการโรงเรียนพานพิทยาคม</p></div>
+      <div class="w-10 h-10 rounded-full bg-primary text-white flex items-center justify-center font-semibold">ไก</div></div>
+  </header>
+
+  <!-- ================= MIS ================= -->
+  <section id="mis" class="tab viz-root p-6 max-w-[1400px] mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div><h1 class="text-2xl font-semibold">ภาพรวมการประเมินผลการปฏิบัติงาน</h1><p class="text-sm text-on-variant">ข้อมูล ณ 29 ก.ย. 2569 เวลา 17:40 น. · ตัวเลขในต้นแบบเป็นตัวอย่าง</p></div>
+      <div class="flex gap-2 noprint">
+        <select class="rounded-lg border-outline text-sm"><option>รอบ: ครั้งที่ 2 (1 เม.ย. – 30 ก.ย. 2569)</option><option>ครั้งที่ 1 (1 ต.ค. 2568 – 31 มี.ค. 2569)</option></select>
+        <select id="deptFilter" class="rounded-lg border-outline text-sm"><option>ทุกกลุ่มสาระ</option></select>
+      </div>
+    </div>
+
+    <!-- KPI tiles -->
+    <div class="grid grid-cols-2 md:grid-cols-3 xl:grid-cols-6 gap-4 mb-6" id="kpi"></div>
+
+    <!-- Whole-school status bar -->
+    <div class="card mb-6">
+      <div class="flex flex-wrap items-baseline justify-between gap-2 mb-3">
+        <h2 class="text-lg font-semibold">สถานะแบบประเมินทั้งโรงเรียน</h2>
+        <div class="legend" id="legendAll"></div>
+      </div>
+      <div id="schoolBar" class="stack h-10"></div>
+    </div>
+
+    <div class="grid xl:grid-cols-2 gap-6 mb-6">
+      <!-- Chart 1: submission rate by department -->
+      <div class="card">
+        <div class="flex items-baseline justify-between mb-1"><h2 class="text-lg font-semibold">อัตราการส่งรายกลุ่มสาระ</h2><span class="text-xs text-on-variant">ส่งแล้ว + ประเมินแล้ว ÷ ครูในกลุ่ม</span></div>
+        <p class="text-xs text-on-variant mb-4">เรียงจากส่งน้อยไปมาก · เส้นประ = เป้าหมาย 80%</p>
+        <div id="rateChart" class="relative"></div>
+      </div>
+      <!-- Chart 2: status composition by department -->
+      <div class="card">
+        <div class="flex flex-wrap items-baseline justify-between gap-2 mb-1"><h2 class="text-lg font-semibold">สถานะรายกลุ่มสาระ (จำนวนคน)</h2><div class="legend" id="legendDept"></div></div>
+        <p class="text-xs text-on-variant mb-4">ชี้ที่แถบเพื่อดูตัวเลข · ความยาวแถบ = จำนวนครูในกลุ่ม</p>
+        <div id="stackChart"></div>
+      </div>
+    </div>
+
+    <div class="grid xl:grid-cols-[1fr_400px] gap-6">
+      <!-- Chart 3: result levels -->
+      <div class="card">
+        <div class="flex items-baseline justify-between mb-4"><h2 class="text-lg font-semibold">ระดับผลการประเมิน</h2><span class="text-sm text-on-variant">ประเมินแล้ว 32 คน · คะแนนเฉลี่ย <b class="text-on-surface">88.42</b></span></div>
+        <div id="levelChart" class="flex items-end gap-6 h-56 px-4 border-b" style="border-color:var(--axis)"></div>
+        <div id="levelAxis" class="flex gap-6 px-4 pt-2 text-sm"></div>
+      </div>
+      <!-- Queue -->
+      <div class="bg-white border border-outline rounded-xl overflow-hidden h-fit">
+        <div class="px-5 py-4 border-b border-outline flex justify-between items-center"><h2 class="text-lg font-semibold">ส่งแล้ว รอการประเมิน</h2><span class="px-2 py-0.5 rounded-full bg-amber-200 text-amber-900 text-xs font-semibold">23 รายการ</span></div>
+        <ul id="queue" class="divide-y divide-outline"></ul>
+        <a class="block text-center text-sm text-primary py-3 border-t border-outline">ดูทั้งหมด →</a>
+      </div>
+    </div>
+
+    <!-- Table view (accessibility + exact numbers) -->
+    <details class="card mt-6">
+      <summary class="cursor-pointer font-semibold text-primary">ดูข้อมูลเป็นตาราง</summary>
+      <div class="overflow-x-auto mt-3"><table class="w-full text-sm tabular-nums">
+        <thead class="bg-surface-low text-secondary text-xs"><tr><th class="text-left p-2">กลุ่มสาระ</th><th class="p-2">ครู</th><th class="p-2">ยังไม่เริ่ม</th><th class="p-2">กำลังทำ</th><th class="p-2">รอประเมิน</th><th class="p-2">ประเมินแล้ว</th><th class="p-2">อัตราการส่ง</th><th class="p-2">สถานะภาพรวม</th></tr></thead>
+        <tbody id="deptBody" class="divide-y divide-outline"></tbody><tfoot id="deptFoot"></tfoot>
+      </table></div>
+    </details>
+  </section>
+
+  <!-- ================= Directory ================= -->
+  <section id="dir" class="tab p-6 max-w-[1400px] mx-auto">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-6">
+      <div><h1 class="text-2xl font-semibold">ทำเนียบบุคลากร</h1><p class="text-sm text-on-variant">โรงเรียนพานพิทยาคม อำเภอพาน จังหวัดเชียงราย · ผู้บริหาร 5 · ครู 87</p></div>
+      <div class="flex gap-2 noprint"><input placeholder="ค้นหาชื่อ…" class="rounded-lg border-outline text-sm"><select class="rounded-lg border-outline text-sm"><option>ทุกกลุ่มสาระ</option></select><button onclick="window.print()" class="px-4 py-2 rounded-lg bg-primary text-white text-sm">พิมพ์ทำเนียบ</button></div>
+    </div>
+
+    <h2 class="text-xl font-semibold mb-3">ผู้บริหาร</h2>
+    <div class="flex justify-center mb-4">
+      <div class="bg-white border-2 border-primary rounded-xl p-6 text-center w-72">
+        <div class="w-24 h-24 rounded-full bg-primary text-white text-3xl flex items-center justify-center mx-auto mb-3">ไก</div>
+        <p class="font-semibold text-lg">นายไกร ธรรมากาศ</p><p class="text-sm text-primary">ผู้อำนวยการโรงเรียนพานพิทยาคม</p><p class="text-xs text-on-variant mt-1">ชำนาญการพิเศษ (คศ.3)</p>
+      </div>
+    </div>
+    <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-8" id="deputies"></div>
+
+    <div id="deptDir" class="space-y-6"></div>
+  </section>
+</main>
+
+<script>
+const DEPTS = [ // [ชื่อ, หัวหน้า, ครู, ยังไม่เริ่ม, กำลังทำ, รอประเมิน, ประเมินแล้ว]  (ตัวเลขสถานะเป็นตัวอย่าง)
+ ['ภาษาไทย','นางบุศรินทร์ ธรรมากาศ',11,1,3,4,3],['คณิตศาสตร์','น.ส.มนฤทัย สุจริต',13,0,1,5,7],['วิทยาศาสตร์','นายวสันต์ ขันทบัว',15,2,4,3,6],
+ ['เทคโนโลยี','นายศุภโชค แสงทอง',7,0,0,2,5],['สังคมศึกษา ศาสนาและวัฒนธรรม','นายศักดาวุฒิ ดอกกลาง',12,4,5,2,1],['สุขศึกษาและพลศึกษา','นางสาวพิสมัย วังหมื่น',3,1,1,1,0],
+ ['ศิลปศึกษาและดนตรี','นายสายันต์ กันทะเดช',5,0,0,1,4],['การงานอาชีพ','นายกฤชตัชญ์ สุริยนต์',5,2,2,1,0],['ภาษาต่างประเทศ','นางชลทิชา ชัยชนะ',13,1,5,4,3],['กิจกรรมพัฒนาผู้เรียน','นางสาวจุฑาเกศ เรืองอาจ',3,0,0,0,3]];
+const rate = d => (d[5]+d[6])/d[2]*100;
+const badge = d => { const r=rate(d);
+  if (r===100 && d[6]===d[2]) return ['ประเมินครบแล้ว','bg-green-700 text-white'];
+  if (r===100) return ['ส่งครบแล้ว','bg-green-600 text-white'];
+  if (r>=80) return ['ใกล้ครบ','bg-green-100 text-green-800'];
+  if (r>=50) return ['กำลังดำเนินการ','bg-amber-100 text-amber-800'];
+  return ['ต้องติดตาม','bg-red-100 text-red-800']; };
+const T = DEPTS.reduce((a,d)=>a.map((v,i)=>v+d[i+2]),[0,0,0,0,0]);
+const totalRate = (T[3]+T[4])/T[0]*100;
+
+/* ---------- charts (mockup; ของจริงใช้ข้อมูลจาก props) ---------- */
+const ST = [ // stage key, label, css var — ลำดับขั้น (ordinal): อ่อน → เข้ม
+  ['not_started','ยังไม่เริ่ม','--s1'],['draft','กำลังทำ (ยังไม่ส่ง)','--s2'],['submitted','ส่งแล้ว รอประเมิน','--s3'],['reviewed','ประเมินแล้ว','--s4']];
+const cssv = v => `var(${v})`;
+const tip = document.getElementById('tip');
+function showTip(e, title, rows){ // rows: [[label,value,colorVar]]  — ใช้ textContent เท่านั้น
+  tip.replaceChildren(); const h=document.createElement('p'); h.className='font-semibold mb-1'; h.textContent=title; tip.append(h);
+  rows.forEach(([l,v,c])=>{const r=document.createElement('div'); r.className='row';
+    const left=document.createElement('span'); if(c){const k=document.createElement('i'); k.className='k'; k.style.background=cssv(c); left.append(k);} left.append(document.createTextNode(l));
+    const val=document.createElement('b'); val.textContent=v; r.append(left,val); tip.append(r);});
+  tip.style.display='block'; moveTip(e);}
+function moveTip(e){ const x=Math.min(e.clientX+14, innerWidth-tip.offsetWidth-8); tip.style.left=x+'px'; tip.style.top=(e.clientY+14)+'px'; }
+const hideTip=()=>tip.style.display='none';
+function bindTip(el, title, rows){ el.tabIndex=0;
+  el.addEventListener('pointermove',e=>showTip(e,title,rows)); el.addEventListener('pointerleave',hideTip);
+  el.addEventListener('focus',()=>{const r=el.getBoundingClientRect(); showTip({clientX:r.left+r.width/2,clientY:r.bottom},title,rows);}); el.addEventListener('blur',hideTip);}
+const legend = id => { const el=document.getElementById(id); ST.forEach(([,l,c])=>{const s=document.createElement('span'); const i=document.createElement('i'); i.style.background=cssv(c); s.append(i, document.createTextNode(l)); el.append(s);}); };
+legend('legendAll'); legend('legendDept');
+
+/* KPI tiles */
+const kpi=[['ครูทั้งหมด',T[0],'ไม่รวมผู้บริหาร 5 คน'],['ยังไม่เริ่ม',T[1],'ยังไม่เปิดแบบประเมิน'],['กำลังทำ (ยังไม่ส่ง)',T[2],'ส่งกลับแก้ไข 2'],['ส่งแล้ว รอประเมิน',T[3],'รอนานสุด 9 วัน'],['ประเมินแล้ว',T[4],'รับทราบผลแล้ว 20']];
+document.getElementById('kpi').innerHTML = kpi.map(([t,v,s],i)=>`<div class="card"><p class="text-sm text-secondary flex items-center gap-2">${i?`<i class="inline-block w-3 h-3 rounded-sm" style="background:var(${ST[i-1][2]})"></i>`:''}${t}</p><p class="text-4xl font-bold mt-1">${v}</p><p class="text-xs text-on-variant mt-2">${s}</p></div>`).join('')
+ + `<div class="bg-primary text-white rounded-xl p-5 col-span-2 md:col-span-1"><p class="text-sm opacity-80">อัตราการส่ง</p><p class="text-4xl font-bold mt-1">${totalRate.toFixed(1)}%</p><div class="h-2 bg-white/25 rounded-full mt-3"><div class="h-2 bg-white rounded-full" style="width:${totalRate}%"></div></div><p class="text-xs opacity-80 mt-2">ส่งแล้ว ${T[3]+T[4]} จาก ${T[0]} คน</p></div>`;
+
+/* Whole-school 100% bar */
+const sb=document.getElementById('schoolBar');
+ST.forEach(([,l,c],i)=>{const v=T[i+1]; if(!v) return; const d=document.createElement('div'); d.className='seg'; d.style.width=(v/T[0]*100)+'%'; d.style.background=cssv(c);
+  if(i===0) d.style.color='#0d366b'; d.textContent = v/T[0] > .06 ? `${v} คน (${(v/T[0]*100).toFixed(0)}%)` : v;
+  bindTip(d,l,[['จำนวน',v+' คน'],['สัดส่วน',(v/T[0]*100).toFixed(1)+'%']]); sb.append(d);});
+
+/* Chart 1: submission rate, horizontal bars + 80% target */
+const byRate=[...DEPTS].sort((a,b)=>rate(a)-rate(b));
+const rc=document.getElementById('rateChart');
+rc.innerHTML = `<div class="relative pl-[170px] pr-24 pt-5">
+  <span class="absolute top-0 -translate-x-1/2 text-[11px] font-semibold whitespace-nowrap" style="left:calc(170px + (100% - 170px - 6rem) * .8);color:var(--ink2)">เป้าหมาย 80%</span>
+  <div class="relative">
+   <div class="absolute inset-0 pointer-events-none">${[0,25,50,75,100].map(p=>`<div class="absolute inset-y-0" style="left:${p}%;border-left:1px solid var(--grid)"></div>`).join('')}
+    <div class="absolute inset-y-0" style="left:80%;border-left:2px dashed var(--ink2)"></div></div>
+   <div id="rateRows" class="relative space-y-2"></div>
+  </div>
+  <div class="relative h-5 mt-1 text-[11px]" style="color:var(--muted)">${[0,25,50,75,100].map(p=>`<span class="absolute -translate-x-1/2 tabular-nums" style="left:${p}%">${p}%</span>`).join('')}</div></div>`;
+const rr=document.getElementById('rateRows');
+byRate.forEach(d=>{const r=rate(d); const [b]=badge(d);
+  const row=document.createElement('div'); row.className='relative h-7';
+  const name=document.createElement('span'); name.className='absolute -left-[170px] w-[160px] top-1 text-right text-sm truncate'; name.textContent=d[0];
+  const bar=document.createElement('div'); bar.className='absolute top-1.5 h-4'; bar.style.cssText+=`;width:${Math.max(r,0.5)}%;background:var(--bar);border-radius:0 4px 4px 0`;
+  const val=document.createElement('span'); val.className='absolute top-1 text-sm font-semibold tabular-nums whitespace-nowrap'; val.style.left=`calc(${r}% + 6px)`; val.textContent=r.toFixed(1)+'%';
+  if(r<50){const w=document.createElement('span'); w.className='ml-1 text-xs font-semibold'; w.style.color='var(--critical)'; w.textContent='⚠ ต้องติดตาม'; val.append(w);}
+  row.append(name,bar,val); bindTip(row,d[0],[['อัตราการส่ง',r.toFixed(1)+'%'],['ส่งแล้ว',`${d[5]+d[6]} / ${d[2]} คน`],['สถานะภาพรวม',b]]); rr.append(row);});
+
+/* Chart 2: stacked counts per department (same order as chart 1) */
+const maxN=Math.max(...DEPTS.map(d=>d[2]));
+const sc=document.getElementById('stackChart');
+byRate.forEach(d=>{const row=document.createElement('div'); row.className='flex items-center gap-2 h-7 mb-2';
+  const name=document.createElement('span'); name.className='w-[160px] shrink-0 text-right text-sm truncate'; name.textContent=d[0];
+  const wrap=document.createElement('div'); wrap.className='flex-1 flex items-center gap-2';
+  const st=document.createElement('div'); st.className='stack h-5'; st.style.width=`calc((100% - 56px) * ${d[2]/maxN})`;
+  ST.forEach(([,l,c],i)=>{const v=d[i+3]; if(!v) return; const s=document.createElement('div'); s.className='seg'; s.style.flex=v; s.style.background=cssv(c); if(i===0) s.style.color='#0d366b'; s.textContent=v; st.append(s);});
+  const tot=document.createElement('span'); tot.className='text-xs tabular-nums whitespace-nowrap'; tot.style.color='var(--ink2)'; tot.textContent=d[2]+' คน';
+  wrap.append(st,tot); row.append(name,wrap);
+  bindTip(row,d[0],[...ST.map(([,l,c],i)=>[l,d[i+3]+' คน',c]),['รวม',d[2]+' คน']]); sc.append(row);});
+
+/* Chart 3: result levels (vertical bars, single hue) */
+const LV=[['ดีเด่น',12],['ดีมาก',15],['ดี',5],['พอใช้',0],['ปรับปรุง',0]]; const maxL=Math.max(...LV.map(l=>l[1]));
+const lc=document.getElementById('levelChart'), la=document.getElementById('levelAxis');
+LV.forEach(([l,v])=>{const col=document.createElement('div'); col.className='flex-1 flex flex-col items-center justify-end h-full';
+  const lab=document.createElement('span'); lab.className='text-sm font-semibold tabular-nums mb-1'; lab.textContent=v+' คน';
+  const b=document.createElement('div'); b.className='w-full max-w-[64px]'; b.style.cssText=`height:${v?v/maxL*85:0}%;min-height:${v?4:0}px;background:var(--bar);border-radius:4px 4px 0 0`;
+  col.append(lab,b); bindTip(col,l,[['จำนวน',v+' คน'],['สัดส่วน',(v/32*100).toFixed(1)+'%']]); lc.append(col);
+  const a=document.createElement('span'); a.className='flex-1 text-center'; a.style.color='var(--ink2)'; a.textContent=l; la.append(a);});
+
+/* Table view */
+document.getElementById('deptBody').innerHTML = byRate.map(d=>{const [b,bc]=badge(d); return `<tr><td class="p-2">${d[0]}</td>${[2,3,4,5,6].map(i=>`<td class="p-2 text-center">${d[i]}</td>`).join('')}<td class="p-2 text-center">${rate(d).toFixed(1)}%</td><td class="p-2 text-center"><span class="px-2 py-0.5 rounded-full text-xs ${bc}">${b}</span></td></tr>`}).join('');
+document.getElementById('deptFoot').innerHTML = `<tr class="bg-surface-high font-semibold"><td class="p-2">รวมทั้งโรงเรียน</td>${T.map(v=>`<td class="p-2 text-center">${v}</td>`).join('')}<td class="p-2 text-center">${totalRate.toFixed(1)}%</td><td></td></tr>`;
+document.getElementById('deptFilter').innerHTML += DEPTS.map(d=>`<option>${d[0]}</option>`).join('');
+
+const Q=[['นางกัญญารัตน์ รักแม่','คณิตศาสตร์','ชำนาญการพิเศษ',92.5,9],['นายวิทยา มาทา','วิทยาศาสตร์','ชำนาญการพิเศษ',88.75,7],['นางสาวอภิญญา กันจินะ','ภาษาต่างประเทศ','ชำนาญการพิเศษ',90.25,6],['นายจิรภัทร ตาบัง','เทคโนโลยี','ชำนาญการพิเศษ',87.75,3],['นางโชติกา มาลัย','ภาษาไทย','ชำนาญการพิเศษ',85.0,1]];
+document.getElementById('queue').innerHTML = Q.map(q=>`<li class="px-5 py-3 flex items-center gap-3"><div class="flex-1 min-w-0"><p class="font-semibold truncate">${q[0]}</p><p class="text-xs text-on-variant">${q[1]} · ${q[2]} · ตนเอง ${q[3].toFixed(2)}</p><p class="text-xs ${q[4]>=7?'text-error':'text-on-variant'}">ส่งเมื่อ ${q[4]} วันที่แล้ว</p></div><button class="px-3 py-1.5 rounded-lg bg-primary text-white text-sm">ประเมิน</button></li>`).join('');
+
+const DEP=[['นางษรวรัศศ์ วงค์อารยกร','รองผู้อำนวยการกลุ่มงานวิชาการ','ชำนาญการพิเศษ (คศ.3)'],['นางธิดาสวรรค์ แก่นแก้ว','รองผู้อำนวยการกลุ่มงานกิจการนักเรียน','ชำนาญการพิเศษ (คศ.3)'],['นางสาวกมลวรรณ ธรรมสอน','รองผู้อำนวยการกลุ่มงานบริหารงานทั่วไป','ชำนาญการ (คศ.2)'],['นายศุภวัจน์ พรมตัน','รองผู้อำนวยการกลุ่มงานนโยบายและแผน','ชำนาญการพิเศษ (คศ.3)']];
+const ini = n => n.replace(/^(นางสาว|นาง|นาย|น\.ส\.)/,'').slice(0,2);
+document.getElementById('deputies').innerHTML = DEP.map(d=>`<div class="bg-white border border-outline rounded-xl p-5 text-center"><div class="w-16 h-16 rounded-full bg-primary-container text-white text-xl flex items-center justify-center mx-auto mb-2">${ini(d[0])}</div><p class="font-semibold">${d[0]}</p><p class="text-sm text-primary">${d[1]}</p><p class="text-xs text-on-variant">${d[2]}</p></div>`).join('');
+
+const DIR={'คณิตศาสตร์':[['น.ส.มนฤทัย สุจริต','ครู ชำนาญการพิเศษ (คศ.3)','monruethai@phanphit.ac.th',1],['นางสุกัลยา ปั้นแจ่ม','ครู ชำนาญการพิเศษ (คศ.3)','sukanlaya@phanphit.ac.th'],['นางจารวี เธียรคุณนิธี','ครู ชำนาญการพิเศษ (คศ.3)','jarawee@phanphit.ac.th'],['นายสมพล อัตถะเรือง','ครู ชำนาญการพิเศษ (คศ.3)','sompon@phanphit.ac.th']],
+ 'เทคโนโลยี':[['นายศุภโชค แสงทอง','ครู ชำนาญการพิเศษ (คศ.3)','suppachok@phanphit.ac.th',1],['นายจิรภัทร ตาบัง','ครู ชำนาญการพิเศษ (คศ.3)','jiraphat@phanphit.ac.th'],['นายศิวกร กานันตา','ครู ชำนาญการ (คศ.2)','sivakorn@phanphit.ac.th'],['นางสาววราภรณ์ แผงผล','ครูผู้ช่วย','waraporn.pa@phanphit.ac.th']]};
+document.getElementById('deptDir').innerHTML = Object.entries(DIR).map(([k,v])=>`<div><div class="flex items-baseline gap-2 mb-3"><h3 class="text-lg font-semibold">กลุ่มสาระการเรียนรู้${k}</h3><span class="text-sm text-on-variant">${DEPTS.find(d=>d[0]===k)[2]} คน (แสดงตัวอย่าง ${v.length})</span></div>
+ <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-3">${v.map(p=>`<div class="bg-white border ${p[3]?'border-primary':'border-outline'} rounded-xl p-4 flex gap-3 items-center"><div class="w-12 h-12 shrink-0 rounded-full bg-surface-high text-primary font-semibold flex items-center justify-center">${ini(p[0])}</div><div class="min-w-0">${p[3]?'<span class="text-[10px] px-2 py-0.5 rounded-full bg-primary text-white">หัวหน้ากลุ่มสาระ</span>':''}<p class="font-semibold truncate">${p[0]}</p><p class="text-xs text-on-variant">${p[1]}</p><a class="text-xs text-primary truncate block">${p[2]}</a></div></div>`).join('')}</div></div>`).join('') +
+ `<p class="text-sm text-on-variant text-center">… กลุ่มสาระอื่น ๆ แสดงต่อในลักษณะเดียวกัน (ของจริงดึงจากฐานข้อมูลครบทุกคน)</p>`;
+
+function show(id){document.querySelectorAll('.tab').forEach(t=>t.classList.toggle('active',t.id===id));
+ document.querySelectorAll('.nav').forEach(n=>n.className='nav text-left px-4 py-2 rounded-lg text-sm '+(n.dataset.nav===id?'bg-primary-container text-on-primary-container font-semibold':'text-on-variant hover:bg-surface-high'));}
+show('mis');
+</script>
+</body>
+</html>

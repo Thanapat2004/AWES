@@ -2,6 +2,10 @@
 
 namespace App\Http\Middleware;
 
+use App\Models\AcademicYear;
+use App\Models\User;
+use App\Services\SupervisorDashboardService;
+use App\Services\TeacherDashboardService;
 use Illuminate\Http\Request;
 use Inertia\Middleware;
 
@@ -37,9 +41,42 @@ class HandleInertiaRequests extends Middleware
     {
         return [
             ...parent::share($request),
-            'name' => config('app.name'),
+            'name' => __(config('app.name')),
+            // screen language (docs/i18n.md) — React's i18next follows this
+            'locale' => app()->getLocale(),
+            'locales' => config('awes.locales'),
+            'brand' => [
+                ...config('awes.brand'),
+                'full' => __(config('awes.brand.full')),
+                'line1' => __(config('awes.brand.line1')),
+                'line2' => __(config('awes.brand.line2')),
+            ],
+            'school' => [
+                ...config('awes.school'),
+                'name' => __(config('awes.school.name')),
+                'initials' => __(config('awes.school.initials')),
+                'address' => __(config('awes.school.address')),
+                'support_name' => __(config('awes.school.support_name')),
+                'support_phone' => __((string) config('awes.school.support_phone')),
+            ],
+            // "ภาคเรียนที่ 1/2569" chip on the sign-in pages
+            'currentTerm' => fn () => ($year = AcademicYear::where('is_current', true)->first())
+                ? __('ภาคเรียนที่ :semester/:year', ['semester' => $year->semester, 'year' => $year->year_name])
+                : null,
             'auth' => [
                 'user' => $request->user(),
+                'role' => fn () => $request->user()?->loadMissing('role')->role?->role_name,
+                // sidebar badge on "แบบประเมินครู"
+                'pendingReviews' => fn () => in_array($request->user()?->loadMissing('role')->role?->role_name, ['supervisor', 'admin'], true)
+                    ? SupervisorDashboardService::pendingCount()
+                    : null,
+                'teacher' => fn () => ($teacher = $request->user()?->teacher)
+                    ? TeacherDashboardService::teacherSummary($teacher)
+                    : null,
+                // admin signed in as this user (docs/admin.md §5) — shows the yellow bar
+                'impersonator' => fn () => $request->hasSession() && ($id = $request->session()->get('impersonator_id'))
+                    ? User::whereKey($id)->value('name')
+                    : null,
             ],
             'sidebarOpen' => ! $request->hasCookie('sidebar_state') || $request->cookie('sidebar_state') === 'true',
         ];

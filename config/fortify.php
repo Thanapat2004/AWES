@@ -160,18 +160,11 @@ return [
     |
     */
 
+    // AWES: accounts are created by the admin (no self sign-up); 2FA / passkeys are
+    // off because their settings pages were removed from the app.
     'features' => [
-        Features::registration(),
         Features::resetPasswords(),
         Features::emailVerification(),
-        Features::twoFactorAuthentication([
-            'confirm' => true,
-            'confirmPassword' => true,
-            // 'window' => 0
-        ]),
-        Features::passkeys([
-            'confirmPassword' => true,
-        ]),
     ],
 
 ];
