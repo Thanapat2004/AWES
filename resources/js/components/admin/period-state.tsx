@@ -18,27 +18,27 @@ const STATES: Record<
     draft: {
         label: 'ร่าง',
         icon: CircleDashed,
-        className: 'bg-muted text-muted-foreground',
+        className: 'text-muted-foreground',
     },
     scheduled: {
         label: 'ตั้งเวลาไว้',
         icon: CalendarClock,
-        className: 'bg-sky-100 text-sky-900',
+        className: 'text-sky-700',
     },
     open: {
         label: 'เปิดอยู่',
         icon: CircleCheck,
-        className: 'bg-emerald-100 text-emerald-900',
+        className: 'text-emerald-700',
     },
     ended: {
         label: 'หมดเวลา',
         icon: TimerOff,
-        className: 'bg-amber-100 text-amber-900',
+        className: 'text-amber-700',
     },
     closed: {
         label: 'ปิดแล้ว',
         icon: CircleSlash,
-        className: 'bg-red-100 text-red-900',
+        className: 'text-red-700',
     },
 };
 
@@ -50,7 +50,7 @@ export function PeriodStateBadge({ state }: { state: PeriodState }) {
     return (
         <span
             className={cn(
-                'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold whitespace-nowrap',
+                'inline-flex items-center gap-1 text-xs font-semibold whitespace-nowrap',
                 className,
             )}
         >

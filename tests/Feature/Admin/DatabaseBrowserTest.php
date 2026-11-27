@@ -114,7 +114,7 @@ test('deleting a row still referenced gives a Thai message', function () {
 
     $this->actingAs($admin)->withSession(confirmed())
         ->delete(route('admin.database.rows.destroy', ['table' => 'work_categories', 'id' => $category->id]), ['confirm_id' => $category->id])
-        ->assertSessionHasErrors(['row' => 'ลบไม่ได้ — มีข้อมูลในตาราง duty_assignments 1 แถว อ้างอิงอยู่']);
+        ->assertSessionHasErrors(['row' => 'ไม่สามารถลบได้ — มีข้อมูลในตาราง duty_assignments 1 แถว อ้างอิงอยู่']);
     expect($category->fresh())->not->toBeNull();
 });
 

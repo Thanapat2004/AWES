@@ -1,13 +1,11 @@
 import { Head, Link, router, usePage } from '@inertiajs/react';
 import {
     ArrowDown,
-    ArrowLeft,
     ArrowUp,
     Check,
     Download,
     Pencil,
     Plus,
-    Search,
     Trash2,
     TriangleAlert,
     X,
@@ -18,6 +16,7 @@ import { useSecureAction } from '@/components/admin/confirm-password';
 import { PageHeader, selectClass } from '@/components/admin/page-header';
 import { Pagination } from '@/components/admin/pagination';
 import InputError from '@/components/input-error';
+import { TablePanel } from '@/components/table-panel';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
@@ -55,6 +54,13 @@ type Filters = {
     value: string | null;
     sort: string | null;
     direction: 'asc' | 'desc' | null;
+};
+
+const MODES: Record<DbTableMeta['mode'], string> = {
+    crud: 'แก้ไขได้',
+    read: 'อ่านอย่างเดียว',
+    read_delete: 'อ่าน / ลบ',
+    count: 'นับจำนวนเท่านั้น',
 };
 
 type Props = {
@@ -180,17 +186,15 @@ export default function DatabaseTable({
         <>
             <Head title={t('ตาราง {{table}}', { table: table.name })} />
             <PageHeader
-                title={table.label}
+                back={{ href: index().url, label: 'ทุกตาราง' }}
+                title={t('ฐานข้อมูล')}
                 description={
                     <>
-                        <code>{table.name}</code> ·{' '}
-                        {t('{{n}} แถว', {
-                            n: rows.total.toLocaleString('th-TH'),
-                        })}
+                        <code>{table.name}</code>
                         {table.screen && (
                             <>
                                 {' '}
-                                {t('· ควรแก้ผ่าน')}{' '}
+                                {t('· ควรแก้ไขผ่าน')}{' '}
                                 <Link
                                     href={table.screen}
                                     className="text-primary underline"
@@ -201,13 +205,38 @@ export default function DatabaseTable({
                         )}
                     </>
                 }
+            />
+
+            {table.warn && (
+                <p className="mb-4 flex items-center gap-2 rounded-lg border border-amber-500 bg-amber-400 px-4 py-2 text-sm text-amber-950">
+                    <TriangleAlert className="size-4 shrink-0" />
+                    {t(
+                        'การแก้ไขในส่วนนี้จะข้ามกฎของระบบ (เช่น คะแนนรวม, สถานะ) — ควรแก้ไขผ่านหน้าจัดการปกติ',
+                    )}
+                </p>
+            )}
+            {errors.row && (
+                <p className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900">
+                    {errors.row}
+                </p>
+            )}
+
+            <TablePanel
+                title={table.label}
+                meta={[
+                    t('{{n}} แถว', {
+                        n: rows.total.toLocaleString('th-TH'),
+                    }),
+                    t(MODES[table.mode]),
+                ]}
+                search={{
+                    value: search,
+                    onChange: setSearch,
+                    onSubmit: (value) => apply({ search: value || null }),
+                    placeholder: t('ค้นหาทุกคอลัมน์ข้อความ แล้วกด Enter'),
+                }}
                 actions={
                     <>
-                        <Button variant="outline" asChild>
-                            <Link href={index()}>
-                                <ArrowLeft /> {t('ทุกตาราง')}
-                            </Link>
-                        </Button>
                         <Button variant="outline" asChild>
                             <a
                                 href={
@@ -228,42 +257,9 @@ export default function DatabaseTable({
                         )}
                     </>
                 }
-            />
-
-            {table.warn && (
-                <p className="mb-4 flex items-center gap-2 rounded-lg border border-amber-300 bg-amber-50 px-4 py-2 text-sm text-amber-900">
-                    <TriangleAlert className="size-4 shrink-0" />
-                    {t(
-                        'การแก้ตรงนี้ข้ามกติกาของระบบ (เช่น คะแนนรวม, สถานะ) — ควรใช้หน้าจัดการปกติ',
-                    )}
-                </p>
-            )}
-            {errors.row && (
-                <p className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900">
-                    {errors.row}
-                </p>
-            )}
-
-            <div className="overflow-hidden rounded-xl border bg-card">
-                <div className="flex flex-wrap items-center gap-2 border-b p-3">
+                toolbar={
                     <form
-                        className="relative min-w-56 flex-1"
-                        onSubmit={(e) => {
-                            e.preventDefault();
-                            apply({ search: search || null });
-                        }}
-                    >
-                        <Search className="pointer-events-none absolute top-2.5 left-3 size-4 text-muted-foreground" />
-                        <Input
-                            value={search}
-                            onChange={(e) => setSearch(e.target.value)}
-                            placeholder={t('ค้นหาทุกคอลัมน์ข้อความ แล้วกด Enter')}
-                            className="pl-9"
-                            aria-label={t('ค้นหา')}
-                        />
-                    </form>
-                    <form
-                        className="flex flex-wrap gap-2"
+                        className="flex flex-wrap items-center gap-2"
                         onSubmit={(e) => {
                             e.preventDefault();
                             apply({
@@ -323,7 +319,9 @@ export default function DatabaseTable({
                             </Button>
                         )}
                     </form>
-                </div>
+                }
+                footer={<Pagination page={rows} />}
+            >
                 <Table>
                     <TableHeader>
                         <TableRow>
@@ -422,8 +420,7 @@ export default function DatabaseTable({
                         )}
                     </TableBody>
                 </Table>
-                <Pagination page={rows} />
-            </div>
+            </TablePanel>
 
             <Dialog
                 open={full !== null}
@@ -464,7 +461,7 @@ export default function DatabaseTable({
                         </DialogTitle>
                         <DialogDescription>
                             {t(
-                                'ลบถาวร ย้อนกลับไม่ได้ · พิมพ์ id ของแถว ({{id}}) เพื่อยืนยัน',
+                                'ลบถาวรและไม่สามารถย้อนกลับได้ · กรุณากรอก id ของแถว ({{id}}) เพื่อยืนยัน',
                                 { id: deleting },
                             )}
                         </DialogDescription>
@@ -474,7 +471,7 @@ export default function DatabaseTable({
                         onChange={(e) => setConfirmId(e.target.value)}
                         inputMode="numeric"
                         autoFocus
-                        aria-label={t('พิมพ์ id เพื่อยืนยัน')}
+                        aria-label={t('กรอก id เพื่อยืนยัน')}
                     />
                     <InputError message={errors.confirm_id} />
                     <DialogFooter>

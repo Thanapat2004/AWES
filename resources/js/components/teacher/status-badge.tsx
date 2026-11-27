@@ -18,7 +18,7 @@ export const STATUS: Record<
     not_started: {
         label: 'ยังไม่เริ่ม',
         tone: 'gray',
-        action: 'เริ่มทำ',
+        action: 'เริ่มดำเนินการ',
         primary: true,
     },
     draft: {
@@ -47,7 +47,7 @@ export const STATUS: Record<
     },
     overdue: { label: 'เลยกำหนด', tone: 'red', action: 'ส่งงาน', primary: true },
     pending: {
-        label: 'รอตรวจ',
+        label: 'รอตรวจสอบ',
         tone: 'blue',
         action: 'รายละเอียด',
         primary: false,
@@ -62,14 +62,14 @@ export const STATUS: Record<
 
 const TONES: Record<Tone, { badge: string; dot: string }> = {
     gray: {
-        badge: 'bg-surface-container text-muted-foreground',
+        badge: 'text-muted-foreground',
         dot: 'bg-muted-foreground',
     },
-    blue: { badge: 'bg-blue-100 text-blue-700', dot: 'bg-blue-500' },
-    amber: { badge: 'bg-amber-100 text-amber-800', dot: 'bg-amber-500' },
-    green: { badge: 'bg-green-100 text-green-700', dot: 'bg-green-500' },
+    blue: { badge: 'text-blue-700', dot: 'bg-blue-500' },
+    amber: { badge: 'text-amber-700', dot: 'bg-amber-600' },
+    green: { badge: 'text-green-700', dot: 'bg-green-500' },
     red: {
-        badge: 'bg-error-container text-destructive',
+        badge: 'text-destructive',
         dot: 'bg-destructive',
     },
 };
@@ -81,11 +81,12 @@ export function StatusBadge({ status }: { status: WorkItemStatus }) {
     return (
         <span
             className={cn(
-                'inline-flex items-center gap-1.5 rounded-full border border-current/20 px-3 py-1 text-sm font-semibold whitespace-nowrap',
+                // status = coloured text + dot, no pill
+                'inline-flex items-center gap-1.5 text-sm font-semibold whitespace-nowrap',
                 TONES[tone].badge,
             )}
         >
-            <span className={cn('size-1.5 rounded-full', TONES[tone].dot)} />
+            <span className={cn('size-2 rounded-full', TONES[tone].dot)} />
             {t(label)}
         </span>
     );

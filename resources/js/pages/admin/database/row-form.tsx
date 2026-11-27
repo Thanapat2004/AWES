@@ -233,7 +233,7 @@ export default function RowForm({
                                 {row?.[c.name] === null
                                     ? 'NULL'
                                     : String(row?.[c.name])}{' '}
-                                {t('(แก้ไม่ได้)')}
+                                {t('(ไม่สามารถแก้ไขได้)')}
                             </p>
                         </div>
                     ))}
@@ -278,11 +278,11 @@ export default function RowForm({
                 ))}
 
                 {table.warn && (
-                    <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+                    <div className="rounded-lg border border-amber-500 bg-amber-400 p-3 text-sm text-amber-950">
                         <p className="mb-2 flex items-center gap-2 font-semibold">
                             <TriangleAlert className="size-4" />{' '}
                             {t(
-                                'การแก้ตรงนี้ข้ามกติกาของระบบ (เช่น คะแนนรวม, สถานะ) — ควรใช้หน้าจัดการปกติ',
+                                'การแก้ไขในส่วนนี้จะข้ามกฎของระบบ (เช่น คะแนนรวม, สถานะ) — ควรแก้ไขผ่านหน้าจัดการปกติ',
                             )}
                         </p>
                         <label className="flex items-center gap-2">
@@ -292,7 +292,7 @@ export default function RowForm({
                                     form.setData('acknowledge', v === true)
                                 }
                             />
-                            {t('เข้าใจแล้ว')}
+                            {t('รับทราบ')}
                         </label>
                         <InputError message={errors.acknowledge} />
                     </div>

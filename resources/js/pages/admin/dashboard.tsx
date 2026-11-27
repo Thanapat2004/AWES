@@ -59,7 +59,7 @@ export default function AdminDashboard({
             <Head title={t('ภาพรวมผู้ดูแลระบบ')} />
 
             <div className="mb-6">
-                <h1 className="text-2xl font-semibold">
+                <h1 className="page-title text-2xl font-semibold">
                     {t('ภาพรวมผู้ดูแลระบบ')}
                 </h1>
                 <p className="text-sm text-muted-foreground">
@@ -146,7 +146,7 @@ export default function AdminDashboard({
                 >
                     <p className="text-3xl font-bold">{announcements}</p>
                     <p className="text-xs text-muted-foreground">
-                        {t('ประกาศที่ครู/ผู้บริหารเห็นอยู่ตอนนี้')}
+                        {t('ประกาศที่แสดงต่อครูและผู้บริหารในขณะนี้')}
                     </p>
                 </Panel>
             </div>

@@ -6,7 +6,6 @@ import {
     Check,
     Info,
     ListChecks,
-    Search,
 } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
@@ -108,7 +107,17 @@ export default function TeacherDashboard({
         <>
             <Head title={t('ภาพรวม')} />
 
-            <ProfileCard profile={profile} />
+            <ProfileCard
+                profile={profile}
+                duties={duties}
+                facts={{
+                    term: currentPeriod?.academicYear ?? null,
+                    roundName: currentPeriod?.name ?? null,
+                    evaluationStatus:
+                        items.find((i) => i.type === 'evaluation')?.status ??
+                        null,
+                }}
+            />
 
             {newResult && (
                 <Link
@@ -119,7 +128,7 @@ export default function TeacherDashboard({
                         <Award className="size-8 shrink-0 text-green-700" />
                         <span>
                             <span className="block text-lg font-semibold">
-                                {t('ผลการประเมิน {{period}} ออกแล้ว', {
+                                {t('ประกาศผลการประเมิน {{period}} แล้ว', {
                                     period: newResult.periodName,
                                 })}
                                 {newResult.resultLevel && (
@@ -133,7 +142,7 @@ export default function TeacherDashboard({
                             </span>
                             <span className="block text-sm">
                                 {t(
-                                    'กดเพื่ออ่านผลและความเห็นของผู้บังคับบัญชา (การเปิดอ่านถือเป็นการรับทราบผล)',
+                                    'คลิกเพื่ออ่านผลและความเห็นของผู้บังคับบัญชา (การเปิดอ่านถือเป็นการรับทราบผล)',
                                 )}
                             </span>
                         </span>
@@ -148,20 +157,18 @@ export default function TeacherDashboard({
 
             <div className="mb-6 flex flex-col justify-between gap-3 lg:flex-row lg:items-center">
                 <div>
-                    <h1 className="flex flex-wrap items-center gap-3 text-2xl font-bold">
+                    <h1 className="page-title text-2xl font-bold">
                         {t('ภาพรวมแบบประเมินและภาระงาน')}
-                        {currentPeriod && (
-                            <span className="rounded-full border border-primary/30 bg-primary/5 px-3 py-0.5 text-sm font-semibold text-primary">
-                                {t('รอบประเมิน{{name}} / {{year}}', {
-                                    name: currentPeriod.name,
-                                    year: currentPeriod.academicYear.split(
-                                        '/',
-                                    )[0],
-                                })}
-                            </span>
-                        )}
                     </h1>
-                    <p className="text-sm text-muted-foreground">
+                    {currentPeriod && (
+                        <p className="mt-2 font-semibold text-primary">
+                            {t('รอบประเมิน{{name}} / {{year}}', {
+                                name: currentPeriod.name,
+                                year: currentPeriod.academicYear.split('/')[0],
+                            })}
+                        </p>
+                    )}
+                    <p className="mt-1 text-sm text-muted-foreground">
                         {t(
                             'ตรวจสอบสถานะแบบประเมินผลการปฏิบัติงานและภาระงานประจำปีการศึกษา',
                         )}
@@ -170,12 +177,12 @@ export default function TeacherDashboard({
                 {currentPeriod && periodWindow && (
                     <span
                         className={cn(
-                            'inline-flex w-fit items-center gap-2 rounded-xl border px-4 py-2 text-sm font-semibold',
+                            'inline-flex w-fit items-center gap-2 text-sm font-semibold',
                             currentPeriod.accepting
                                 ? periodWindow.tone === 'error'
-                                    ? 'border-amber-300 bg-amber-50 text-amber-900'
-                                    : 'border-emerald-200 bg-emerald-50 text-emerald-800'
-                                : 'border-red-200 bg-red-50 text-red-700',
+                                    ? 'text-amber-700'
+                                    : 'text-emerald-700'
+                                : 'text-red-700',
                         )}
                     >
                         <span
@@ -183,7 +190,7 @@ export default function TeacherDashboard({
                                 'size-2 rounded-full',
                                 currentPeriod.accepting
                                     ? periodWindow.tone === 'error'
-                                        ? 'bg-amber-500'
+                                        ? 'bg-amber-600'
                                         : 'bg-emerald-500'
                                     : 'bg-red-500',
                             )}
@@ -206,11 +213,19 @@ export default function TeacherDashboard({
                     value={periodWindow ? periodWindow.headline : '—'}
                     badge={
                         currentPeriod && !currentPeriod.accepting ? (
-                            <span className="rounded-md border border-red-200 bg-red-50 px-2 py-0.5 text-sm font-semibold text-red-700">
+                            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-red-700">
+                                <span
+                                    aria-hidden
+                                    className="size-2 rounded-full bg-current"
+                                />
                                 {t('สิ้นสุดกำหนด')}
                             </span>
                         ) : periodWindow?.tone === 'error' ? (
-                            <span className="rounded-md border border-amber-200 bg-amber-50 px-2 py-0.5 text-sm font-semibold text-amber-800">
+                            <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-700">
+                                <span
+                                    aria-hidden
+                                    className="size-2 rounded-full bg-current"
+                                />
                                 {t('ใกล้ปิดรับ')}
                             </span>
                         ) : null
@@ -220,7 +235,7 @@ export default function TeacherDashboard({
                             ? currentPeriod.accepting
                                 ? (periodWindow?.detail ?? t('เปิดรับแบบประเมิน'))
                                 : t('หมดเวลาส่งแบบประเมิน — ติดต่อผู้ดูแลระบบ')
-                            : t('ยังไม่เปิดรอบประเมิน'),
+                            : t('ยังไม่เปิดรอบการประเมิน'),
                     ]}
                 >
                     <p className="text-sm text-muted-foreground">
@@ -264,12 +279,12 @@ export default function TeacherDashboard({
                             className="flex items-center gap-1.5 text-sm font-medium text-destructive hover:underline"
                         >
                             <AlertTriangle className="size-4" />
-                            {t('มีงานเลยกำหนด — ดูรายการที่ค้าง')}
+                            {t('มีงานเลยกำหนด — กรุณาตรวจสอบรายการที่ค้าง')}
                         </button>
                     ) : (
                         <p className="flex items-center gap-1.5 text-sm font-medium text-emerald-700">
                             <Check className="size-4" />
-                            {t('ไม่มีงานค้างส่งที่เกินเวลา')}
+                            {t('ไม่มีงานค้างส่งที่เกินกำหนด')}
                         </p>
                     )}
                 </StatCard>
@@ -281,7 +296,7 @@ export default function TeacherDashboard({
                     value={`${stats.componentsDone}/${stats.componentsTotal}`}
                     aside={
                         <span className="text-sm font-semibold text-muted-foreground">
-                            {t('สำเร็จแล้ว {{percent}}%', { percent })}
+                            {t('ดำเนินการแล้ว {{percent}}%', { percent })}
                         </span>
                     }
                     footer={[
@@ -298,60 +313,46 @@ export default function TeacherDashboard({
                 </StatCard>
             </div>
 
-            <div className="flex flex-col overflow-hidden rounded-2xl border bg-card shadow-xs">
-                <div className="flex flex-col justify-between gap-4 border-b px-6 py-4 xl:flex-row xl:items-center">
-                    <h4 className="flex items-center gap-3 text-xl font-semibold">
-                        {t('รายการที่ต้องดำเนินการ')}
-                        <span className="rounded-full border bg-muted px-3 py-0.5 text-sm font-medium text-muted-foreground">
-                            {t('{{n}} งานต้องทำ', { n: lists.todo.length })}
-                        </span>
-                    </h4>
-                    <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
-                        <div
-                            role="tablist"
-                            className="flex overflow-x-auto rounded-xl border bg-muted p-1"
-                        >
-                            {TABS.map((item) => (
-                                <button
-                                    key={item.key}
-                                    type="button"
-                                    role="tab"
-                                    aria-selected={tab === item.key}
-                                    onClick={() => setTab(item.key)}
-                                    className={cn(
-                                        'rounded-lg px-4 py-2 text-sm font-medium whitespace-nowrap transition-all',
-                                        tab === item.key
-                                            ? 'bg-card text-primary shadow-sm'
-                                            : 'text-muted-foreground hover:text-foreground',
-                                    )}
-                                >
-                                    {t(item.label)} ({lists[item.key].length})
-                                </button>
-                            ))}
-                        </div>
-                        <label className="relative">
-                            <span className="sr-only">{t('ค้นหารายการ')}</span>
-                            <Search className="pointer-events-none absolute top-1/2 left-3 size-4 -translate-y-1/2 text-muted-foreground" />
-                            <input
-                                value={search}
-                                onChange={(e) => setSearch(e.target.value)}
-                                placeholder={t('ค้นหาชื่อรายการ...')}
-                                className="h-10 w-full rounded-xl border bg-card pr-3 pl-9 text-sm outline-none focus:border-primary focus:ring-4 focus:ring-primary/10 sm:w-56"
-                            />
-                        </label>
+            <WorkItemTable
+                key={tab}
+                items={visible}
+                title={t('รายการที่ต้องดำเนินการ')}
+                meta={[t('ต้องดำเนินการ {{n}} รายการ', { n: lists.todo.length })]}
+                search={{
+                    value: search,
+                    onChange: setSearch,
+                    placeholder: t('ค้นหาชื่อรายการ...'),
+                }}
+                toolbar={
+                    <div
+                        role="tablist"
+                        className="flex overflow-x-auto rounded-xl border bg-muted p-1"
+                    >
+                        {TABS.map((item) => (
+                            <button
+                                key={item.key}
+                                type="button"
+                                role="tab"
+                                aria-selected={tab === item.key}
+                                onClick={() => setTab(item.key)}
+                                className={cn(
+                                    'rounded-lg px-4 py-2 text-sm font-medium whitespace-nowrap transition-all',
+                                    tab === item.key
+                                        ? 'bg-card text-primary shadow-sm'
+                                        : 'text-muted-foreground hover:text-foreground',
+                                )}
+                            >
+                                {t(item.label)} ({lists[item.key].length})
+                            </button>
+                        ))}
                     </div>
-                </div>
-
-                <WorkItemTable
-                    key={tab}
-                    items={visible}
-                    emptyText={
-                        search
-                            ? t('ไม่พบรายการที่ค้นหา')
-                            : t(TABS.find((item) => item.key === tab)!.empty)
-                    }
-                />
-            </div>
+                }
+                emptyText={
+                    search
+                        ? t('ไม่พบรายการที่ค้นหา')
+                        : t(TABS.find((item) => item.key === tab)!.empty)
+                }
+            />
 
             {currentPeriod && !currentPeriod.accepting && (
                 <div className="mt-6 flex items-center gap-3 rounded-2xl border border-primary/15 bg-primary/5 px-5 py-4 text-sm">
@@ -362,7 +363,7 @@ export default function TeacherDashboard({
                         </span>{' '}
                         <span className="text-muted-foreground">
                             {t(
-                                'ติดต่อผู้ดูแลระบบของโรงเรียน เพื่อขอขยายเวลาเป็นรายบุคคล',
+                                'กรุณาติดต่อผู้ดูแลระบบของโรงเรียนเพื่อขอขยายเวลาเป็นรายบุคคล',
                             )}
                         </span>
                     </span>

@@ -37,7 +37,7 @@ class StoreEvidenceRequest extends FormRequest
             'file.required' => __('กรุณาเลือกไฟล์'),
             'file.mimes' => __('รองรับเฉพาะไฟล์ PDF, JPG, PNG, DOCX และ XLSX'),
             'file.max' => __('ไฟล์ต้องมีขนาดไม่เกิน 10 MB'),
-            'file.uploaded' => __('อัปโหลดไฟล์ไม่สำเร็จ (ขนาดไฟล์อาจเกินที่เซิร์ฟเวอร์กำหนด)'),
+            'file.uploaded' => __('อัปโหลดไฟล์ไม่สำเร็จ (ขนาดไฟล์อาจเกินกว่าที่เซิร์ฟเวอร์กำหนด)'),
         ];
     }
 }

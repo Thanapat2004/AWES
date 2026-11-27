@@ -1,4 +1,5 @@
 import { Link, usePage } from '@inertiajs/react';
+import { LifeBuoy } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import AppLogoIcon from '@/components/app-logo-icon';
 import { LanguageSwitcher, LocaleSync } from '@/components/language-switcher';
@@ -20,13 +21,11 @@ export default function AuthSimpleLayout({
     const year = displayYear();
 
     return (
-        <div className="flex min-h-svh flex-col bg-[#f5f7fb] text-foreground">
+        <div className="flex min-h-svh flex-col bg-[#f5f6f8] text-foreground">
             <LocaleSync />
-            <header className="flex items-center justify-between gap-4 px-4 py-4 sm:px-8">
+            <header className="flex items-center justify-between gap-4 px-5 py-5 sm:px-10">
                 <Link href={home()} className="flex items-center gap-3">
-                    <span className="flex size-11 items-center justify-center rounded-xl bg-primary text-sm font-bold text-primary-foreground">
-                        {school.initials}
-                    </span>
+                    <AppLogoIcon className="size-10" />
                     <span className="leading-tight">
                         <span className="block font-semibold">
                             {school.name}
@@ -38,55 +37,64 @@ export default function AuthSimpleLayout({
                         )}
                     </span>
                 </Link>
-                <div className="flex items-center gap-2">
+                <div className="flex items-center gap-3">
                     {currentTerm && (
-                        <span className="hidden rounded-full border bg-card px-4 py-1.5 text-sm font-medium text-muted-foreground shadow-xs sm:inline">
+                        <span className="hidden text-sm font-medium text-muted-foreground sm:inline">
                             {currentTerm}
                         </span>
                     )}
-                    <LanguageSwitcher className="bg-card shadow-xs" />
+                    <LanguageSwitcher className="bg-card" />
                 </div>
             </header>
 
-            <main className="flex flex-1 flex-col items-center justify-center px-4 py-10">
-                <div className="w-full max-w-[440px] rounded-3xl border bg-card px-6 py-8 shadow-[0_20px_60px_-30px_rgba(19,27,46,0.25)] sm:px-9">
-                    <div className="mb-6 flex flex-col items-center gap-3 text-center">
-                        <AppLogoIcon className="size-7" />
-                        <div className="space-y-1.5">
-                            <h1 className="text-base font-bold text-balance text-primary sm:text-lg">
-                                {title ? t(title) : brand.full}
-                            </h1>
-                            {!title && (
-                                <p className="text-xs font-medium tracking-wide text-muted-foreground">
-                                    {brand.name_en} ({brand.acronym})
-                                </p>
-                            )}
-                            {description && (
-                                <p className="text-sm text-balance text-muted-foreground">
-                                    {t(description)}
-                                </p>
-                            )}
+            {/* Microsoft-style sign-in (rounded): white card, soft shadow, left-aligned, roomy padding */}
+            <main className="flex flex-1 flex-col items-center justify-center px-4 py-12 sm:py-16">
+                <div className="w-full max-w-[440px] rounded-2xl bg-card px-7 py-9 shadow-[0_2px_6px_rgba(0,0,0,0.12),0_8px_24px_-12px_rgba(0,0,0,0.18)] sm:px-11 sm:py-11">
+                    <div className="flex items-center gap-3">
+                        <AppLogoIcon className="size-11" />
+                        <div className="min-w-0 leading-tight">
+                            <p className="text-sm font-semibold">
+                                {brand.full}
+                            </p>
+                            <p className="mt-0.5 text-[0.7rem] tracking-wide text-muted-foreground">
+                                {brand.name_en} ({brand.acronym})
+                            </p>
                         </div>
                     </div>
-                    {children}
+
+                    <h1 className="mt-8 text-2xl font-semibold text-foreground">
+                        {title ? t(title) : t('เข้าสู่ระบบ')}
+                    </h1>
+                    {description && (
+                        <p className="mt-2 text-sm text-muted-foreground">
+                            {t(description)}
+                        </p>
+                    )}
+
+                    <div className="mt-7">{children}</div>
                 </div>
 
-                <p className="mt-6 max-w-[440px] text-center text-sm text-muted-foreground">
-                    {t('หากลืมรหัสผ่านหรือเข้าใช้งานไม่ได้ กรุณาติดต่อ')}
-                    <span className="block font-medium text-primary">
-                        {school.support_name}
-                    </span>
-                    {school.support_phone && (
-                        <span className="mt-0.5 block text-xs">
-                            {t('โทร. {{phone}} ในวันและเวลาราชการ', {
-                                phone: school.support_phone,
-                            })}
+                {/* like Microsoft's "Sign-in options" card: help for people who cannot sign in */}
+                <div className="mt-5 flex w-full max-w-[440px] items-start gap-4 rounded-2xl bg-card px-7 py-5 shadow-[0_2px_6px_rgba(0,0,0,0.12)] sm:px-11">
+                    <LifeBuoy className="mt-0.5 size-6 shrink-0 text-primary" />
+                    <p className="text-sm text-muted-foreground">
+                        {t('หากลืมรหัสผ่านหรือไม่สามารถเข้าใช้งานได้ กรุณาติดต่อ')}
+                        <span className="mt-1 block font-semibold text-foreground">
+                            {school.support_name}
                         </span>
-                    )}
-                </p>
+                        {school.support_email && (
+                            <a
+                                href={`mailto:${school.support_email}`}
+                                className="mt-0.5 inline-block font-medium text-primary hover:underline"
+                            >
+                                {school.support_email}
+                            </a>
+                        )}
+                    </p>
+                </div>
             </main>
 
-            <footer className="border-t bg-card/60 px-4 py-5 text-center text-sm text-muted-foreground sm:px-8">
+            <footer className="px-5 py-6 text-center text-xs text-muted-foreground sm:px-10">
                 © {year} {school.name} {school.address}
             </footer>
         </div>

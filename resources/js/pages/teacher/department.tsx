@@ -48,14 +48,16 @@ export default function MyDepartment({
             <Head title={t('กลุ่มสาระ')} />
 
             <div className="mb-6">
-                <h1 className="text-2xl font-bold">{t('กลุ่มสาระ')}</h1>
+                <h1 className="page-title text-2xl font-bold">
+                    {t('กลุ่มสาระ')}
+                </h1>
                 <p className="text-sm text-muted-foreground">
                     {department
                         ? t('กลุ่มสาระ{{name}} · {{n}} คน', {
                               name: t(department),
                               n: total,
                           })
-                        : t('ยังไม่ได้ระบุกลุ่มสาระของคุณ')}
+                        : t('ยังไม่ได้ระบุกลุ่มสาระของท่าน')}
                 </p>
             </div>
 
@@ -101,7 +103,7 @@ export default function MyDepartment({
 
             {!department ? (
                 <p className="rounded-2xl border bg-card p-10 text-center text-muted-foreground">
-                    {t('ยังไม่ได้ระบุกลุ่มสาระของคุณ — ติดต่อผู้ดูแลระบบเพื่อแก้ไขข้อมูล')}
+                    {t('ยังไม่ได้ระบุกลุ่มสาระของท่าน — กรุณาติดต่อผู้ดูแลระบบเพื่อแก้ไขข้อมูล')}
                 </p>
             ) : (
                 <section className="rounded-2xl border bg-card p-6 shadow-xs">

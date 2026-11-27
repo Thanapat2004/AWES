@@ -178,7 +178,7 @@ class EvaluationController extends Controller
             'result_level' => $result?->result_level,
         ]);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('ยืนยันผลการประเมินเรียบร้อย')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('ยืนยันผลการประเมินเรียบร้อยแล้ว')]);
 
         return to_route('supervisor.evaluations.show', $evaluation);
     }
@@ -207,7 +207,7 @@ class EvaluationController extends Controller
 
         ActivityLogger::log('evaluation.notified', $evaluation, 'บันทึกการแจ้งผลการประเมิน (ครูไม่ลงนามรับทราบ)', new: $data);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('บันทึกการแจ้งผลแล้ว')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('บันทึกการแจ้งผลเรียบร้อยแล้ว')]);
 
         return back();
     }

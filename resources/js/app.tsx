@@ -5,7 +5,7 @@ import { TooltipProvider } from '@/components/ui/tooltip';
 import AdminLayout from '@/layouts/admin-layout';
 import AuthLayout from '@/layouts/auth-layout';
 import TeacherLayout from '@/layouts/teacher-layout';
-import i18n from '@/i18n';
+import i18n, { applyLocale } from '@/i18n';
 
 const appName =
     import.meta.env.VITE_APP_NAME || 'ระบบประเมินภาระงานครูโรงเรียนพานพิทยาคม';
@@ -25,7 +25,10 @@ void createInertiaApp({
         }
     },
     strictMode: true,
-    withApp(app) {
+    withApp(app, { page }) {
+        // SSR renders each request with its own language; the browser starts in the page's language
+        applyLocale(page.props.locale);
+
         return (
             <TooltipProvider delayDuration={0}>
                 {app}

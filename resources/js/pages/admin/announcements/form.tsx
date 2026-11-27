@@ -161,7 +161,7 @@ export default function AnnouncementForm({
                                 'flex items-start gap-2 rounded-lg px-3 py-2 text-sm font-medium',
                                 announcement.status === 'published'
                                     ? 'bg-emerald-100 text-emerald-900'
-                                    : 'bg-amber-100 text-amber-900',
+                                    : 'bg-amber-400 text-amber-950',
                             )}
                         >
                             {announcement.status === 'published' ? (
@@ -171,10 +171,10 @@ export default function AnnouncementForm({
                             )}
                             {announcement.status === 'published'
                                 ? t(
-                                      'เผยแพร่อยู่ — ครูเห็นประกาศนี้ (ตามกลุ่มผู้อ่านและวันเวลา)',
+                                      'เผยแพร่อยู่ — ประกาศนี้แสดงต่อครู (ตามกลุ่มผู้อ่านและวันเวลาที่กำหนด)',
                                   )
                                 : t(
-                                      'ร่าง — ยังไม่แสดงให้ครูเห็น กด “เผยแพร่” เมื่อพร้อม',
+                                      'ร่าง — ยังไม่แสดงให้ครูเห็น คลิก “เผยแพร่” เมื่อพร้อม',
                                   )}
                         </div>
                         <InputError message={errors.status} />
@@ -227,7 +227,7 @@ export default function AnnouncementForm({
                             label={t('วันเวลาเผยแพร่')}
                             error={errors.published_at}
                             hint={t(
-                                'เว้นว่าง = ทันทีที่บันทึกเป็น “เผยแพร่” · ตั้งล่วงหน้าได้',
+                                'เว้นว่าง = เผยแพร่ทันทีที่บันทึกเป็น “เผยแพร่” · สามารถกำหนดล่วงหน้าได้',
                             )}
                         >
                             <Input
@@ -242,7 +242,7 @@ export default function AnnouncementForm({
                             label={t('วันหมดอายุ')}
                             error={errors.expires_at}
                             hint={t(
-                                'หลังเวลานี้ครูจะไม่เห็นประกาศ · เว้นว่าง = ไม่หมดอายุ',
+                                'เมื่อพ้นเวลานี้ ประกาศจะไม่แสดงต่อครู · เว้นว่าง = ไม่มีวันหมดอายุ',
                             )}
                         >
                             <Input

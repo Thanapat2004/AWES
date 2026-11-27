@@ -64,34 +64,40 @@
     --color-sidebar-border: var(--sidebar-border);
     --color-sidebar-ring: var(--sidebar-ring);
 
+    /* The one yellow of the system (notice bars, "ใหม่" chips, selection bars, warnings): a soft warm
+       yellow, not a neon one — every bg-amber-400 / border-amber-500 uses these. Text stays amber-950. */
+    --color-amber-400: #fbe3a0;
+    --color-amber-500: #f2cf73;
+
     /* Design tokens from docs/design/teacher-dashboard.html that shadcn has no slot for */
-    --color-primary-container: #1e40af;
-    --color-on-primary-container: #a8b8ff;
+    --color-primary-container: #6d28d9;
+    --color-on-primary-container: #f5f0ff;
     --color-error-container: #ffdad6;
-    --color-surface-container: #eaedff;
+    --color-surface-container: #eef0f3;
 }
 
+/* School colours ม่วง-ขาว (โรงเรียนพานพิทยาคม): royal purple accents on neutral off-white (no purple tint) */
 :root,
 .force-light {
-    --background: #faf8ff;
-    --foreground: #131b2e;
+    --background: #f5f6f8;
+    --foreground: #1b1c22;
     --card: #ffffff;
     --card-foreground: oklch(0.145 0 0);
     --popover: oklch(1 0 0);
     --popover-foreground: oklch(0.145 0 0);
-    --primary: #00288e;
+    --primary: #5b21b6;
     --primary-foreground: #ffffff;
     --secondary: oklch(0.97 0 0);
-    --secondary-foreground: #515f74;
-    --muted: #f2f3ff;
-    --muted-foreground: #444653;
-    --accent: #e2e7ff;
+    --secondary-foreground: #5a5e69;
+    --muted: #f1f2f5;
+    --muted-foreground: #4b4f5a;
+    --accent: #eceef2;
     --accent-foreground: oklch(0.205 0 0);
     --destructive: #ba1a1a;
     --destructive-foreground: oklch(0.577 0.245 27.325);
-    --border: #c4c5d5;
-    --input: #c4c5d5;
-    --ring: #00288e;
+    --border: #e1e3e8;
+    --input: #d5d8de;
+    --ring: #5b21b6;
     --chart-1: oklch(0.646 0.222 41.116);
     --chart-2: oklch(0.6 0.118 184.704);
     --chart-3: oklch(0.398 0.07 227.392);
@@ -331,4 +337,69 @@ body:has(.org-print-page) {
     body:has(.org-print-page) .min-h-screen {
         min-height: 0 !important;
     }
+}
+
+/* ---------------------------------------------------------------------------------------------
+   Depth — soft, purple-tinted layered shadows on every card / panel (school theme ม่วง-ขาว).
+   Unlayered on purpose: it wins over per-element shadow-xs/sm utilities, so all pages match.
+   Matches any bordered bg-card box with a large radius (sections, tables, tiles, org-chart nodes)
+   and the shadcn <Card>. Clickable cards lift slightly on hover.
+   --------------------------------------------------------------------------------------------- */
+:root {
+    --shadow-card:
+        0 1px 2px rgb(28 21 48 / 0.05), 0 4px 14px -4px rgb(59 15 112 / 0.1);
+    --shadow-card-hover:
+        0 2px 4px rgb(28 21 48 / 0.06), 0 12px 28px -8px rgb(59 15 112 / 0.2);
+    --shadow-bar:
+        0 1px 3px rgb(28 21 48 / 0.06), 0 6px 16px -10px rgb(59 15 112 / 0.18);
+}
+
+:is(.rounded-xl, .rounded-2xl, .rounded-3xl).border.bg-card,
+[data-slot='card'] {
+    box-shadow: var(--shadow-card);
+}
+
+a:is(.rounded-xl, .rounded-2xl).border.bg-card,
+button:is(.rounded-xl, .rounded-2xl).border.bg-card {
+    transition:
+        box-shadow 0.2s ease,
+        transform 0.2s ease;
+}
+
+a:is(.rounded-xl, .rounded-2xl).border.bg-card:hover,
+button:is(.rounded-xl, .rounded-2xl).border.bg-card:hover {
+    box-shadow: var(--shadow-card-hover);
+    transform: translateY(-1px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    a:is(.rounded-xl, .rounded-2xl).border.bg-card:hover,
+    button:is(.rounded-xl, .rounded-2xl).border.bg-card:hover {
+        transform: none;
+    }
+}
+
+/* nothing on paper — printed pages (ทำเนียบ, แผนผัง, คู่มือ) stay flat */
+@media print {
+    :is(.rounded-xl, .rounded-2xl, .rounded-3xl).border.bg-card,
+    [data-slot='card'] {
+        box-shadow: none;
+    }
+}
+
+/* Page heading: a purple bar in front of the main title of every page (| ภาพรวม…) */
+.page-title {
+    position: relative;
+    padding-left: 0.875rem;
+}
+
+.page-title::before {
+    content: '';
+    position: absolute;
+    top: 0.15em;
+    bottom: 0.15em;
+    left: 0;
+    width: 4px;
+    border-radius: 9999px;
+    background: var(--primary);
 }

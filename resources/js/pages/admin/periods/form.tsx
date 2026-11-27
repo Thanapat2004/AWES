@@ -68,7 +68,7 @@ export default function PeriodForm({ period, options }: Props) {
             <PageHeader
                 title={title}
                 description={t(
-                    'เวลาทั้งหมดเป็นเวลาประเทศไทย (Asia/Bangkok) · รอบใหม่เริ่มเป็น “ร่าง” จนกว่าจะกดเปิด',
+                    'เวลาทั้งหมดเป็นเวลาประเทศไทย (Asia/Bangkok) · รอบใหม่จะมีสถานะ “ร่าง” จนกว่าจะเปิดรอบ',
                 )}
                 actions={
                     <Button variant="outline" asChild>
@@ -193,7 +193,7 @@ export default function PeriodForm({ period, options }: Props) {
                     <Field
                         label={t('เปิดกรอก')}
                         error={errors.opens_at}
-                        hint={t('เว้นว่าง = เปิดทันทีเมื่อกด “เปิดตอนนี้”')}
+                        hint={t('เว้นว่าง = เปิดเมื่อคลิก “เปิดทันที”')}
                     >
                         <Input
                             type="datetime-local"
@@ -206,7 +206,7 @@ export default function PeriodForm({ period, options }: Props) {
                     <Field
                         label={t('ปิดรับอัตโนมัติ')}
                         error={errors.closes_at}
-                        hint={t('เว้นว่าง = เปิดจนกว่าจะกด “ปิดตอนนี้”')}
+                        hint={t('เว้นว่าง = เปิดจนกว่าจะคลิก “ปิดทันที”')}
                     >
                         <Input
                             type="datetime-local"
@@ -237,7 +237,7 @@ export default function PeriodForm({ period, options }: Props) {
                     <Field
                         label={t('กำหนดผู้อำนวยการประเมินเสร็จ')}
                         error={errors.review_closes_at}
-                        hint={t('ใช้แจ้งเตือนเท่านั้น ไม่ปิดการประเมิน')}
+                        hint={t('ใช้สำหรับการแจ้งเตือนเท่านั้น ไม่มีผลปิดการประเมิน')}
                     >
                         <Input
                             type="datetime-local"

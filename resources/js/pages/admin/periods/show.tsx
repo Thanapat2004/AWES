@@ -4,7 +4,6 @@ import {
     CalendarClock,
     Pencil,
     RotateCcw,
-    Search,
     Trash2,
     X,
 } from 'lucide-react';
@@ -17,6 +16,7 @@ import { PageHeader } from '@/components/admin/page-header';
 import { PeriodStateBadge, timeLeft } from '@/components/admin/period-state';
 import InputError from '@/components/input-error';
 import { PersonPhoto } from '@/components/person-photo';
+import { TablePanel } from '@/components/table-panel';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
 import {
@@ -86,14 +86,17 @@ type Props = {
 const STATUS: Record<string, { label: string; className: string }> = {
     not_started: {
         label: 'ยังไม่เริ่ม',
-        className: 'bg-muted text-muted-foreground',
+        className: 'text-muted-foreground',
     },
-    draft: { label: 'กำลังกรอก', className: 'bg-sky-100 text-sky-900' },
-    returned: { label: 'ส่งกลับให้แก้', className: 'bg-amber-100 text-amber-900' },
-    submitted: { label: 'ส่งแล้ว', className: 'bg-emerald-100 text-emerald-900' },
+    draft: { label: 'กำลังกรอก', className: 'text-sky-700' },
+    returned: {
+        label: 'ส่งกลับให้แก้ไข',
+        className: 'text-amber-700',
+    },
+    submitted: { label: 'ส่งแล้ว', className: 'text-emerald-700' },
     reviewed: {
         label: 'ประเมินแล้ว',
-        className: 'bg-violet-100 text-violet-900',
+        className: 'text-violet-700',
     },
 };
 
@@ -209,7 +212,7 @@ export default function PeriodShow({
                     →{' '}
                     {period.closesAt
                         ? formatThaiDateTime(period.closesAt)
-                        : t('จนกว่าจะปิดเอง')}
+                        : t('จนกว่าจะสั่งปิด')}
                     {left && (
                         <span
                             className={cn(
@@ -290,30 +293,27 @@ export default function PeriodShow({
                 </section>
             )}
 
-            <div className="overflow-hidden rounded-xl border bg-card">
-                <div className="flex flex-wrap items-center gap-2 border-b p-3">
-                    <form
-                        className="relative min-w-56 flex-1"
-                        onSubmit={(e) => {
-                            e.preventDefault();
-                            router.get(
-                                show(period.id, {
-                                    query: query ? { search: query } : {},
-                                }).url,
-                                {},
-                                { preserveState: true, replace: true },
-                            );
-                        }}
-                    >
-                        <Search className="pointer-events-none absolute top-2.5 left-3 size-4 text-muted-foreground" />
-                        <Input
-                            value={query}
-                            onChange={(e) => setQuery(e.target.value)}
-                            placeholder={t('ค้นหาชื่อครู หรือกลุ่มสาระ แล้วกด Enter')}
-                            className="pl-9"
-                            aria-label={t('ค้นหาครู')}
-                        />
-                    </form>
+            <TablePanel
+                title={t('รายชื่อครูในรอบนี้')}
+                meta={[
+                    t('{{n}} คน', { n: teachers.length }),
+                    selected.length > 0 &&
+                        t('เลือกแล้ว {{n}} คน', { n: selected.length }),
+                ]}
+                search={{
+                    value: query,
+                    onChange: setQuery,
+                    onSubmit: (value) =>
+                        router.get(
+                            show(period.id, {
+                                query: value ? { search: value } : {},
+                            }).url,
+                            {},
+                            { preserveState: true, replace: true },
+                        ),
+                    placeholder: t('ค้นหาชื่อครู หรือกลุ่มสาระ แล้วกด Enter'),
+                }}
+                actions={
                     <Button
                         disabled={selected.length === 0}
                         onClick={() => setExtendOpen(true)}
@@ -321,7 +321,8 @@ export default function PeriodShow({
                         <CalendarClock />{' '}
                         {t('ขยายเวลา ({{n}})', { n: selected.length })}
                     </Button>
-                </div>
+                }
+            >
                 <Table>
                     <TableHeader>
                         <TableRow>
@@ -402,10 +403,14 @@ export default function PeriodShow({
                                     <TableCell>
                                         <span
                                             className={cn(
-                                                'rounded-full px-2 py-0.5 text-xs font-semibold',
+                                                'inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap',
                                                 status.className,
                                             )}
                                         >
+                                            <span
+                                                aria-hidden
+                                                className="size-2 rounded-full bg-current"
+                                            />
                                             {t(status.label)}
                                         </span>
                                         {row.submittedAt && (
@@ -453,7 +458,7 @@ export default function PeriodShow({
                                                             row.evaluationId,
                                                         )}
                                                     >
-                                                        {t('ดู')}
+                                                        {t('ดูรายละเอียด')}
                                                     </Link>
                                                 </Button>
                                             )}
@@ -474,7 +479,7 @@ export default function PeriodShow({
                         )}
                     </TableBody>
                 </Table>
-            </div>
+            </TablePanel>
 
             <Dialog open={extendOpen} onOpenChange={setExtendOpen}>
                 <DialogContent className="force-light sm:max-w-md">
@@ -487,7 +492,7 @@ export default function PeriodShow({
                             </DialogTitle>
                             <DialogDescription>
                                 {t(
-                                    'ครูที่ได้รับการขยายเวลาจะกรอกและส่งได้ต่อหลังเวลาปิดรับ จนถึงเวลาที่กำหนด',
+                                    'ครูที่ได้รับการขยายเวลาจะสามารถกรอกและส่งแบบประเมินต่อได้หลังเวลาปิดรับ จนถึงเวลาที่กำหนด',
                                 )}
                             </DialogDescription>
                         </DialogHeader>
@@ -513,7 +518,7 @@ export default function PeriodShow({
                                 onChange={(e) =>
                                     extendForm.setData('reason', e.target.value)
                                 }
-                                placeholder={t('เช่น ลาป่วยช่วงปิดรับ')}
+                                placeholder={t('เช่น ลาป่วยในช่วงปิดรับ')}
                                 maxLength={255}
                             />
                             <InputError
@@ -563,10 +568,12 @@ export default function PeriodShow({
                                 })}
                             </DialogTitle>
                             <DialogDescription>
-                                {t('แบบประเมินจะกลับเป็น “ร่าง” ครูต้องส่งใหม่อีกครั้ง')}
+                                {t(
+                                    'แบบประเมินจะกลับเป็นสถานะ “ร่าง” และครูต้องส่งใหม่อีกครั้ง',
+                                )}
                                 {period.state !== 'open' &&
                                     ' · ' +
-                                        t('รอบนี้ปิดรับแล้ว ควรขยายเวลาให้ครูคนนี้ด้วย')}
+                                        t('รอบนี้ปิดรับแล้ว ควรขยายเวลาให้ครูท่านนี้ด้วย')}
                             </DialogDescription>
                         </DialogHeader>
                         <div className="space-y-1.5">

@@ -1,23 +1,16 @@
 import { Head, Link, router } from '@inertiajs/react';
-import {
-    ArrowDown,
-    ArrowUp,
-    Download,
-    FileUp,
-    Search,
-    UserPlus,
-} from 'lucide-react';
+import { ArrowDown, ArrowUp, Download, FileUp, UserPlus } from 'lucide-react';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { ConfirmDialog } from '@/components/admin/confirm-dialog';
 import { useSecureAction } from '@/components/admin/confirm-password';
 import { PageHeader, selectClass } from '@/components/admin/page-header';
+import { TablePanel } from '@/components/table-panel';
 import { Pagination } from '@/components/admin/pagination';
 import { AccountStatus, RoleBadge } from '@/components/admin/role-badge';
 import { PersonPhoto } from '@/components/person-photo';
 import { Button } from '@/components/ui/button';
 import { Checkbox } from '@/components/ui/checkbox';
-import { Input } from '@/components/ui/input';
 import {
     Table,
     TableBody,
@@ -142,14 +135,22 @@ export default function UsersIndex({ users, filters, options, counts }: Props) {
             <Head title={t('ผู้ใช้งาน')} />
             <PageHeader
                 title={t('ผู้ใช้งาน')}
-                description={t(
-                    'ทั้งหมด {{total}} บัญชี · ปิดใช้งาน {{inactive}} · ต้องเปลี่ยนรหัสผ่าน {{mustChange}}',
-                    {
-                        total: counts.total,
-                        inactive: counts.inactive,
-                        mustChange: counts.mustChange,
-                    },
-                )}
+                description={t('จัดการบัญชีผู้ใช้ บทบาท และสถานะการใช้งาน')}
+            />
+
+            <TablePanel
+                title={t('รายชื่อผู้ใช้')}
+                meta={[
+                    t('ทั้งหมด {{n}} บัญชี', { n: counts.total }),
+                    t('ปิดใช้งาน {{n}}', { n: counts.inactive }),
+                    t('ต้องเปลี่ยนรหัสผ่าน {{n}}', { n: counts.mustChange }),
+                ]}
+                search={{
+                    value: search,
+                    onChange: setSearch,
+                    onSubmit: (value) => apply({ search: value }),
+                    placeholder: t('ค้นหา ชื่อ / ชื่อผู้ใช้ / อีเมล'),
+                }}
                 actions={
                     <>
                         <Button variant="outline" asChild>
@@ -169,98 +170,78 @@ export default function UsersIndex({ users, filters, options, counts }: Props) {
                         </Button>
                     </>
                 }
-            />
-
-            <div className="overflow-hidden rounded-xl border bg-card">
-                <div className="flex flex-wrap items-center gap-2 border-b p-3">
-                    <form
-                        className="relative min-w-56 flex-1"
-                        onSubmit={(e) => {
-                            e.preventDefault();
-                            apply({ search });
-                        }}
-                    >
-                        <Search className="pointer-events-none absolute top-2.5 left-3 size-4 text-muted-foreground" />
-                        <Input
-                            value={search}
-                            onChange={(e) => setSearch(e.target.value)}
-                            onBlur={() =>
-                                search !== (filters.search ?? '') &&
-                                apply({ search })
+                toolbar={
+                    <div className="flex flex-wrap items-center gap-2">
+                        <select
+                            aria-label={t('บทบาท')}
+                            className={selectClass}
+                            value={filters.role ?? ''}
+                            onChange={(e) =>
+                                apply({ role: e.target.value || null })
                             }
-                            placeholder={t('ค้นหา ชื่อ / ชื่อผู้ใช้ / อีเมล')}
-                            className="pl-9"
-                            aria-label={t('ค้นหาผู้ใช้')}
-                        />
-                    </form>
-                    <select
-                        aria-label={t('บทบาท')}
-                        className={selectClass}
-                        value={filters.role ?? ''}
-                        onChange={(e) =>
-                            apply({ role: e.target.value || null })
-                        }
-                    >
-                        <option value="">{t('ทุกบทบาท')}</option>
-                        {options.roles.map((r) => (
-                            <option key={r.id} value={r.name}>
-                                {r.label}
+                        >
+                            <option value="">{t('ทุกบทบาท')}</option>
+                            {options.roles.map((r) => (
+                                <option key={r.id} value={r.name}>
+                                    {r.label}
+                                </option>
+                            ))}
+                        </select>
+                        <select
+                            aria-label={t('กลุ่มสาระ')}
+                            className={selectClass}
+                            value={filters.department ?? ''}
+                            onChange={(e) =>
+                                apply({ department: e.target.value || null })
+                            }
+                        >
+                            <option value="">{t('ทุกกลุ่มสาระ')}</option>
+                            {options.departments.map((d) => (
+                                <option key={d} value={d}>
+                                    {t(d)}
+                                </option>
+                            ))}
+                        </select>
+                        <select
+                            aria-label={t('สังกัดกลุ่มงาน')}
+                            className={selectClass}
+                            value={filters.workGroup ?? ''}
+                            onChange={(e) =>
+                                apply({
+                                    workGroup: e.target.value
+                                        ? Number(e.target.value)
+                                        : null,
+                                })
+                            }
+                        >
+                            <option value="">{t('ทุกสังกัด')}</option>
+                            {options.workGroups.map((w) => (
+                                <option key={w.id} value={w.id}>
+                                    {t(w.name)}
+                                </option>
+                            ))}
+                        </select>
+                        <select
+                            aria-label={t('สถานะ')}
+                            className={selectClass}
+                            value={filters.status ?? ''}
+                            onChange={(e) =>
+                                apply({ status: e.target.value || null })
+                            }
+                        >
+                            <option value="">{t('ทุกสถานะ')}</option>
+                            <option value="active">{t('ใช้งาน')}</option>
+                            <option value="inactive">{t('ปิดใช้งาน')}</option>
+                            <option value="must_change">
+                                {t('ต้องเปลี่ยนรหัสผ่าน')}
                             </option>
-                        ))}
-                    </select>
-                    <select
-                        aria-label={t('กลุ่มสาระ')}
-                        className={selectClass}
-                        value={filters.department ?? ''}
-                        onChange={(e) =>
-                            apply({ department: e.target.value || null })
-                        }
-                    >
-                        <option value="">{t('ทุกกลุ่มสาระ')}</option>
-                        {options.departments.map((d) => (
-                            <option key={d} value={d}>
-                                {t(d)}
-                            </option>
-                        ))}
-                    </select>
-                    <select
-                        aria-label={t('สังกัดกลุ่มงาน')}
-                        className={selectClass}
-                        value={filters.workGroup ?? ''}
-                        onChange={(e) =>
-                            apply({
-                                workGroup: e.target.value
-                                    ? Number(e.target.value)
-                                    : null,
-                            })
-                        }
-                    >
-                        <option value="">{t('ทุกสังกัด')}</option>
-                        {options.workGroups.map((w) => (
-                            <option key={w.id} value={w.id}>
-                                {t(w.name)}
-                            </option>
-                        ))}
-                    </select>
-                    <select
-                        aria-label={t('สถานะ')}
-                        className={selectClass}
-                        value={filters.status ?? ''}
-                        onChange={(e) =>
-                            apply({ status: e.target.value || null })
-                        }
-                    >
-                        <option value="">{t('ทุกสถานะ')}</option>
-                        <option value="active">{t('ใช้งาน')}</option>
-                        <option value="inactive">{t('ปิดใช้งาน')}</option>
-                        <option value="must_change">
-                            {t('ต้องเปลี่ยนรหัสผ่าน')}
-                        </option>
-                    </select>
-                </div>
-
+                        </select>
+                    </div>
+                }
+                footer={<Pagination page={users} />}
+            >
                 {selected.length > 0 && (
-                    <div className="flex flex-wrap items-center gap-2 border-b bg-primary-container/40 px-4 py-2 text-sm">
+                    <div className="mx-2 mb-2 flex flex-wrap items-center gap-2 rounded-lg border border-amber-500 bg-amber-400 px-4 py-2 text-sm text-amber-950">
                         <span className="font-semibold">
                             {t('เลือก {{n}} บัญชี', { n: selected.length })}
                         </span>
@@ -281,7 +262,7 @@ export default function UsersIndex({ users, filters, options, counts }: Props) {
                             variant="ghost"
                             onClick={() => setSelected([])}
                         >
-                            {t('ล้างที่เลือก')}
+                            {t('ล้างรายการที่เลือก')}
                         </Button>
                     </div>
                 )}
@@ -403,14 +384,13 @@ export default function UsersIndex({ users, filters, options, counts }: Props) {
                                     colSpan={6}
                                     className="py-10 text-center text-muted-foreground"
                                 >
-                                    {t('ไม่พบผู้ใช้ตามเงื่อนไข')}
+                                    {t('ไม่พบผู้ใช้ตามเงื่อนไขที่ระบุ')}
                                 </TableCell>
                             </TableRow>
                         )}
                     </TableBody>
                 </Table>
-                <Pagination page={users} />
-            </div>
+            </TablePanel>
 
             <ConfirmDialog
                 open={bulkAction !== null}
@@ -422,11 +402,11 @@ export default function UsersIndex({ users, filters, options, counts }: Props) {
                 description={
                     bulkAction === 'reset-password'
                         ? t(
-                              'รหัสผ่านจะกลับเป็นรหัสเริ่มต้นของโรงเรียน ผู้ใช้ต้องเปลี่ยนรหัสเมื่อเข้าสู่ระบบ และจะถูกออกจากระบบทุกอุปกรณ์',
+                              'รหัสผ่านจะกลับเป็นรหัสผ่านเริ่มต้นของโรงเรียน ผู้ใช้ต้องเปลี่ยนรหัสผ่านเมื่อเข้าสู่ระบบ และจะถูกออกจากระบบในทุกอุปกรณ์',
                           )
                         : bulkAction === 'deactivate'
                           ? t(
-                                'ผู้ใช้ที่ถูกปิดจะเข้าสู่ระบบไม่ได้และถูกออกจากระบบทันที (ระบบจะข้ามบัญชีของคุณเองและผู้ดูแลคนสุดท้าย)',
+                                'ผู้ใช้ที่ถูกปิดใช้งานจะไม่สามารถเข้าสู่ระบบได้และจะถูกออกจากระบบทันที (ระบบจะข้ามบัญชีของท่านเองและผู้ดูแลระบบคนสุดท้าย)',
                             )
                           : undefined
                 }

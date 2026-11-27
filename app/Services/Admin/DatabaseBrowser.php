@@ -333,7 +333,7 @@ class DatabaseBrowser
     private function guardWarning(string $table, bool $acknowledged): void
     {
         if (($this->config($table)['warn'] ?? false) && ! $acknowledged) {
-            throw ValidationException::withMessages(['acknowledge' => __('กรุณาติ๊ก “เข้าใจแล้ว” ก่อนบันทึก')]);
+            throw ValidationException::withMessages(['acknowledge' => __('กรุณาทำเครื่องหมายยืนยันการรับทราบก่อนบันทึก')]);
         }
     }
 
@@ -344,7 +344,7 @@ class DatabaseBrowser
     {
         foreach ($this->config($table)['protected_rows'] ?? [] as $column => $values) {
             if (in_array($row[$column] ?? null, $values, true)) {
-                throw ValidationException::withMessages(['row' => __('แถวนี้เป็นข้อมูลหลักของระบบ (:column = :value) — แก้ไขหรือลบไม่ได้', ['column' => $column, 'value' => $row[$column]])]);
+                throw ValidationException::withMessages(['row' => __('แถวนี้เป็นข้อมูลหลักของระบบ (:column = :value) — ไม่สามารถแก้ไขหรือลบได้', ['column' => $column, 'value' => $row[$column]])]);
             }
         }
     }
@@ -374,7 +374,7 @@ class DatabaseBrowser
             }
         }
 
-        return __('ลบไม่ได้ — มีข้อมูลในตาราง :tables อ้างอิงอยู่', ['tables' => $refs ? implode(', ', $refs) : __('อื่น')]);
+        return __('ไม่สามารถลบได้ — มีข้อมูลในตาราง :tables อ้างอิงอยู่', ['tables' => $refs ? implode(', ', $refs) : __('อื่น')]);
     }
 
     /**

@@ -30,7 +30,9 @@ export default function Guide({
                         <p className="flex items-center gap-2 text-sm font-medium text-primary">
                             <BookOpen className="size-4" /> {t('คู่มือการประเมิน')}
                         </p>
-                        <h1 className="text-2xl font-semibold">{formTitle}</h1>
+                        <h1 className="page-title text-2xl font-semibold">
+                            {formTitle}
+                        </h1>
                         <p className="text-muted-foreground">{formSubtitle}</p>
                     </div>
                     <button

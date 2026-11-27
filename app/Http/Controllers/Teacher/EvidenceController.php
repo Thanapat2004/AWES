@@ -43,4 +43,31 @@ class EvidenceController extends Controller
 
         return response()->noContent();
     }
+
+    /**
+     * Serve evidence files for an evaluation (private disk, scope to the owning evaluation).
+     */
+    public function show(Request $request, TeacherEvaluation $evaluation): Response
+    {
+        // Authorization: only the owning teacher (and supervisor/admin who can view) may download.
+        Gate::authorize('view', $evaluation);
+
+        $path = $request->route('file');
+        $folder = EvaluationFormState::evidenceFolder($evaluation).'/';
+
+        abort_unless(str_starts_with($path, $folder) && ! str_contains($path, '..'), 404, __('ไฟล์ไม่พบที่กำหนด'));
+
+        $disk = Storage::disk(config('evaluation_forms.evidence.disk'));
+
+        abort_unless($disk->exists($path), 404, __('ไฟล์ไม่พบที่กำหนด'));
+
+        $headers = [
+            'Cache-Control' => 'private, no-store',
+            'Pragma' => 'no-cache',
+            'X-Content-Type-Options' => 'nosniff',
+            'Content-Type' => $disk->mimeType($path),
+        ];
+
+        return $disk->download($path, $disk->getVisibility($path) === 'private' ? basename($path) : $path, $headers);
+    }
 }

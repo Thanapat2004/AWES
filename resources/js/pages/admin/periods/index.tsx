@@ -6,6 +6,7 @@ import { ConfirmDialog } from '@/components/admin/confirm-dialog';
 import { DeletePeriodDialog } from '@/components/admin/delete-period-dialog';
 import { PageHeader } from '@/components/admin/page-header';
 import { PeriodStateBadge, timeLeft } from '@/components/admin/period-state';
+import { TablePanel } from '@/components/table-panel';
 import { Button } from '@/components/ui/button';
 import {
     Table,
@@ -89,7 +90,7 @@ export default function PeriodsIndex({ periods }: { periods: Row[] }) {
             <PageHeader
                 title={t('รอบการประเมิน')}
                 description={t(
-                    'ช่วงผลงาน = ช่วงเวลาของงานที่ถูกประเมิน · ช่วงเปิดกรอก = เวลาที่ครูกรอกและส่งแบบประเมินได้ (ปิดรับอัตโนมัติตามเวลา)',
+                    'ช่วงผลงาน = ช่วงเวลาของผลงานที่ได้รับการประเมิน · ช่วงเปิดกรอก = ช่วงเวลาที่ครูสามารถกรอกและส่งแบบประเมินได้ (ระบบปิดรับอัตโนมัติตามเวลาที่กำหนด)',
                 )}
                 actions={
                     <Button asChild>
@@ -108,223 +109,209 @@ export default function PeriodsIndex({ periods }: { periods: Row[] }) {
 
             <div className="space-y-6">
                 {groups.map((group) => (
-                    <section key={group.key}>
-                        <h2 className="mb-2 flex flex-wrap items-center gap-2 text-lg font-semibold">
-                            {t('ปีการศึกษา {{year}} · ภาคเรียนที่ {{semester}}', {
-                                year: group.yearName,
-                                semester: group.semester,
-                            })}
-                            {group.isCurrent && (
-                                <span className="rounded-full bg-primary/10 px-2.5 py-0.5 text-xs font-semibold text-primary">
-                                    {t('ปีการศึกษาปัจจุบัน')}
-                                </span>
-                            )}
-                            <span className="text-sm font-normal text-muted-foreground">
-                                {t('{{n}} รอบ', { n: group.items.length })}
-                            </span>
-                        </h2>
-                        <div className="overflow-hidden rounded-xl border bg-card">
-                            <Table>
-                                <TableHeader>
-                                    <TableRow>
-                                        <TableHead>
-                                            {t('รอบ · ปีการศึกษา')}
-                                        </TableHead>
-                                        <TableHead>{t('ช่วงผลงาน')}</TableHead>
-                                        <TableHead>{t('ช่วงเปิดกรอก')}</TableHead>
-                                        <TableHead>{t('สถานะ')}</TableHead>
-                                        <TableHead>{t('ความคืบหน้า')}</TableHead>
-                                        <TableHead className="text-right">
-                                            {t('การทำงาน')}
-                                        </TableHead>
-                                    </TableRow>
-                                </TableHeader>
-                                <TableBody>
-                                    {group.items.map((p) => {
-                                        const left =
-                                            p.state === 'open'
-                                                ? timeLeft(p.closesAt)
-                                                : null;
+                    <TablePanel
+                        key={group.key}
+                        title={t('ปีการศึกษา {{year}} · ภาคเรียนที่ {{semester}}', {
+                            year: group.yearName,
+                            semester: group.semester,
+                        })}
+                        meta={[
+                            group.isCurrent && t('ปีการศึกษาปัจจุบัน'),
+                            t('{{n}} รอบ', { n: group.items.length }),
+                        ]}
+                    >
+                        <Table>
+                            <TableHeader>
+                                <TableRow>
+                                    <TableHead>{t('รอบ · ปีการศึกษา')}</TableHead>
+                                    <TableHead>{t('ช่วงผลงาน')}</TableHead>
+                                    <TableHead>{t('ช่วงเปิดกรอก')}</TableHead>
+                                    <TableHead>{t('สถานะ')}</TableHead>
+                                    <TableHead>{t('ความคืบหน้า')}</TableHead>
+                                    <TableHead className="text-right">
+                                        {t('การทำงาน')}
+                                    </TableHead>
+                                </TableRow>
+                            </TableHeader>
+                            <TableBody>
+                                {group.items.map((p) => {
+                                    const left =
+                                        p.state === 'open'
+                                            ? timeLeft(p.closesAt)
+                                            : null;
 
-                                        return (
-                                            <TableRow key={p.id}>
-                                                <TableCell>
-                                                    <Link
-                                                        href={show(p.id)}
-                                                        className="font-semibold hover:underline"
+                                    return (
+                                        <TableRow key={p.id}>
+                                            <TableCell>
+                                                <Link
+                                                    href={show(p.id)}
+                                                    className="font-semibold hover:underline"
+                                                >
+                                                    {p.name}
+                                                </Link>
+                                                <span className="block text-xs text-muted-foreground">
+                                                    {t('ปีการศึกษา')}{' '}
+                                                    {p.academicYear}
+                                                    {p.isCurrentYear &&
+                                                        ' (' +
+                                                            t('ปัจจุบัน') +
+                                                            ')'}{' '}
+                                                    · {p.formLabel}
+                                                </span>
+                                            </TableCell>
+                                            <TableCell className="text-xs whitespace-nowrap">
+                                                {p.startDate &&
+                                                    formatThaiDate(
+                                                        p.startDate,
+                                                    )}{' '}
+                                                –{' '}
+                                                {p.endDate &&
+                                                    formatThaiDate(p.endDate)}
+                                            </TableCell>
+                                            <TableCell className="text-xs">
+                                                <span className="block whitespace-nowrap">
+                                                    {p.opensAt
+                                                        ? formatThaiDateTime(
+                                                              p.opensAt,
+                                                          )
+                                                        : t('ทันทีที่เปิด')}
+                                                </span>
+                                                <span className="block whitespace-nowrap">
+                                                    →{' '}
+                                                    {p.closesAt
+                                                        ? formatThaiDateTime(
+                                                              p.closesAt,
+                                                          )
+                                                        : t('จนกว่าจะสั่งปิด')}
+                                                </span>
+                                                {left && (
+                                                    <span
+                                                        className={cn(
+                                                            'font-semibold',
+                                                            left.urgent
+                                                                ? 'text-amber-700'
+                                                                : 'text-emerald-700',
+                                                        )}
                                                     >
-                                                        {p.name}
-                                                    </Link>
-                                                    <span className="block text-xs text-muted-foreground">
-                                                        {t('ปีการศึกษา')}{' '}
-                                                        {p.academicYear}
-                                                        {p.isCurrentYear &&
-                                                            ' (' +
-                                                                t('ปัจจุบัน') +
-                                                                ')'}{' '}
-                                                        · {p.formLabel}
+                                                        {left.text}
                                                     </span>
-                                                </TableCell>
-                                                <TableCell className="text-xs whitespace-nowrap">
-                                                    {p.startDate &&
-                                                        formatThaiDate(
-                                                            p.startDate,
-                                                        )}{' '}
-                                                    –{' '}
-                                                    {p.endDate &&
-                                                        formatThaiDate(
-                                                            p.endDate,
-                                                        )}
-                                                </TableCell>
-                                                <TableCell className="text-xs">
-                                                    <span className="block whitespace-nowrap">
-                                                        {p.opensAt
-                                                            ? formatThaiDateTime(
-                                                                  p.opensAt,
-                                                              )
-                                                            : t('ทันทีที่เปิด')}
-                                                    </span>
-                                                    <span className="block whitespace-nowrap">
-                                                        →{' '}
-                                                        {p.closesAt
-                                                            ? formatThaiDateTime(
-                                                                  p.closesAt,
-                                                              )
-                                                            : t('จนกว่าจะปิดเอง')}
-                                                    </span>
-                                                    {left && (
-                                                        <span
-                                                            className={cn(
-                                                                'font-semibold',
-                                                                left.urgent
-                                                                    ? 'text-amber-700'
-                                                                    : 'text-emerald-700',
-                                                            )}
-                                                        >
-                                                            {left.text}
-                                                        </span>
+                                                )}
+                                            </TableCell>
+                                            <TableCell>
+                                                <PeriodStateBadge
+                                                    state={p.state}
+                                                />
+                                            </TableCell>
+                                            <TableCell className="text-xs">
+                                                <span className="block">
+                                                    {t(
+                                                        'ส่งแล้ว {{submitted}}/{{total}}',
+                                                        {
+                                                            submitted:
+                                                                p.submitted,
+                                                            total: p.evaluatees,
+                                                        },
                                                     )}
-                                                </TableCell>
-                                                <TableCell>
-                                                    <PeriodStateBadge
-                                                        state={p.state}
-                                                    />
-                                                </TableCell>
-                                                <TableCell className="text-xs">
-                                                    <span className="block">
-                                                        {t(
-                                                            'ส่งแล้ว {{submitted}}/{{total}}',
-                                                            {
-                                                                submitted:
-                                                                    p.submitted,
-                                                                total: p.evaluatees,
-                                                            },
-                                                        )}
-                                                    </span>
-                                                    <span className="block text-muted-foreground">
-                                                        {t('ประเมินแล้ว {{n}}', {
-                                                            n: p.reviewed,
-                                                        })}
-                                                        {p.extensions > 0 &&
-                                                            ' · ' +
-                                                                t(
-                                                                    'ขยายเวลา {{n}} คน',
-                                                                    {
-                                                                        n: p.extensions,
-                                                                    },
-                                                                )}
-                                                    </span>
-                                                </TableCell>
-                                                <TableCell>
-                                                    <div className="flex justify-end gap-1">
-                                                        {p.status !== 'open' ? (
-                                                            <Button
-                                                                size="sm"
-                                                                onClick={() => {
-                                                                    setCloseOthers(
-                                                                        false,
-                                                                    );
-                                                                    setPending({
-                                                                        period: p,
-                                                                        action: 'open',
-                                                                    });
-                                                                }}
-                                                            >
-                                                                <Play />{' '}
-                                                                {t('เปิดตอนนี้')}
-                                                            </Button>
-                                                        ) : (
-                                                            <Button
-                                                                size="sm"
-                                                                variant="secondary"
-                                                                onClick={() =>
-                                                                    setPending({
-                                                                        period: p,
-                                                                        action: 'close',
-                                                                    })
-                                                                }
-                                                            >
-                                                                <Square />{' '}
-                                                                {t('ปิดตอนนี้')}
-                                                            </Button>
-                                                        )}
-                                                        <Button
-                                                            size="sm"
-                                                            variant="outline"
-                                                            asChild
-                                                        >
-                                                            <Link
-                                                                href={edit(
-                                                                    p.id,
-                                                                )}
-                                                                aria-label={t(
-                                                                    'แก้ไข',
-                                                                )}
-                                                            >
-                                                                <Pencil />
-                                                            </Link>
-                                                        </Button>
-                                                        <Button
-                                                            size="sm"
-                                                            variant="outline"
-                                                            asChild
-                                                        >
-                                                            <Link
-                                                                href={show(
-                                                                    p.id,
-                                                                )}
-                                                                aria-label={t(
-                                                                    'ดูรายชื่อและขยายเวลา',
-                                                                )}
-                                                            >
-                                                                <Eye />
-                                                            </Link>
-                                                        </Button>
-                                                        <Button
-                                                            size="sm"
-                                                            variant="outline"
-                                                            className="text-destructive"
-                                                            aria-label={t(
-                                                                'ลบรอบ {{name}}',
+                                                </span>
+                                                <span className="block text-muted-foreground">
+                                                    {t('ประเมินแล้ว {{n}}', {
+                                                        n: p.reviewed,
+                                                    })}
+                                                    {p.extensions > 0 &&
+                                                        ' · ' +
+                                                            t(
+                                                                'ขยายเวลา {{n}} คน',
                                                                 {
-                                                                    name: p.name,
+                                                                    n: p.extensions,
                                                                 },
                                                             )}
+                                                </span>
+                                            </TableCell>
+                                            <TableCell>
+                                                <div className="flex justify-end gap-1">
+                                                    {p.status !== 'open' ? (
+                                                        <Button
+                                                            size="sm"
+                                                            onClick={() => {
+                                                                setCloseOthers(
+                                                                    false,
+                                                                );
+                                                                setPending({
+                                                                    period: p,
+                                                                    action: 'open',
+                                                                });
+                                                            }}
+                                                        >
+                                                            <Play />{' '}
+                                                            {t('เปิดทันที')}
+                                                        </Button>
+                                                    ) : (
+                                                        <Button
+                                                            size="sm"
+                                                            variant="secondary"
                                                             onClick={() =>
-                                                                setDeleting(p)
+                                                                setPending({
+                                                                    period: p,
+                                                                    action: 'close',
+                                                                })
                                                             }
                                                         >
-                                                            <Trash2 />
+                                                            <Square />{' '}
+                                                            {t('ปิดทันที')}
                                                         </Button>
-                                                    </div>
-                                                </TableCell>
-                                            </TableRow>
-                                        );
-                                    })}
-                                </TableBody>
-                            </Table>
-                        </div>
-                    </section>
+                                                    )}
+                                                    <Button
+                                                        size="sm"
+                                                        variant="outline"
+                                                        asChild
+                                                    >
+                                                        <Link
+                                                            href={edit(p.id)}
+                                                            aria-label={t(
+                                                                'แก้ไข',
+                                                            )}
+                                                        >
+                                                            <Pencil />
+                                                        </Link>
+                                                    </Button>
+                                                    <Button
+                                                        size="sm"
+                                                        variant="outline"
+                                                        asChild
+                                                    >
+                                                        <Link
+                                                            href={show(p.id)}
+                                                            aria-label={t(
+                                                                'ดูรายชื่อและขยายเวลา',
+                                                            )}
+                                                        >
+                                                            <Eye />
+                                                        </Link>
+                                                    </Button>
+                                                    <Button
+                                                        size="sm"
+                                                        variant="outline"
+                                                        className="text-destructive"
+                                                        aria-label={t(
+                                                            'ลบรอบ {{name}}',
+                                                            {
+                                                                name: p.name,
+                                                            },
+                                                        )}
+                                                        onClick={() =>
+                                                            setDeleting(p)
+                                                        }
+                                                    >
+                                                        <Trash2 />
+                                                    </Button>
+                                                </div>
+                                            </TableCell>
+                                        </TableRow>
+                                    );
+                                })}
+                            </TableBody>
+                        </Table>
+                    </TablePanel>
                 ))}
             </div>
 
@@ -338,10 +325,10 @@ export default function PeriodsIndex({ periods }: { periods: Row[] }) {
                 onOpenChange={(o) => !o && setPending(null)}
                 title={
                     pending?.action === 'open'
-                        ? t('เปิดรอบ {{name}} ตอนนี้?', {
+                        ? t('เปิดรอบ {{name}} ทันที?', {
                               name: pending.period.name,
                           })
-                        : t('ปิดรอบ {{name}} ตอนนี้?', {
+                        : t('ปิดรอบ {{name}} ทันที?', {
                               name: pending?.period.name ?? '',
                           })
                 }
@@ -349,13 +336,13 @@ export default function PeriodsIndex({ periods }: { periods: Row[] }) {
                     pending?.action === 'open'
                         ? closeOthers
                             ? t(
-                                  'ปีการศึกษานี้มีรอบอื่นเปิดอยู่ — ระบบจะปิดรอบเดิมให้ก่อน แล้วเปิดรอบนี้',
+                                  'ปีการศึกษานี้มีรอบอื่นเปิดอยู่ — ระบบจะปิดรอบเดิมก่อน แล้วจึงเปิดรอบนี้',
                               )
                             : t(
-                                  'ครูจะเริ่มกรอกและส่งแบบประเมินได้ทันที (ปิดรับอัตโนมัติตามเวลาปิดที่ตั้งไว้)',
+                                  'ครูจะสามารถกรอกและส่งแบบประเมินได้ทันที (ระบบปิดรับอัตโนมัติตามเวลาปิดที่กำหนดไว้)',
                               )
                         : t(
-                              'ครูจะแก้ไขและส่งแบบประเมินไม่ได้อีก (ยกเว้นคนที่ได้รับการขยายเวลา) แต่ผู้อำนวยการยังประเมินต่อได้',
+                              'ครูจะไม่สามารถแก้ไขและส่งแบบประเมินได้อีก (ยกเว้นผู้ที่ได้รับการขยายเวลา) แต่ผู้อำนวยการยังคงประเมินต่อได้',
                           )
                 }
                 confirmLabel={

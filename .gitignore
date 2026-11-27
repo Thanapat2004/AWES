@@ -45,3 +45,4 @@ yarn-error.log
 
 # Markdown docs stay local (not pushed to GitHub)
 *.md
+.aider*

@@ -41,7 +41,7 @@ export function DutiesCard({ duties }: { duties: TeacherDuties }) {
     const main = duties.groups.find((g) => g.isMain);
 
     return (
-        <section className="mt-8 space-y-6">
+        <section id="duties" className="mt-8 scroll-mt-24 space-y-6">
             <div className="rounded-2xl border bg-card p-6 shadow-xs">
                 <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
                     <div className="flex gap-4">

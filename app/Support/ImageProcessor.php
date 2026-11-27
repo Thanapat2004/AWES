@@ -52,7 +52,7 @@ class ImageProcessor
         $image = @imagecreatefromstring($bytes);
 
         if (! $image instanceof GdImage) {
-            throw new RuntimeException(__('ไฟล์รูปภาพเสียหายหรือไม่รองรับ'));
+            throw new RuntimeException(__('ไฟล์รูปภาพเสียหายหรือเป็นชนิดที่ไม่รองรับ'));
         }
 
         // phone photos are often stored sideways with an EXIF orientation flag

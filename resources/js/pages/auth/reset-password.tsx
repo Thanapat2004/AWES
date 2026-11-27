@@ -95,5 +95,5 @@ export default function ResetPassword({ token, email, passwordRules }: Props) {
 
 ResetPassword.layout = {
     title: 'ตั้งรหัสผ่านใหม่',
-    description: 'กรอกรหัสผ่านใหม่ของคุณ',
+    description: 'กรุณากรอกรหัสผ่านใหม่ของท่าน',
 };

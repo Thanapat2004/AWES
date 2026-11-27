@@ -212,7 +212,7 @@ export default function UserShow({ user, duties, evaluations, logs }: Props) {
                         >
                             {t('ล้างการล็อกการเข้าสู่ระบบ')}
                             {user.isLocked && (
-                                <span className="ml-auto rounded-full bg-red-100 px-2 text-xs text-red-900">
+                                <span className="ml-auto text-xs font-semibold text-red-700">
                                     {t('ถูกล็อกอยู่')}
                                 </span>
                             )}
@@ -240,7 +240,9 @@ export default function UserShow({ user, duties, evaluations, logs }: Props) {
                         </ActionButton>
                         {protectedAccount && (
                             <p className="text-xs text-muted-foreground">
-                                {t('บัญชีของตัวเอง — ปิดใช้งาน รีเซ็ต หรือลบไม่ได้')}
+                                {t(
+                                    'บัญชีของท่านเอง — ไม่สามารถปิดใช้งาน รีเซ็ตรหัสผ่าน หรือลบได้',
+                                )}
                             </p>
                         )}
                     </section>
@@ -362,14 +364,14 @@ export default function UserShow({ user, duties, evaluations, logs }: Props) {
                 description={
                     pending === 'delete'
                         ? t(
-                              'ลบบัญชี ข้อมูลครู รูป และลายเซ็นถาวร (ลบได้เฉพาะผู้ใช้ที่ยังไม่มีแบบประเมินหรือ SAR)',
+                              'ระบบจะลบบัญชี ข้อมูลครู รูปประจำตัว และลายเซ็นอย่างถาวร (ลบได้เฉพาะผู้ใช้ที่ยังไม่มีแบบประเมินหรือ SAR)',
                           )
                         : pending === 'reset'
                           ? t(
-                                'รหัสผ่านจะกลับเป็นรหัสเริ่มต้นของโรงเรียน ผู้ใช้ต้องเปลี่ยนรหัสเมื่อเข้าสู่ระบบ และถูกออกจากระบบทุกอุปกรณ์ (ระบบไม่แสดงรหัสผ่านบนจอ)',
+                                'รหัสผ่านจะกลับเป็นรหัสผ่านเริ่มต้นของโรงเรียน ผู้ใช้ต้องเปลี่ยนรหัสผ่านเมื่อเข้าสู่ระบบ และจะถูกออกจากระบบในทุกอุปกรณ์ (ระบบจะไม่แสดงรหัสผ่านบนหน้าจอ)',
                             )
                           : user.isActive
-                            ? t('ผู้ใช้จะเข้าสู่ระบบไม่ได้และถูกออกจากระบบทันที')
+                            ? t('ผู้ใช้จะไม่สามารถเข้าสู่ระบบได้และจะถูกออกจากระบบทันที')
                             : undefined
                 }
                 confirmLabel={pending === 'delete' ? t('ลบถาวร') : t('ยืนยัน')}

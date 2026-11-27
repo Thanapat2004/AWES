@@ -111,7 +111,7 @@ export function SupervisorLevel({
                 className={cn(
                     compact ? '' : 'text-center',
                     differs &&
-                        'rounded-lg bg-amber-50 p-1 ring-2 ring-amber-400',
+                        'rounded-lg bg-amber-400 p-1 ring-2 ring-amber-500',
                 )}
             >
                 {!compact && (
@@ -129,7 +129,7 @@ export function SupervisorLevel({
                     onChange={onChange}
                 />
                 {differs && (
-                    <p className="mt-1 flex items-center justify-center gap-1 text-[0.7rem] font-medium text-amber-800">
+                    <p className="mt-1 flex items-center justify-center gap-1 text-[0.7rem] font-medium text-amber-950">
                         <TriangleAlert className="size-3" />{' '}
                         {t('ต่างจากการประเมินตนเอง ({{self}})', { self })}
                     </p>

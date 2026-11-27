@@ -9,6 +9,7 @@ import {
     Contact,
     FileCheck2,
     FileDown,
+    Inbox,
     KeyRound,
     LayoutDashboard,
     LifeBuoy,
@@ -16,6 +17,7 @@ import {
     ListChecks,
     LogIn,
     Megaphone,
+    MessageSquareText,
     Network,
     Paperclip,
     Printer,
@@ -60,12 +62,14 @@ const ICONS: Record<string, LucideIcon> = {
     contact: Contact,
     'file-check-2': FileCheck2,
     'file-down': FileDown,
+    inbox: Inbox,
     'key-round': KeyRound,
     'layout-dashboard': LayoutDashboard,
     'life-buoy': LifeBuoy,
     'list-checks': ListChecks,
     'log-in': LogIn,
     megaphone: Megaphone,
+    'message-square-text': MessageSquareText,
     network: Network,
     paperclip: Paperclip,
     'shield-check': ShieldCheck,
@@ -88,7 +92,7 @@ export default function UserManual({ manuals, initial }: Props) {
                         <p className="flex items-center gap-2 text-sm font-medium text-primary">
                             <BookOpen className="size-4" /> {t('คู่มือการใช้งาน')}
                         </p>
-                        <h1 className="text-2xl font-semibold">
+                        <h1 className="page-title text-2xl font-semibold">
                             {t('คู่มือการใช้งานระบบ')}
                         </h1>
                         <p className="text-muted-foreground">
@@ -238,7 +242,7 @@ function ChapterCard({
             </ol>
 
             {chapter.tips.length > 0 && (
-                <div className="mt-4 rounded-lg bg-amber-50 px-4 py-3 text-sm text-amber-950">
+                <div className="mt-4 rounded-lg bg-amber-400 px-4 py-3 text-sm text-amber-950">
                     <p className="mb-1 flex items-center gap-2 font-semibold">
                         <Lightbulb className="size-4" /> {t('ข้อควรรู้')}
                     </p>

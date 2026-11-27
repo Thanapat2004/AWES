@@ -108,8 +108,8 @@ export function OrgToolbar({
                 <button
                     type="button"
                     className="h-10 min-w-[56px] px-2 text-xs hover:bg-muted"
-                    aria-label={t('ขนาดจริง (ดับเบิลคลิก = พอดีจอ)')}
-                    title={t('คลิก = ๑๐๐% · ดับเบิลคลิก = พอดีจอ')}
+                    aria-label={t('ขนาดจริง (ดับเบิลคลิก = พอดีหน้าจอ)')}
+                    title={t('คลิก = ๑๐๐% · ดับเบิลคลิก = พอดีหน้าจอ')}
                     onClick={() => onZoom(1)}
                     onDoubleClick={onFit}
                 >
@@ -128,7 +128,7 @@ export function OrgToolbar({
                 {allExpanded ? t('ย่อทุกงาน') : t('ขยายทุกงาน')}
             </Button>
             <Button variant="outline" className="h-10" onClick={onFullscreen}>
-                <Maximize className="size-4" /> {t('เต็มจอ')}
+                <Maximize className="size-4" /> {t('เต็มหน้าจอ')}
             </Button>
             <Button className="h-10" onClick={() => window.print()}>
                 <Printer className="size-4" /> {t('พิมพ์ / PDF')}

@@ -3,6 +3,7 @@
 namespace App\Http\Middleware;
 
 use App\Models\AcademicYear;
+use App\Models\ContactMessage;
 use App\Models\User;
 use App\Services\SupervisorDashboardService;
 use App\Services\TeacherDashboardService;
@@ -57,7 +58,6 @@ class HandleInertiaRequests extends Middleware
                 'initials' => __(config('awes.school.initials')),
                 'address' => __(config('awes.school.address')),
                 'support_name' => __(config('awes.school.support_name')),
-                'support_phone' => __((string) config('awes.school.support_phone')),
             ],
             // "ภาคเรียนที่ 1/2569" chip on the sign-in pages
             'currentTerm' => fn () => ($year = AcademicYear::where('is_current', true)->first())
@@ -69,6 +69,13 @@ class HandleInertiaRequests extends Middleware
                 // sidebar badge on "แบบประเมินครู"
                 'pendingReviews' => fn () => in_array($request->user()?->loadMissing('role')->role?->role_name, ['supervisor', 'admin'], true)
                     ? SupervisorDashboardService::pendingCount()
+                    : null,
+                // sidebar badges for ติดต่อผู้ดูแลระบบ: unread replies (sender) / new messages (admin)
+                'contactUnread' => fn () => in_array($request->user()?->roleName(), ['teacher', 'supervisor'], true)
+                    ? ContactMessage::where('user_id', $request->user()->id)->whereNotNull('replied_at')->whereNull('reply_read_at')->count()
+                    : null,
+                'newMessages' => fn () => $request->user()?->roleName() === 'admin'
+                    ? ContactMessage::where('status', 'new')->count()
                     : null,
                 'teacher' => fn () => ($teacher = $request->user()?->teacher)
                     ? TeacherDashboardService::teacherSummary($teacher)

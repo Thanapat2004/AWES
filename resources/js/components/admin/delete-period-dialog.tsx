@@ -66,7 +66,7 @@ export function DeletePeriodDialog({
                             })}
                         </DialogTitle>
                         <DialogDescription>
-                            {t('ลบถาวร ย้อนกลับไม่ได้')}
+                            {t('ลบถาวร ไม่สามารถย้อนกลับได้')}
                         </DialogDescription>
                     </DialogHeader>
                     {period && period.evaluationCount > 0 && (

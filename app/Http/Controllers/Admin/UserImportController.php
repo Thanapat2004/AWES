@@ -31,7 +31,7 @@ class UserImportController extends Controller
     {
         $request->validate(
             ['file' => ['required', 'file', 'extensions:csv,txt', 'max:2048']],
-            ['file.required' => __('กรุณาเลือกไฟล์ CSV'), 'file.extensions' => __('ต้องเป็นไฟล์ .csv')],
+            ['file.required' => __('กรุณาเลือกไฟล์ CSV'), 'file.extensions' => __('ต้องเป็นไฟล์ .csv เท่านั้น')],
         );
 
         $result = $this->importer->preview($request->file('file')->getRealPath());
@@ -53,12 +53,12 @@ class UserImportController extends Controller
         $preview = $request->session()->pull(self::SESSION_KEY);
 
         if ($preview === null) {
-            throw ValidationException::withMessages(['file' => __('หมดเวลาของรายการตัวอย่าง กรุณาอัปโหลดไฟล์ใหม่')]);
+            throw ValidationException::withMessages(['file' => __('รายการตัวอย่างหมดอายุแล้ว กรุณาอัปโหลดไฟล์อีกครั้ง')]);
         }
 
         $counts = $this->importer->import($preview['rows']);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('นำเข้าแล้ว: เพิ่ม :created คน · อัปเดต :updated คน', ['created' => $counts['created'], 'updated' => $counts['updated']])]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('นำเข้าข้อมูลเรียบร้อยแล้ว: เพิ่ม :created คน · ปรับปรุง :updated คน', ['created' => $counts['created'], 'updated' => $counts['updated']])]);
 
         return to_route('admin.users.index');
     }

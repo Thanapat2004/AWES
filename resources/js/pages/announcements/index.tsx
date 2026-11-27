@@ -51,7 +51,7 @@ export default function Announcements({
                     <Input
                         value={search}
                         onChange={(e) => setSearch(e.target.value)}
-                        placeholder={t('ค้นหาประกาศ แล้วกด Enter')}
+                        placeholder={t('ค้นหาประกาศ แล้วกดปุ่ม Enter')}
                         className="pl-9"
                         aria-label={t('ค้นหาประกาศ')}
                     />
@@ -75,7 +75,7 @@ export default function Announcements({
 
             {announcements.data.length === 0 ? (
                 <p className="rounded-xl border bg-card p-10 text-center text-muted-foreground">
-                    {t('ไม่มีประกาศ')}
+                    {t('ไม่พบประกาศ')}
                 </p>
             ) : (
                 <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">

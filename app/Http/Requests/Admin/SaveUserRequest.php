@@ -131,7 +131,7 @@ class SaveUserRequest extends FormRequest
             'teacher.administrative_title' => __('ตำแหน่งทางการบริหาร'),
             'teacher.department' => __('กลุ่มสาระ'),
             'teacher.work_category_id' => __('สังกัดกลุ่มงาน'),
-            'teacher.phone_number' => __('เบอร์โทร'),
+            'teacher.phone_number' => __('หมายเลขโทรศัพท์'),
             'avatar' => __('รูปประจำตัว'),
             'signature' => __('ลายเซ็น'),
         ];
@@ -144,9 +144,9 @@ class SaveUserRequest extends FormRequest
     {
         return [
             'username.alpha_dash' => __('ชื่อผู้ใช้ใช้ได้เฉพาะ a-z, 0-9, - และ _'),
-            'username.unique' => __('ชื่อผู้ใช้นี้มีคนใช้แล้ว'),
+            'username.unique' => __('ชื่อผู้ใช้นี้ถูกใช้งานแล้ว'),
             'email.unique' => __('อีเมลนี้มีบัญชีอยู่แล้ว'),
-            'password.prohibited' => __('เปลี่ยนรหัสผ่านของผู้ใช้เดิมด้วยปุ่ม "รีเซ็ตรหัสผ่าน"'),
+            'password.prohibited' => __('กรุณาเปลี่ยนรหัสผ่านของผู้ใช้เดิมด้วยปุ่ม "รีเซ็ตรหัสผ่าน"'),
         ];
     }
 }

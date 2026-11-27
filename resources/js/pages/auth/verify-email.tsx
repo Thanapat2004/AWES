@@ -16,7 +16,7 @@ export default function VerifyEmail({ status }: { status?: string }) {
 
             {status === 'verification-link-sent' && (
                 <div className="mb-4 text-center text-sm font-medium text-green-600">
-                    {t('ส่งลิงก์ยืนยันใหม่ไปยังอีเมลของคุณแล้ว')}
+                    {t('ระบบได้ส่งลิงก์ยืนยันใหม่ไปยังอีเมลของท่านเรียบร้อยแล้ว')}
                 </div>
             )}
 
@@ -43,5 +43,5 @@ export default function VerifyEmail({ status }: { status?: string }) {
 
 VerifyEmail.layout = {
     title: 'ยืนยันอีเมล',
-    description: 'กรุณายืนยันอีเมลโดยกดลิงก์ที่ระบบส่งไปให้',
+    description: 'กรุณายืนยันอีเมลโดยคลิกลิงก์ที่ระบบส่งไปยังอีเมลของท่าน',
 };

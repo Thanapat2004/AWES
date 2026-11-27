@@ -117,12 +117,14 @@ export function PersonSheet({
                         <div className="flex-1 space-y-4 overflow-y-auto p-5 text-sm">
                             {!loaded && error !== personId && (
                                 <p className="flex items-center gap-2 text-muted-foreground">
-                                    <Spinner /> {t('กำลังโหลดหน้าที่…')}
+                                    <Spinner /> {t('กำลังโหลดข้อมูลหน้าที่…')}
                                 </p>
                             )}
                             {error === personId && (
                                 <p className="text-destructive">
-                                    {t('โหลดข้อมูลหน้าที่ไม่สำเร็จ กรุณาลองใหม่')}
+                                    {t(
+                                        'ไม่สามารถโหลดข้อมูลหน้าที่ได้ กรุณาลองใหม่อีกครั้ง',
+                                    )}
                                 </p>
                             )}
                             {loaded && (
@@ -188,7 +190,7 @@ export function PersonSheet({
                                             href={loaded.evaluationUrl}
                                             className="inline-flex rounded-lg border border-primary px-4 py-2 font-medium text-primary hover:bg-primary/10"
                                         >
-                                            {t('ดูแบบประเมิน')}
+                                            {t('เปิดแบบประเมิน')}
                                         </Link>
                                     )}
                                 </>

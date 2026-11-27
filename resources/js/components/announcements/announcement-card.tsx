@@ -36,10 +36,13 @@ export function AnnouncementCard({
     announcement: a,
     compact = false,
     asLink = true,
+    isNew = false,
 }: {
     announcement: AnnouncementCardData;
     compact?: boolean;
     asLink?: boolean;
+    /** not acknowledged yet by this user → yellow "ใหม่" chip */
+    isNew?: boolean;
 }) {
     const { t } = useTranslation();
     const body = (
@@ -52,8 +55,18 @@ export function AnnouncementCard({
                     className="aspect-[16/9] w-full rounded-t-xl object-cover"
                 />
             )}
-            <div className={cn('space-y-1', compact ? 'p-3' : 'p-4')}>
+            <div
+                className={cn(
+                    'flex flex-1 flex-col gap-1',
+                    compact ? 'p-3' : 'p-4',
+                )}
+            >
                 <div className="flex flex-wrap items-center gap-2">
+                    {isNew && (
+                        <span className="inline-flex items-center rounded-full border border-amber-500 bg-amber-400 px-2 py-0.5 text-xs font-bold text-amber-700">
+                            {t('ใหม่')}
+                        </span>
+                    )}
                     <CategoryBadge
                         category={a.category}
                         label={a.categoryLabel}
@@ -69,13 +82,16 @@ export function AnnouncementCard({
                         </span>
                     )}
                 </div>
-                <p className="leading-snug font-semibold">{a.title}</p>
+                <p className="line-clamp-3 leading-snug font-semibold">
+                    {a.title}
+                </p>
                 {!compact && a.excerpt && (
                     <p className="line-clamp-2 text-sm text-muted-foreground">
                         {a.excerpt}
                     </p>
                 )}
-                <p className="text-xs text-muted-foreground">
+                {/* date sits at the bottom, so cards in a row line up even with short titles */}
+                <p className="mt-auto pt-1 text-xs text-muted-foreground">
                     {formatThaiDateTime(a.publishedAt)}
                 </p>
             </div>
@@ -83,7 +99,7 @@ export function AnnouncementCard({
     );
 
     const className = cn(
-        'block overflow-hidden rounded-xl border bg-card text-left transition-colors',
+        'flex h-full flex-col overflow-hidden rounded-xl border bg-card text-left transition-colors',
         asLink && 'hover:border-primary/40 hover:bg-muted/30',
         a.category === 'urgent' && 'border-red-300',
     );

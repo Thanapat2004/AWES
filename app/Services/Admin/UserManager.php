@@ -118,7 +118,7 @@ class UserManager
         $teacher = $user->teacher;
 
         if ($teacher && ($teacher->evaluations()->exists() || $teacher->sarSubmissions()->exists())) {
-            throw ValidationException::withMessages(['user' => __('ผู้ใช้นี้มีแบบประเมินแล้ว — ใช้ปิดใช้งานแทน')]);
+            throw ValidationException::withMessages(['user' => __('ผู้ใช้นี้มีแบบประเมินแล้ว — กรุณาใช้การปิดใช้งานแทน')]);
         }
 
         $old = $this->snapshot($user);
@@ -161,7 +161,7 @@ class UserManager
     public function resetPassword(User $user, User $actor): void
     {
         if ($user->is($actor)) {
-            throw ValidationException::withMessages(['user' => __('เปลี่ยนรหัสผ่านของตัวเองที่เมนู "เปลี่ยนรหัสผ่าน"')]);
+            throw ValidationException::withMessages(['user' => __('กรุณาเปลี่ยนรหัสผ่านของตนเองที่เมนู "เปลี่ยนรหัสผ่าน"')]);
         }
 
         $user->forceFill([
@@ -235,7 +235,7 @@ class UserManager
         $losesAdmin = $user->isAdmin() && ($newRole !== 'admin' || ! $newActive);
 
         if ($user->is($actor) && ($losesAdmin || ! $newActive)) {
-            throw ValidationException::withMessages(['user' => __('ไม่สามารถลบ ปิดใช้งาน หรือลดบทบาทบัญชีของตัวเองได้')]);
+            throw ValidationException::withMessages(['user' => __('ไม่สามารถลบ ปิดใช้งาน หรือลดบทบาทบัญชีของตนเองได้')]);
         }
 
         if ($losesAdmin && $user->is_active) {
@@ -267,7 +267,7 @@ class UserManager
 
         if ($current) {
             throw ValidationException::withMessages([
-                'confirm_head_transfer' => __('กลุ่มสาระ:department มีหัวหน้าอยู่แล้ว (:name) — ยืนยันเพื่อย้ายหัวหน้ามาเป็นคนนี้', ['department' => $department, 'name' => $current->fullName()]),
+                'confirm_head_transfer' => __('กลุ่มสาระ:department มีหัวหน้าอยู่แล้ว (:name) — กรุณายืนยันเพื่อแต่งตั้งผู้นี้เป็นหัวหน้าแทน', ['department' => $department, 'name' => $current->fullName()]),
             ]);
         }
     }

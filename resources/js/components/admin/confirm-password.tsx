@@ -74,7 +74,7 @@ export function useSecureAction() {
             setError(
                 response?.status === 422
                     ? t('รหัสผ่านไม่ถูกต้อง')
-                    : t('ยืนยันไม่สำเร็จ กรุณาลองใหม่'),
+                    : t('ยืนยันไม่สำเร็จ กรุณาลองใหม่อีกครั้ง'),
             );
         }
     };
@@ -90,7 +90,7 @@ export function useSecureAction() {
                         <DialogTitle>{t('ยืนยันรหัสผ่าน')}</DialogTitle>
                         <DialogDescription>
                             {t(
-                                'รายการนี้มีผลกับความปลอดภัยของระบบ กรุณากรอกรหัสผ่านของคุณอีกครั้ง (มีผล 15 นาที)',
+                                'รายการนี้มีผลต่อความปลอดภัยของระบบ กรุณากรอกรหัสผ่านของท่านอีกครั้ง (มีผล 15 นาที)',
                             )}
                         </DialogDescription>
                     </DialogHeader>

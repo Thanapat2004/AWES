@@ -6,6 +6,15 @@ import {
     pct,
     stageCount,
 } from '@/components/supervisor/chart-kit';
+import { TablePanel } from '@/components/table-panel';
+import {
+    Table,
+    TableBody,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from '@/components/ui/table';
 import { cn } from '@/lib/utils';
 import type { DepartmentRow, StatusCounts } from '@/types/supervisor-dashboard';
 import { useTranslation } from 'react-i18next';
@@ -20,110 +29,119 @@ export function DepartmentTable({
     target,
     onSelect,
     filtered,
+    title,
+    meta,
 }: {
     rows: DepartmentRow[];
     totals: StatusCounts;
     target: number;
     onSelect: (slug: string) => void;
     filtered: boolean;
+    /** when given, the table renders as its own TablePanel (title + "fact • fact" line) */
+    title?: string;
+    meta?: (string | null | false | undefined)[];
 }) {
     const { t } = useTranslation();
 
-    return (
-        <div className="overflow-x-auto">
-            <table className="w-full min-w-[760px] border-separate border-spacing-y-2 text-sm">
-                <thead className="text-left text-xs text-secondary-foreground">
-                    <tr>
-                        <th className="px-3 font-semibold">{t('กลุ่มสาระ')}</th>
-                        <th className="px-3 font-semibold">
-                            {t('สถานะแบบประเมิน (คน)')}
-                        </th>
-                        <th className="px-3 text-center font-semibold">
-                            {t('ส่งแล้ว / ครูทั้งหมด')}
-                        </th>
-                        <th className="w-48 px-3 font-semibold">
-                            {t('อัตราการส่ง (เป้า {{target}}%)', { target })}
-                        </th>
-                        <th className="px-3 font-semibold">
-                            {t('สถานะภาพรวม')}
-                        </th>
-                    </tr>
-                </thead>
-                <tbody>
-                    {rows.map((row) => (
-                        <tr
-                            key={row.slug}
-                            tabIndex={0}
-                            onClick={() => onSelect(row.slug)}
-                            onKeyDown={(e) =>
-                                e.key === 'Enter' && onSelect(row.slug)
-                            }
-                            className="cursor-pointer bg-muted/60 outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring [&>td:first-child]:rounded-l-lg [&>td:last-child]:rounded-r-lg"
-                            aria-label={t('{{name}} — ดูเฉพาะกลุ่มนี้', {
-                                name: t(row.name),
-                            })}
-                        >
-                            <td className="px-3 py-3 font-semibold">
-                                {t(row.name)}
-                            </td>
-                            <td className="px-3 py-3">
-                                <StageBreakdown row={row} />
-                            </td>
-                            <td className="px-3 py-3 text-center tabular-nums">
-                                <b className="text-base">
-                                    {row.submitted + row.reviewed}
-                                </b>
-                                <span className="text-muted-foreground">
-                                    {' '}
-                                    / {row.total}
-                                </span>
-                            </td>
-                            <td className="px-3 py-3">
-                                <RateBar
-                                    rate={row.submissionRate}
-                                    target={target}
-                                />
-                            </td>
-                            <td className="px-3 py-3">
-                                <span className="flex items-center justify-between gap-2">
-                                    <OverallBadge row={row} />
-                                    <ChevronRight
-                                        className="size-4 text-muted-foreground"
-                                        aria-hidden
-                                    />
-                                </span>
-                            </td>
-                        </tr>
-                    ))}
-                </tbody>
-                <tfoot>
-                    <tr className="bg-accent font-semibold [&>td:first-child]:rounded-l-lg [&>td:last-child]:rounded-r-lg">
-                        <td className="px-3 py-3">
-                            {filtered ? t('รวม') : t('รวมทั้งโรงเรียน')}
-                        </td>
-                        <td className="px-3 py-3">
-                            <StageBreakdown row={totals} />
-                        </td>
-                        <td className="px-3 py-3 text-center tabular-nums">
+    const table = (
+        <Table className="min-w-[760px]">
+            <TableHeader>
+                <TableRow>
+                    <TableHead>{t('กลุ่มสาระ')}</TableHead>
+                    <TableHead>{t('สถานะแบบประเมิน (คน)')}</TableHead>
+                    <TableHead className="text-center">
+                        {t('ส่งแล้ว / ครูทั้งหมด')}
+                    </TableHead>
+                    <TableHead className="w-48">
+                        {t('อัตราการส่ง (เป้า {{target}}%)', { target })}
+                    </TableHead>
+                    <TableHead>{t('สถานะภาพรวม')}</TableHead>
+                </TableRow>
+            </TableHeader>
+            <TableBody>
+                {rows.map((row) => (
+                    <TableRow
+                        key={row.slug}
+                        tabIndex={0}
+                        onClick={() => onSelect(row.slug)}
+                        onKeyDown={(e) =>
+                            e.key === 'Enter' && onSelect(row.slug)
+                        }
+                        className="cursor-pointer outline-none hover:bg-accent focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+                        aria-label={t('{{name}} — ดูเฉพาะกลุ่มนี้', {
+                            name: t(row.name),
+                        })}
+                    >
+                        <TableCell className="font-semibold">
+                            {t(row.name)}
+                        </TableCell>
+                        <TableCell>
+                            <StageBreakdown row={row} />
+                        </TableCell>
+                        <TableCell className="text-center tabular-nums">
                             <b className="text-base">
-                                {totals.submitted + totals.reviewed}
+                                {row.submitted + row.reviewed}
                             </b>
-                            <span className="font-normal text-muted-foreground">
+                            <span className="text-muted-foreground">
                                 {' '}
-                                / {totals.total}
+                                / {row.total}
                             </span>
-                        </td>
-                        <td className="px-3 py-3">
+                        </TableCell>
+                        <TableCell>
                             <RateBar
-                                rate={totals.submissionRate}
+                                rate={row.submissionRate}
                                 target={target}
                             />
-                        </td>
-                        <td />
-                    </tr>
-                </tfoot>
-            </table>
-        </div>
+                        </TableCell>
+                        <TableCell>
+                            <span className="flex items-center justify-between gap-2">
+                                <OverallBadge row={row} />
+                                <ChevronRight
+                                    className="size-4 text-muted-foreground"
+                                    aria-hidden
+                                />
+                            </span>
+                        </TableCell>
+                    </TableRow>
+                ))}
+            </TableBody>
+            <tfoot className="border-t bg-muted/50 font-semibold">
+                <tr>
+                    <TableCell>
+                        {filtered ? t('รวม') : t('รวมทั้งโรงเรียน')}
+                    </TableCell>
+                    <TableCell>
+                        <StageBreakdown row={totals} />
+                    </TableCell>
+                    <TableCell className="text-center tabular-nums">
+                        <b className="text-base">
+                            {totals.submitted + totals.reviewed}
+                        </b>
+                        <span className="font-normal text-muted-foreground">
+                            {' '}
+                            / {totals.total}
+                        </span>
+                    </TableCell>
+                    <TableCell>
+                        <RateBar rate={totals.submissionRate} target={target} />
+                    </TableCell>
+                    <TableCell />
+                </tr>
+            </tfoot>
+        </Table>
+    );
+
+    if (title === undefined) {
+        return table;
+    }
+
+    return (
+        <TablePanel
+            title={title}
+            meta={meta ?? [t('{{n}} กลุ่มสาระ', { n: rows.length })]}
+        >
+            {table}
+        </TablePanel>
     );
 }
 
@@ -180,7 +198,7 @@ function RateBar({ rate, target }: { rate: number; target: number }) {
 
     return (
         <div className="flex items-center gap-2">
-            <div className="relative h-2.5 flex-1 rounded-full bg-card">
+            <div className="relative h-2.5 flex-1 rounded-full bg-muted">
                 <div
                     className="h-full rounded-full"
                     style={{ width: `${pct(rate, 100)}%`, background: VIZ.bar }}

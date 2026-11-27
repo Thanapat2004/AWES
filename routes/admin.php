@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\AnnouncementController;
+use App\Http\Controllers\Admin\ContactMessageController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\DatabaseController;
 use App\Http\Controllers\Admin\ImpersonateController;
@@ -54,6 +55,10 @@ Route::middleware(['auth', 'verified', 'role:admin', 'can:admin'])->prefix('admi
         Route::patch('announcements/{announcement}/attachments/order', [AnnouncementController::class, 'orderAttachments'])->name('announcements.attachments.order');
         Route::delete('announcements/{announcement}/attachments/{attachment}', [AnnouncementController::class, 'destroyAttachment'])->name('announcements.attachments.destroy');
 
+        // ข้อความจากผู้ใช้
+        Route::put('messages/{message}', [ContactMessageController::class, 'update'])->name('messages.update');
+        Route::delete('messages/{message}', [ContactMessageController::class, 'destroy'])->name('messages.destroy');
+
         // ฐานข้อมูล — every write needs a fresh password confirmation
         Route::middleware('password.confirm')->prefix('database/{table}/rows')->name('database.rows.')->whereIn('table', array_keys(DatabaseBrowser::tables()))->group(function () {
             Route::post('/', [DatabaseController::class, 'store'])->name('store');
@@ -65,6 +70,8 @@ Route::middleware(['auth', 'verified', 'role:admin', 'can:admin'])->prefix('admi
     Route::resource('users', UserController::class)->only(['index', 'create', 'show', 'edit']);
     Route::resource('periods', PeriodController::class)->only(['index', 'create', 'show', 'edit']);
     Route::get('announcements', [AnnouncementController::class, 'index'])->name('announcements.index');
+    Route::get('messages', [ContactMessageController::class, 'index'])->name('messages.index');
+    Route::get('messages/{message}', [ContactMessageController::class, 'show'])->name('messages.show');
     Route::get('announcements/{announcement}/edit', [AnnouncementController::class, 'edit'])->name('announcements.edit');
 
     Route::get('logs/activity', [LogController::class, 'activity'])->name('logs.activity');

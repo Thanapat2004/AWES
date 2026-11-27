@@ -25,7 +25,7 @@ return [
     'affiliation' => 'สพม.เชียงราย',
 
     'evidence' => [
-        'disk' => 'public',
+        'disk' => 'local',
         'mimes' => ['pdf', 'jpg', 'jpeg', 'png', 'docx', 'xlsx'],
         'max_kb' => 10240,
     ],

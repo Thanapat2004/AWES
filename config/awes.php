@@ -43,7 +43,7 @@ return [
         'address' => 'ต.เมืองพาน อ.พาน จ.เชียงราย 57120',
         'email_domain' => 'phanphit.ac.th',
         'support_name' => env('AWES_SUPPORT_NAME', 'ศูนย์เทคโนโลยีเพื่อการศึกษา (ICT Center)'),
-        'support_phone' => env('AWES_SUPPORT_PHONE', '053-721-512 ต่อ 104'),
+        'support_email' => env('AWES_SUPPORT_EMAIL', 'officer@phanphit.ac.th'),
     ],
 
     'brand' => [

@@ -26,7 +26,7 @@ declare module '@inertiajs/core' {
                 address: string;
                 email_domain: string;
                 support_name: string;
-                support_phone: string | null;
+                support_email: string | null;
             };
             currentTerm: string | null;
             auth: Auth;

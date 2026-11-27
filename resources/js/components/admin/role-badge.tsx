@@ -1,4 +1,12 @@
-import { CircleCheck, CircleOff, KeyRound } from 'lucide-react';
+import {
+    BadgeCheck,
+    CircleCheck,
+    CircleOff,
+    GraduationCap,
+    KeyRound,
+    ShieldCheck,
+} from 'lucide-react';
+import type { LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { cn } from '@/lib/utils';
 
@@ -8,22 +16,26 @@ export const ROLE_LABELS: Record<string, string> = {
     teacher: 'ครู',
 };
 
-const ROLE_STYLES: Record<string, string> = {
-    admin: 'bg-violet-100 text-violet-900',
-    supervisor: 'bg-sky-100 text-sky-900',
-    teacher: 'bg-muted text-muted-foreground',
+// role = icon + text (the table template), no pill
+const ROLE_ICONS: Record<string, { icon: LucideIcon; className: string }> = {
+    admin: { icon: ShieldCheck, className: 'text-violet-700' },
+    supervisor: { icon: BadgeCheck, className: 'text-sky-700' },
+    teacher: { icon: GraduationCap, className: 'text-foreground' },
 };
 
 export function RoleBadge({ role }: { role: string | null }) {
     const { t } = useTranslation();
+    const { icon: Icon, className } =
+        ROLE_ICONS[role ?? ''] ?? ROLE_ICONS.teacher;
 
     return (
         <span
             className={cn(
-                'inline-flex rounded-full px-2 py-0.5 text-xs font-semibold whitespace-nowrap',
-                ROLE_STYLES[role ?? ''] ?? ROLE_STYLES.teacher,
+                'inline-flex items-center gap-1.5 text-sm whitespace-nowrap',
+                className,
             )}
         >
+            <Icon className="size-4 shrink-0" />
             {t(ROLE_LABELS[role ?? ''] ?? role ?? '—')}
         </span>
     );
@@ -40,13 +52,11 @@ export function AccountStatus({
     const { t } = useTranslation();
 
     return (
-        <span className="flex flex-wrap gap-1">
+        <span className="flex flex-wrap gap-x-3 gap-y-1">
             <span
                 className={cn(
-                    'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold whitespace-nowrap',
-                    isActive
-                        ? 'bg-emerald-100 text-emerald-900'
-                        : 'bg-red-100 text-red-900',
+                    'inline-flex items-center gap-1 text-xs font-semibold whitespace-nowrap',
+                    isActive ? 'text-emerald-700' : 'text-red-700',
                 )}
             >
                 {isActive ? (
@@ -57,9 +67,9 @@ export function AccountStatus({
                 {isActive ? t('ใช้งาน') : t('ปิดใช้งาน')}
             </span>
             {mustChangePassword && (
-                <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-xs font-semibold whitespace-nowrap text-amber-900">
+                <span className="inline-flex items-center gap-1 text-xs font-semibold whitespace-nowrap text-amber-700">
                     <KeyRound className="size-3.5" />
-                    {t('ต้องเปลี่ยนรหัส')}
+                    {t('ต้องเปลี่ยนรหัสผ่าน')}
                 </span>
             )}
         </span>

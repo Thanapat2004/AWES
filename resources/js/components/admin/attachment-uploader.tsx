@@ -1,7 +1,8 @@
 import { GripVertical, Star, Trash2, Upload } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { fileIcon, formatBytes } from '@/components/announcements/file-meta';
+import { formatBytes } from '@/components/announcements/file-meta';
+import { FileTypeIcon } from '@/components/file-type-icon';
 import { Button } from '@/components/ui/button';
 import { xsrfToken } from '@/lib/csrf';
 import { cn } from '@/lib/utils';
@@ -92,7 +93,7 @@ export function AttachmentUploader({
                             body.errors?.file?.[0] ?? body.message ?? message;
                     } catch {
                         if (xhr.status === 413) {
-                            message = t('ไฟล์ใหญ่เกินที่เซิร์ฟเวอร์รับได้');
+                            message = t('ไฟล์มีขนาดเกินกว่าที่เซิร์ฟเวอร์รองรับ');
                         }
                     }
 
@@ -102,7 +103,10 @@ export function AttachmentUploader({
                 resolve();
             };
             xhr.onerror = () => {
-                patchUpload(key, { error: t('เชื่อมต่อไม่ได้'), progress: 100 });
+                patchUpload(key, {
+                    error: t('ไม่สามารถเชื่อมต่อได้'),
+                    progress: 100,
+                });
                 resolve();
             };
             const body = new FormData();
@@ -287,8 +291,6 @@ export function AttachmentUploader({
             {items.length > 0 && (
                 <ul className="divide-y rounded-lg border">
                     {items.map((item) => {
-                        const Icon = fileIcon(item.name, item.kind);
-
                         return (
                             <li
                                 key={item.id}
@@ -307,15 +309,12 @@ export function AttachmentUploader({
                                     className="size-4 shrink-0 cursor-grab text-muted-foreground"
                                     aria-hidden
                                 />
-                                {item.thumbUrl ? (
-                                    <img
-                                        src={item.thumbUrl}
-                                        alt=""
-                                        className="size-10 shrink-0 rounded object-cover"
-                                    />
-                                ) : (
-                                    <Icon className="size-10 shrink-0 p-2 text-muted-foreground" />
-                                )}
+                                <FileTypeIcon
+                                    name={item.name}
+                                    preview={item.thumbUrl}
+                                    size={36}
+                                    className="mr-2"
+                                />
                                 <span className="min-w-0 flex-1">
                                     <span className="block truncate">
                                         {item.name}

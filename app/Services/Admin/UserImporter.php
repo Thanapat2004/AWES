@@ -44,7 +44,7 @@ class UserImporter
         $header = fgetcsv($handle, escape: '\\');
 
         if ($header === false || $header === [null]) {
-            return ['rows' => [], 'error' => __('ไฟล์ว่าง')];
+            return ['rows' => [], 'error' => __('ไฟล์ว่างเปล่า')];
         }
 
         $header[0] = preg_replace('/^\xEF\xBB\xBF/', '', (string) $header[0]);

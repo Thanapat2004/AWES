@@ -52,7 +52,7 @@ class ImpersonateController extends Controller
         Auth::guard('web')->login($admin);
         $request->session()->regenerate();
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('กลับเป็นบัญชีผู้ดูแลระบบแล้ว')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('กลับสู่บัญชีผู้ดูแลระบบเรียบร้อยแล้ว')]);
 
         return $user ? to_route('admin.users.show', $user) : to_route('admin.dashboard');
     }

@@ -18,28 +18,28 @@ export const VIZ = {
     grid: '#e1e0d9',
     axis: '#c3c2b7',
     target: '#52514e',
-    bar: '#2a78d6',
+    bar: '#7c3aed',
     critical: '#d03b3b',
     ink2: '#52514e',
     muted: '#898781',
 };
 
-/** Workflow order = colour order. "กำลังทำ" includes returned evaluations. */
+/** Workflow order = colour order (one purple ramp, light → dark — school colours). "กำลังทำ" includes returned evaluations. */
 export const STAGES = [
-    { key: 'not_started', label: 'ยังไม่เริ่ม', color: '#86b6ef', text: '#0d366b' },
+    { key: 'not_started', label: 'ยังไม่เริ่ม', color: '#c4b5fd', text: '#2e1065' },
     {
         key: 'in_progress',
-        label: 'กำลังทำ (ยังไม่ส่ง)',
-        color: '#3987e5',
+        label: 'อยู่ระหว่างจัดทำ (ยังไม่ส่ง)',
+        color: '#8b5cf6',
         text: '#ffffff',
     },
     {
         key: 'submitted',
         label: 'ส่งแล้ว รอประเมิน',
-        color: '#1c5cab',
+        color: '#5b21b6',
         text: '#ffffff',
     },
-    { key: 'reviewed', label: 'ประเมินแล้ว', color: '#0d366b', text: '#ffffff' },
+    { key: 'reviewed', label: 'ประเมินแล้ว', color: '#2e1065', text: '#ffffff' },
 ] as const;
 
 export type StageKey = (typeof STAGES)[number]['key'];
@@ -63,7 +63,7 @@ export const OVERALL: Record<Overall, { label: string; className: string }> = {
     almost: { label: 'ใกล้ครบ', className: 'bg-lime-100 text-lime-800' },
     in_progress: {
         label: 'กำลังดำเนินการ',
-        className: 'bg-amber-100 text-amber-900',
+        className: 'bg-amber-400 text-amber-950',
     },
     needs_attention: {
         label: 'ต้องติดตาม',

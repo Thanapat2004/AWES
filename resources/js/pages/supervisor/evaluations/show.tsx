@@ -297,7 +297,7 @@ export default function ReviewEvaluation(props: Props) {
                                 end: formatThaiDate(props.period.endDate),
                             })}
                         </p>
-                        <h1 className="text-2xl font-semibold">
+                        <h1 className="page-title text-2xl font-semibold">
                             {props.teacher.fullName}
                         </h1>
                         <p className="text-secondary-foreground">

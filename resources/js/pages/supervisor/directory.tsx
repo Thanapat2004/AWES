@@ -6,13 +6,20 @@ import {
     Mail,
     Phone,
     Printer,
-    Search,
     Table2,
     Users,
 } from 'lucide-react';
 import type { ReactNode } from 'react';
 import { useMemo, useState } from 'react';
 import { PersonPhoto } from '@/components/person-photo';
+import { TablePanel } from '@/components/table-panel';
+import {
+    Table,
+    TableCell,
+    TableHead,
+    TableHeader,
+    TableRow,
+} from '@/components/ui/table';
 import i18n from '@/i18n';
 import { cn } from '@/lib/utils';
 import { useTranslation } from 'react-i18next';
@@ -120,7 +127,7 @@ function PersonNode({
                         </span>
                     )}
                     {!role && person.administrativeTitle && (
-                        <span className="rounded-full bg-amber-100 px-2 py-0.5 text-[0.65rem] font-medium text-amber-900">
+                        <span className="rounded-full bg-amber-400 px-2 py-0.5 text-[0.65rem] font-medium text-amber-950">
                             {t(person.administrativeTitle)}
                         </span>
                     )}
@@ -259,69 +266,34 @@ export default function Directory({
         <>
             <Head title={t('ทำเนียบบุคลากร')} />
 
-            {/* ---------- search + tools, top of the page ---------- */}
-            <div className="sticky top-16 z-30 -mx-4 mb-6 border-b bg-background/95 px-4 py-3 backdrop-blur lg:-mx-6 lg:px-6 print:static print:border-0">
-                <div className="mb-3 flex flex-col justify-between gap-1 sm:flex-row sm:items-baseline">
-                    <h1 className="text-2xl font-semibold">
-                        {t('ทำเนียบบุคลากร โรงเรียนพานพิทยาคม')}
-                    </h1>
-                    <p className="text-sm text-muted-foreground">
-                        {t(
-                            'บุคลากรทั้งหมด {{n}} คน · กลุ่มสาระการเรียนรู้ {{departments}} กลุ่ม',
-                            { n: total, departments: departments.length },
-                        )}
-                    </p>
-                </div>
-                <div className="flex flex-wrap items-center gap-2 print:hidden">
-                    <div className="flex min-w-0 flex-1 sm:flex-none">
-                        <span className="flex items-center rounded-l-lg border border-r-0 bg-card px-3">
-                            <Search className="size-4 text-muted-foreground" />
-                        </span>
-                        <input
-                            value={query}
-                            onChange={(e) => setQuery(e.target.value)}
-                            placeholder={t('ค้นหาชื่อ หรือตำแหน่ง')}
-                            aria-label={t('ค้นหาชื่อ หรือตำแหน่ง')}
-                            className="h-11 w-full min-w-0 rounded-r-lg border bg-card px-3 sm:w-72"
-                        />
-                    </div>
-                    <select
-                        aria-label={t('กลุ่ม')}
-                        value={branch}
-                        onChange={(e) => setBranch(e.target.value)}
-                        className="h-11 rounded-lg border bg-card px-3 text-sm"
-                    >
-                        <option value="">{t('ทุกกลุ่ม')}</option>
-                        <option value={EXECUTIVES}>{t('ฝ่ายบริหาร')}</option>
-                        {departments.map((d) => (
-                            <option key={d.slug} value={d.slug}>
-                                {t(d.name)}
-                            </option>
-                        ))}
-                    </select>
-                    {view === 'tree' && !q && !branch && (
-                        <span className="flex text-sm">
-                            <button
-                                type="button"
-                                onClick={() => setAll(true)}
-                                className="rounded-lg px-3 py-2 text-primary hover:bg-primary/10"
-                            >
-                                {t('ขยายทั้งหมด')}
-                            </button>
-                            <button
-                                type="button"
-                                onClick={() => setAll(false)}
-                                className="rounded-lg px-3 py-2 text-primary hover:bg-primary/10"
-                            >
-                                {t('ย่อทั้งหมด')}
-                            </button>
-                        </span>
-                    )}
-                    <div className="ml-auto flex items-center gap-2">
+            <div className="mb-6">
+                <h1 className="page-title text-2xl font-semibold">
+                    {t('ทำเนียบบุคลากร โรงเรียนพานพิทยาคม')}
+                </h1>
+                <p className="text-sm text-muted-foreground">
+                    {t('ผังและรายชื่อบุคลากร พร้อมช่องทางติดต่อ')}
+                </p>
+            </div>
+
+            <TablePanel
+                title={t('รายชื่อบุคลากร')}
+                meta={[
+                    t('บุคลากรทั้งหมด {{n}} คน', { n: total }),
+                    t('กลุ่มสาระการเรียนรู้ {{n}} กลุ่ม', {
+                        n: departments.length,
+                    }),
+                ]}
+                search={{
+                    value: query,
+                    onChange: setQuery,
+                    placeholder: t('ค้นหาชื่อ หรือตำแหน่ง'),
+                }}
+                actions={
+                    <div className="flex flex-wrap items-center gap-2 print:hidden">
                         <div
                             role="group"
                             aria-label={t('มุมมอง')}
-                            className="flex rounded-lg border bg-muted p-1"
+                            className="flex rounded-lg border bg-card p-1"
                         >
                             {(
                                 [
@@ -351,141 +323,175 @@ export default function Directory({
                                 setAll(true);
                                 setTimeout(() => window.print(), 50);
                             }}
-                            className="inline-flex h-11 items-center gap-2 rounded-lg border border-primary px-4 text-sm text-primary hover:bg-primary/10"
+                            className="inline-flex h-10 items-center gap-2 rounded-lg border border-primary bg-card px-4 text-sm text-primary hover:bg-primary/10"
                         >
                             <Printer className="size-4" /> {t('พิมพ์')}
                         </button>
                     </div>
-                </div>
-            </div>
-
-            {nothing && (
-                <p className="py-10 text-center text-muted-foreground">
-                    {t('ไม่พบรายชื่อ')}
-                </p>
-            )}
-
-            {/* ---------- one tree: ผู้อำนวยการ → ฝ่ายบริหาร / กลุ่มสาระ → people ---------- */}
-            {view === 'tree' && !nothing && (
-                <div className="org-tree">
-                    {director && (
-                        <PersonNode
-                            person={director}
-                            role={
-                                director.administrativeTitle ??
-                                director.position
-                            }
-                            large
-                        />
-                    )}
-                    <ul>
-                        {shownExecutives.length > 0 && (
-                            <li className="break-inside-avoid">
-                                <BranchNode
-                                    icon={<Building2 className="size-5" />}
-                                    title={t('ฝ่ายบริหาร')}
-                                    subtitle={t(
-                                        'รองผู้อำนวยการ และผู้ช่วยผู้อำนวยการ',
-                                    )}
-                                    count={shownExecutives.length}
-                                    expanded={isOpen(EXECUTIVES)}
-                                    onToggle={() => toggle(EXECUTIVES)}
+                }
+                toolbar={
+                    <div className="flex flex-wrap items-center gap-2 print:hidden">
+                        <select
+                            aria-label={t('กลุ่ม')}
+                            value={branch}
+                            onChange={(e) => setBranch(e.target.value)}
+                            className="h-9 rounded-md border border-input bg-background px-3 text-sm"
+                        >
+                            <option value="">{t('ทุกกลุ่ม')}</option>
+                            <option value={EXECUTIVES}>{t('ฝ่ายบริหาร')}</option>
+                            {departments.map((d) => (
+                                <option key={d.slug} value={d.slug}>
+                                    {t(d.name)}
+                                </option>
+                            ))}
+                        </select>
+                        {view === 'tree' && !q && !branch && (
+                            <span className="flex text-sm">
+                                <button
+                                    type="button"
+                                    onClick={() => setAll(true)}
+                                    className="rounded-lg px-3 py-2 text-primary hover:bg-primary/10"
                                 >
-                                    {shownExecutives.map((p) => (
-                                        <li key={p.id}>
-                                            <PersonNode
-                                                person={p}
-                                                role={
-                                                    p.administrativeTitle ??
-                                                    p.position
-                                                }
-                                            />
-                                        </li>
-                                    ))}
-                                </BranchNode>
-                            </li>
+                                    {t('ขยายทั้งหมด')}
+                                </button>
+                                <button
+                                    type="button"
+                                    onClick={() => setAll(false)}
+                                    className="rounded-lg px-3 py-2 text-primary hover:bg-primary/10"
+                                >
+                                    {t('ย่อทั้งหมด')}
+                                </button>
+                            </span>
                         )}
-                        {shownDepartments.length > 0 && (
-                            <li>
-                                <BranchNode
-                                    icon={<Users className="size-5" />}
-                                    title={t('กลุ่มสาระการเรียนรู้')}
-                                    subtitle={t('{{n}} กลุ่มสาระ', {
-                                        n: shownDepartments.length,
-                                    })}
-                                    count={shownDepartments.reduce(
-                                        (n, d) => n + d.members.length,
-                                        0,
-                                    )}
-                                    expanded={
-                                        open.departments === undefined ||
-                                        isOpen('departments')
-                                    }
-                                    onToggle={() => toggle('departments')}
-                                >
-                                    {shownDepartments.map((d) => {
-                                        const head = d.members.find(
-                                            (m) => m.isDepartmentHead,
-                                        );
+                    </div>
+                }
+            >
+                {nothing && (
+                    <p className="py-10 text-center text-muted-foreground">
+                        {t('ไม่พบรายชื่อ')}
+                    </p>
+                )}
 
-                                        return (
-                                            <li
-                                                key={d.slug}
-                                                className="break-inside-avoid"
-                                            >
-                                                <BranchNode
-                                                    icon={
-                                                        <Users className="size-4" />
+                {/* ---------- one tree: ผู้อำนวยการ → ฝ่ายบริหาร / กลุ่มสาระ → people ---------- */}
+                {view === 'tree' && !nothing && (
+                    <div className="org-tree px-3 pb-3 sm:px-4">
+                        {director && (
+                            <PersonNode
+                                person={director}
+                                role={
+                                    director.administrativeTitle ??
+                                    director.position
+                                }
+                                large
+                            />
+                        )}
+                        <ul>
+                            {shownExecutives.length > 0 && (
+                                <li className="break-inside-avoid">
+                                    <BranchNode
+                                        icon={<Building2 className="size-5" />}
+                                        title={t('ฝ่ายบริหาร')}
+                                        subtitle={t(
+                                            'รองผู้อำนวยการ และผู้ช่วยผู้อำนวยการ',
+                                        )}
+                                        count={shownExecutives.length}
+                                        expanded={isOpen(EXECUTIVES)}
+                                        onToggle={() => toggle(EXECUTIVES)}
+                                    >
+                                        {shownExecutives.map((p) => (
+                                            <li key={p.id}>
+                                                <PersonNode
+                                                    person={p}
+                                                    role={
+                                                        p.administrativeTitle ??
+                                                        p.position
                                                     }
-                                                    title={t(d.name)}
-                                                    subtitle={
-                                                        head
-                                                            ? t(
-                                                                  'หัวหน้ากลุ่มสาระ: {{name}}',
-                                                                  {
-                                                                      name: head.fullName,
-                                                                  },
-                                                              )
-                                                            : undefined
-                                                    }
-                                                    count={d.members.length}
-                                                    expanded={isOpen(d.slug)}
-                                                    onToggle={() =>
-                                                        toggle(d.slug)
-                                                    }
-                                                >
-                                                    {d.members.map((m) => (
-                                                        <li key={m.id}>
-                                                            <PersonNode
-                                                                person={m}
-                                                            />
-                                                        </li>
-                                                    ))}
-                                                </BranchNode>
+                                                />
                                             </li>
-                                        );
-                                    })}
-                                </BranchNode>
-                            </li>
-                        )}
-                    </ul>
-                </div>
-            )}
+                                        ))}
+                                    </BranchNode>
+                                </li>
+                            )}
+                            {shownDepartments.length > 0 && (
+                                <li>
+                                    <BranchNode
+                                        icon={<Users className="size-5" />}
+                                        title={t('กลุ่มสาระการเรียนรู้')}
+                                        subtitle={t('{{n}} กลุ่มสาระ', {
+                                            n: shownDepartments.length,
+                                        })}
+                                        count={shownDepartments.reduce(
+                                            (n, d) => n + d.members.length,
+                                            0,
+                                        )}
+                                        expanded={
+                                            open.departments === undefined ||
+                                            isOpen('departments')
+                                        }
+                                        onToggle={() => toggle('departments')}
+                                    >
+                                        {shownDepartments.map((d) => {
+                                            const head = d.members.find(
+                                                (m) => m.isDepartmentHead,
+                                            );
 
-            {/* ---------- table view ---------- */}
-            {view === 'table' && !nothing && (
-                <div className="overflow-x-auto rounded-xl border bg-card">
-                    <table className="w-full min-w-[720px] text-sm">
-                        <thead className="bg-muted text-xs text-secondary-foreground">
-                            <tr>
-                                <th className="p-3 text-left">{t('ชื่อ-สกุล')}</th>
-                                <th className="p-3 text-left">
-                                    {t('ตำแหน่ง / วิทยฐานะ')}
-                                </th>
-                                <th className="p-3 text-left">{t('อีเมล')}</th>
-                                <th className="p-3 text-left">{t('โทรศัพท์')}</th>
-                            </tr>
-                        </thead>
+                                            return (
+                                                <li
+                                                    key={d.slug}
+                                                    className="break-inside-avoid"
+                                                >
+                                                    <BranchNode
+                                                        icon={
+                                                            <Users className="size-4" />
+                                                        }
+                                                        title={t(d.name)}
+                                                        subtitle={
+                                                            head
+                                                                ? t(
+                                                                      'หัวหน้ากลุ่มสาระ: {{name}}',
+                                                                      {
+                                                                          name: head.fullName,
+                                                                      },
+                                                                  )
+                                                                : undefined
+                                                        }
+                                                        count={d.members.length}
+                                                        expanded={isOpen(
+                                                            d.slug,
+                                                        )}
+                                                        onToggle={() =>
+                                                            toggle(d.slug)
+                                                        }
+                                                    >
+                                                        {d.members.map((m) => (
+                                                            <li key={m.id}>
+                                                                <PersonNode
+                                                                    person={m}
+                                                                />
+                                                            </li>
+                                                        ))}
+                                                    </BranchNode>
+                                                </li>
+                                            );
+                                        })}
+                                    </BranchNode>
+                                </li>
+                            )}
+                        </ul>
+                    </div>
+                )}
+
+                {/* ---------- table view ---------- */}
+                {view === 'table' && !nothing && (
+                    <Table className="min-w-[720px]">
+                        <TableHeader>
+                            <TableRow>
+                                <TableHead>{t('ชื่อ-สกุล')}</TableHead>
+                                <TableHead>{t('ตำแหน่ง / วิทยฐานะ')}</TableHead>
+                                <TableHead>{t('อีเมล')}</TableHead>
+                                <TableHead>{t('โทรศัพท์')}</TableHead>
+                            </TableRow>
+                        </TableHeader>
                         {[
                             ...(directorShown || shownExecutives.length > 0
                                 ? [
@@ -503,11 +509,11 @@ export default function Directory({
                                 : []),
                             ...shownDepartments,
                         ].map((d) => (
-                            <tbody key={d.slug} className="divide-y">
-                                <tr className="bg-primary/5">
+                            <tbody key={d.slug}>
+                                <TableRow className="bg-primary/5 hover:bg-primary/5">
                                     <th
                                         colSpan={4}
-                                        className="p-3 text-left font-semibold"
+                                        className="px-5 py-3 text-left font-semibold"
                                     >
                                         {t(d.name)}{' '}
                                         <span className="font-normal text-muted-foreground">
@@ -517,18 +523,18 @@ export default function Directory({
                                             })}
                                         </span>
                                     </th>
-                                </tr>
+                                </TableRow>
                                 {d.members.map((p) => (
-                                    <tr key={p.id}>
-                                        <td className="p-3">
+                                    <TableRow key={p.id}>
+                                        <TableCell>
                                             {p.fullName}
                                             {p.isDepartmentHead && (
                                                 <span className="ml-2 text-xs font-semibold text-primary">
                                                     ({t('หัวหน้ากลุ่มสาระ')})
                                                 </span>
                                             )}
-                                        </td>
-                                        <td className="p-3">
+                                        </TableCell>
+                                        <TableCell>
                                             {[
                                                 (p.administrativeTitle ??
                                                     p.position) &&
@@ -540,25 +546,23 @@ export default function Directory({
                                             ]
                                                 .filter(Boolean)
                                                 .join(' ')}
-                                        </td>
-                                        <td className="p-3">
+                                        </TableCell>
+                                        <TableCell>
                                             <a
                                                 href={`mailto:${p.email}`}
                                                 className="text-primary hover:underline"
                                             >
                                                 {p.email}
                                             </a>
-                                        </td>
-                                        <td className="p-3">
-                                            {p.phone ?? '—'}
-                                        </td>
-                                    </tr>
+                                        </TableCell>
+                                        <TableCell>{p.phone ?? '—'}</TableCell>
+                                    </TableRow>
                                 ))}
                             </tbody>
                         ))}
-                    </table>
-                </div>
-            )}
+                    </Table>
+                )}
+            </TablePanel>
         </>
     );
 }

@@ -19,6 +19,10 @@ export type Auth = {
     role: 'teacher' | 'supervisor' | 'admin' | null;
     /** supervisor/admin only: submitted evaluations of the current period */
     pendingReviews: number | null;
+    /** teacher/supervisor: admin replies not read yet (ติดต่อผู้ดูแลระบบ) */
+    contactUnread: number | null;
+    /** admin: messages with status "new" */
+    newMessages: number | null;
     /** Name of the admin signed in as this user (docs/admin.md §5) */
     impersonator: string | null;
 };

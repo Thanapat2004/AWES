@@ -139,10 +139,10 @@ export function InstructionPanel({
             )}
 
             {section.school && (
-                <div className="mt-4 rounded-lg border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-950">
+                <div className="mt-4 rounded-lg border border-amber-500 bg-amber-400 px-4 py-3 text-sm text-amber-950">
                     <p className="mb-2 flex items-center gap-2 font-semibold">
                         <School className="size-4" />
-                        <span className="rounded bg-amber-200 px-2 py-0.5 text-xs">
+                        <span className="rounded bg-amber-400 px-2 py-0.5 text-xs">
                             {t('เกณฑ์ของสถานศึกษา')}
                         </span>
                         {section.school.title.replace(
@@ -264,7 +264,7 @@ function InfoTable({
                 <thead
                     className={cn(
                         'text-xs',
-                        tone === 'school' ? 'bg-amber-100' : 'bg-card',
+                        tone === 'school' ? 'bg-amber-400' : 'bg-card',
                     )}
                 >
                     <tr>

@@ -8,12 +8,13 @@
         <meta name="color-scheme" content="light">
         <style>
             html {
-                background-color: #faf8ff;
+                background-color: #f5f6f8;
             }
         </style>
 
+        {{-- ตราโรงเรียน (public/images/school-emblem.*) --}}
         <link rel="icon" href="/favicon.ico" sizes="any">
-        <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+        <link rel="icon" href="/images/school-emblem.png" type="image/png">
         <link rel="apple-touch-icon" href="/apple-touch-icon.png">
 
         @fonts

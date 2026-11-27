@@ -145,7 +145,7 @@ export function MarkdownEditor({
                     rows={12}
                     className="rounded-none border-0 text-sm shadow-none focus-visible:ring-0"
                     placeholder={t(
-                        'เขียนเนื้อหาประกาศ (รองรับ Markdown เช่น **ตัวหนา**, - รายการ, [ลิงก์](https://…))',
+                        'กรอกเนื้อหาประกาศ (รองรับ Markdown เช่น **ตัวหนา**, - รายการ, [ลิงก์](https://…))',
                     )}
                 />
             ) : (

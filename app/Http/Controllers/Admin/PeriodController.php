@@ -66,7 +66,7 @@ class PeriodController extends Controller
     {
         $period = $this->periods->save(null, $request->validated());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('สร้างรอบการประเมินแล้ว (สถานะร่าง — กด "เปิดตอนนี้" เมื่อพร้อม)')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('สร้างรอบการประเมินเรียบร้อยแล้ว (สถานะร่าง — คลิก "เปิดทันที" เมื่อพร้อม)')]);
 
         return to_route('admin.periods.show', $period);
     }
@@ -142,7 +142,7 @@ class PeriodController extends Controller
     {
         $this->periods->save($period, $request->validated());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('บันทึกรอบการประเมินแล้ว')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('บันทึกรอบการประเมินเรียบร้อยแล้ว')]);
 
         return to_route('admin.periods.show', $period);
     }
@@ -155,12 +155,12 @@ class PeriodController extends Controller
     {
         $request->validate(
             ['confirm' => ['accepted']],
-            ['confirm.accepted' => __('กรุณาติ๊กยืนยันว่าต้องการลบรอบนี้')],
+            ['confirm.accepted' => __('กรุณาทำเครื่องหมายยืนยันว่าต้องการลบรอบนี้')],
         );
 
         $counts = $this->periods->delete($period);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('ลบรอบการประเมินแล้ว (พร้อมแบบประเมิน :n รายการ)', ['n' => $counts['evaluations']])]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('ลบรอบการประเมินเรียบร้อยแล้ว (พร้อมแบบประเมิน :n รายการ)', ['n' => $counts['evaluations']])]);
 
         return to_route('admin.periods.index');
     }
@@ -169,7 +169,7 @@ class PeriodController extends Controller
     {
         $this->periods->open($period, $request->user(), $request->boolean('close_others'));
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('เปิดรอบ :name แล้ว', ['name' => $period->period_name])]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('เปิดรอบ :name เรียบร้อยแล้ว', ['name' => $period->period_name])]);
 
         return back();
     }
@@ -178,7 +178,7 @@ class PeriodController extends Controller
     {
         $this->periods->close($period, $request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('ปิดรอบ :name แล้ว — ครูแก้ไขไม่ได้ แต่ผู้อำนวยการยังประเมินต่อได้', ['name' => $period->period_name])]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('ปิดรอบ :name เรียบร้อยแล้ว — ครูไม่สามารถแก้ไขได้ แต่ผู้อำนวยการยังสามารถประเมินต่อได้', ['name' => $period->period_name])]);
 
         return back();
     }
@@ -198,7 +198,7 @@ class PeriodController extends Controller
 
         $count = $this->periods->extend($period, array_map('intval', $data['teacher_ids']), Carbon::parse($data['until']), $data['reason'], $request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('ขยายเวลาให้ครู :n คนแล้ว', ['n' => $count])]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('ขยายเวลาให้ครู :n คนเรียบร้อยแล้ว', ['n' => $count])]);
 
         return back();
     }
@@ -208,7 +208,7 @@ class PeriodController extends Controller
         abort_unless($extension->period_id === $period->id, 404);
         $this->periods->removeExtension($extension);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('ยกเลิกการขยายเวลาแล้ว')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('ยกเลิกการขยายเวลาเรียบร้อยแล้ว')]);
 
         return back();
     }
@@ -222,7 +222,7 @@ class PeriodController extends Controller
 
         $this->periods->reopen($evaluation, $data['reason']);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('เปิดแบบประเมินให้ครูแก้ไขใหม่แล้ว')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('เปิดแบบประเมินให้ครูแก้ไขใหม่เรียบร้อยแล้ว')]);
 
         return back();
     }

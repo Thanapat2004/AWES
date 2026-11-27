@@ -71,7 +71,7 @@ class PeriodManager
 
         if ($others->isNotEmpty() && ! $closeOthers) {
             throw ValidationException::withMessages([
-                'close_others' => __('ปีการศึกษานี้มีรอบที่เปิดอยู่แล้ว (:names) — ต้องปิดรอบเดิมก่อน', ['names' => $others->pluck('period_name')->join(', ')]),
+                'close_others' => __('ปีการศึกษานี้มีรอบที่เปิดอยู่แล้ว (:names) — กรุณาปิดรอบเดิมก่อน', ['names' => $others->pluck('period_name')->join(', ')]),
             ]);
         }
 
@@ -169,7 +169,7 @@ class PeriodManager
             throw ValidationException::withMessages([
                 'reason' => $evaluation->status === EvaluationStatus::Reviewed
                     ? __('แบบประเมินนี้สรุปผลแล้ว — ต้องให้ผู้อำนวยการดำเนินการ')
-                    : __('เปิดให้แก้ใหม่ได้เฉพาะแบบที่ส่งแล้วและยังไม่สรุปผล'),
+                    : __('เปิดให้แก้ไขใหม่ได้เฉพาะแบบประเมินที่ส่งแล้วและยังไม่สรุปผล'),
             ]);
         }
 

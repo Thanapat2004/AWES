@@ -1,7 +1,8 @@
 import { ChevronLeft, ChevronRight, Download, Eye } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
-import { fileIcon, formatBytes } from '@/components/announcements/file-meta';
+import { formatBytes } from '@/components/announcements/file-meta';
+import { FileTypeIcon } from '@/components/file-type-icon';
 import { Button } from '@/components/ui/button';
 import {
     Dialog,
@@ -17,8 +18,11 @@ import type { AnnouncementAttachment } from '@/types/admin';
  */
 export function AttachmentGallery({
     attachments,
+    full = false,
 }: {
     attachments: AnnouncementAttachment[];
+    /** image-only announcements: show each picture at full width instead of thumbnails to click */
+    full?: boolean;
 }) {
     const { t } = useTranslation();
     const images = attachments.filter((a) => a.kind === 'image');
@@ -40,7 +44,22 @@ export function AttachmentGallery({
 
     return (
         <div className="space-y-4">
-            {images.length > 0 && (
+            {images.length > 0 && full && (
+                <div className="space-y-3">
+                    {images.map((img) => (
+                        <img
+                            key={img.id}
+                            src={img.inlineUrl ?? img.thumbUrl ?? ''}
+                            alt={img.name}
+                            width={img.width ?? undefined}
+                            height={img.height ?? undefined}
+                            className="h-auto w-full rounded-lg border bg-muted"
+                        />
+                    ))}
+                </div>
+            )}
+
+            {images.length > 0 && !full && (
                 <div className="grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-4">
                     {images.map((img, i) => (
                         <button
@@ -48,7 +67,9 @@ export function AttachmentGallery({
                             type="button"
                             onClick={() => setIndex(i)}
                             className="group relative aspect-[4/3] overflow-hidden rounded-lg border bg-muted"
-                            aria-label={t('ดูรูป {{name}}', { name: img.name })}
+                            aria-label={t('เปิดรูปภาพ {{name}}', {
+                                name: img.name,
+                            })}
                         >
                             <img
                                 src={img.thumbUrl ?? img.inlineUrl ?? ''}
@@ -64,14 +85,16 @@ export function AttachmentGallery({
             {files.length > 0 && (
                 <ul className="divide-y rounded-lg border">
                     {files.map((file) => {
-                        const Icon = fileIcon(file.name, file.kind);
-
                         return (
                             <li
                                 key={file.id}
                                 className="flex items-center gap-3 px-3 py-2 text-sm"
                             >
-                                <Icon className="size-5 shrink-0 text-muted-foreground" />
+                                <FileTypeIcon
+                                    name={file.name}
+                                    size={34}
+                                    className="mr-2"
+                                />
                                 <span className="min-w-0 flex-1">
                                     <span className="block truncate font-medium">
                                         {file.name}
@@ -189,10 +212,13 @@ function Lightbox({
             >
                 <DialogTitle className="sr-only">{current?.name}</DialogTitle>
                 <DialogDescription className="sr-only">
-                    {t('รูปที่ {{n}} จาก {{total}} — ใช้ลูกศรซ้ายขวาเพื่อเปลี่ยนรูป', {
-                        n: (index ?? 0) + 1,
-                        total: images.length,
-                    })}
+                    {t(
+                        'รูปที่ {{n}} จาก {{total}} — ใช้ปุ่มลูกศรซ้ายหรือขวาเพื่อเปลี่ยนรูป',
+                        {
+                            n: (index ?? 0) + 1,
+                            total: images.length,
+                        },
+                    )}
                 </DialogDescription>
                 {current && (
                     <div className="relative flex items-center justify-center">

@@ -1,5 +1,6 @@
 import { Link, router, usePage } from '@inertiajs/react';
 import {
+    CalendarDays,
     CalendarRange,
     ChartColumnBig,
     ClipboardCheck,
@@ -7,10 +8,11 @@ import {
     CirclePlus,
     ClipboardList,
     FileCheck2,
-    GraduationCap,
+    Inbox,
     KeyRound,
     LayoutDashboard,
     LogOut,
+    MessageSquareText,
     Megaphone,
     Network,
     ShieldCheck,
@@ -18,21 +20,29 @@ import {
 } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
+import AppLogoIcon from '@/components/app-logo-icon';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { cn } from '@/lib/utils';
 import { logout } from '@/routes';
 import { index as adminAnnouncements } from '@/routes/admin/announcements';
+import { index as adminMessages } from '@/routes/admin/messages';
+import { index as contactIndex } from '@/routes/contact';
 import { index as adminPeriods } from '@/routes/admin/periods';
 import { dashboard as adminDashboard } from '@/routes/admin';
 import { index as announcementsIndex } from '@/routes/announcements';
 import { index as adminUsers } from '@/routes/admin/users';
 import {
+    calendar,
     dashboard as misDashboard,
     directory,
     orgChart,
 } from '@/routes/supervisor';
 import { index as reviewIndex } from '@/routes/supervisor/evaluations';
-import { dashboard, department as myDepartment } from '@/routes/teacher';
+import {
+    calendar as teacherCalendar,
+    dashboard,
+    department as myDepartment,
+} from '@/routes/teacher';
 import { index as evaluationsIndex } from '@/routes/teacher/evaluations';
 import { edit as passwordEdit } from '@/routes/teacher/password';
 import { index as sarIndex } from '@/routes/teacher/sar';
@@ -44,12 +54,14 @@ const TEACHER_NAV: SidebarItem[] = [
     { title: 'ภาพรวม', href: dashboard(), icon: LayoutDashboard },
     { title: 'แบบประเมินของฉัน', href: evaluationsIndex(), icon: ClipboardList },
     { title: 'กลุ่มสาระ', href: myDepartment(), icon: Network },
+    { title: 'ปฏิทิน', href: teacherCalendar(), icon: CalendarDays },
     { title: 'ส่ง SAR', href: sarIndex(), icon: FileCheck2 },
 ];
 
 const SUPERVISOR_NAV: SidebarItem[] = [
     { title: 'ภาพรวม (MIS)', href: misDashboard(), icon: ChartColumnBig },
     { title: 'แบบประเมินครู', href: reviewIndex(), icon: ClipboardCheck },
+    { title: 'ปฏิทิน', href: calendar(), icon: CalendarDays },
     { title: 'ทำเนียบบุคลากร', href: directory(), icon: Contact },
     { title: 'แผนผังองค์กร', href: orgChart(), icon: Network },
     { title: 'ประกาศ', href: announcementsIndex(), icon: Megaphone },
@@ -61,7 +73,11 @@ const ADMIN_NAV: SidebarItem[] = [
     { title: 'ผู้ใช้งาน', href: adminUsers(), icon: Users },
     { title: 'รอบการประเมิน', href: adminPeriods(), icon: CalendarRange },
     { title: 'จัดการประกาศ', href: adminAnnouncements(), icon: Megaphone },
+    { title: 'ข้อความจากผู้ใช้', href: adminMessages(), icon: Inbox },
 ];
+
+/** the admin inbox item carries the "new messages" badge */
+const ADMIN_INBOX = ADMIN_NAV[ADMIN_NAV.length - 1];
 
 /** Tool pages reached from the tool cards on ภาพรวมผู้ดูแลระบบ — the overview item stays highlighted there. */
 const ADMIN_TOOL_PATHS = ['/admin/database', '/admin/logs'];
@@ -75,6 +91,8 @@ export function TeacherSidebar({ onNavigate }: { onNavigate?: () => void }) {
     const mainNav =
         role === 'supervisor' || isAdmin ? SUPERVISOR_NAV : TEACHER_NAV;
     const pendingReviews = Number(props.auth.pendingReviews ?? 0);
+    const contactUnread = Number(props.auth.contactUnread ?? 0);
+    const newMessages = Number(props.auth.newMessages ?? 0);
     const evaluationCta = props.evaluationCta as
         | { url: string; method: 'get' | 'post' }
         | null
@@ -82,11 +100,9 @@ export function TeacherSidebar({ onNavigate }: { onNavigate?: () => void }) {
 
     return (
         <div className="flex h-full flex-col gap-2 bg-muted px-4 py-6">
-            <div className="mb-6 flex items-center gap-4 px-2">
-                <div className="flex size-10 items-center justify-center rounded-lg bg-primary text-primary-foreground">
-                    <GraduationCap className="size-6" />
-                </div>
-                <div>
+            <div className="mb-6 flex items-center gap-3 px-2">
+                <AppLogoIcon className="size-12" />
+                <div className="min-w-0">
                     <p className="text-base leading-tight font-bold">
                         {props.brand.line1}
                     </p>
@@ -110,6 +126,10 @@ export function TeacherSidebar({ onNavigate }: { onNavigate?: () => void }) {
                                       )
                                     : isCurrentOrParentUrl(item.href)
                             }
+                            badge={
+                                item === ADMIN_INBOX ? newMessages : undefined
+                            }
+                            badgeLabel={'ข้อความใหม่ {{n}} รายการ'}
                             onClick={onNavigate}
                         />
                     ))}
@@ -119,7 +139,7 @@ export function TeacherSidebar({ onNavigate }: { onNavigate?: () => void }) {
             <nav className="flex flex-col gap-1">
                 {isAdmin && (
                     <p className="px-4 pb-1 text-xs font-semibold text-muted-foreground">
-                        {t('หน้าผู้บริหาร (ดูอย่างเดียว)')}
+                        {t('หน้าผู้บริหาร (เรียกดูเท่านั้น)')}
                     </p>
                 )}
                 {mainNav.map((item) => (
@@ -151,6 +171,21 @@ export function TeacherSidebar({ onNavigate }: { onNavigate?: () => void }) {
             )}
 
             <div className="mt-auto flex flex-col gap-1 border-t pt-4">
+                {!isAdmin && (
+                    <SidebarLink
+                        item={{
+                            title: 'ติดต่อผู้ดูแลระบบ',
+                            href: contactIndex(),
+                            icon: MessageSquareText,
+                        }}
+                        active={isCurrentUrl(contactIndex())}
+                        badge={contactUnread}
+                        badgeLabel={'คำตอบใหม่ {{n}} รายการ'}
+                        // opening the page marks replies as read — a hover prefetch must not
+                        prefetch={false}
+                        onClick={onNavigate}
+                    />
+                )}
                 <SidebarLink
                     item={{
                         title: 'เปลี่ยนรหัสผ่าน',
@@ -181,12 +216,17 @@ function SidebarLink({
     item,
     active,
     badge,
+    badgeLabel = 'รอประเมิน {{n}} รายการ',
+    prefetch = true,
     onClick,
 }: {
     item: NavItem & { icon: LucideIcon };
     active: boolean;
     /** e.g. evaluations waiting for review */
     badge?: number;
+    /** screen-reader text of the badge (Thai key with {{n}}) */
+    badgeLabel?: string;
+    prefetch?: boolean;
     onClick?: () => void;
 }) {
     const { t } = useTranslation();
@@ -196,7 +236,7 @@ function SidebarLink({
         <Link
             href={item.href}
             onClick={onClick}
-            prefetch
+            prefetch={prefetch}
             className={cn(
                 'flex items-center gap-4 rounded-lg px-4 py-2 text-sm font-medium transition-colors',
                 active
@@ -209,9 +249,7 @@ function SidebarLink({
             {badge !== undefined && badge > 0 && (
                 <span
                     className="ml-auto rounded-full bg-amber-400 px-2 text-xs font-semibold text-amber-950"
-                    aria-label={t('รอประเมิน {{n}} รายการ', {
-                        n: badge,
-                    })}
+                    aria-label={t(badgeLabel, { n: badge })}
                 >
                     {badge}
                 </span>

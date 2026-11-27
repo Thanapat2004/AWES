@@ -24,7 +24,7 @@ export default function TeacherPassword() {
                         <KeyRound className="size-5" />
                     </div>
                     <div>
-                        <h1 className="text-xl font-semibold">
+                        <h1 className="page-title text-xl font-semibold">
                             {t('เปลี่ยนรหัสผ่าน')}
                         </h1>
                         <p className="text-sm text-muted-foreground">

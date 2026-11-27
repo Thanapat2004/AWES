@@ -10,6 +10,7 @@ import {
     selectClass,
 } from '@/components/admin/page-header';
 import { Pagination } from '@/components/admin/pagination';
+import { TablePanel } from '@/components/table-panel';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
 import {
@@ -101,8 +102,23 @@ export default function ActivityLogs({
                 back={ADMIN_OVERVIEW}
                 title={t('Log กิจกรรมและการเข้าสู่ระบบ')}
                 description={t(
-                    'กิจกรรมของผู้ดูแลระบบ เหตุการณ์สำคัญ และการเข้าสู่ระบบ (แก้ไขหรือลบไม่ได้ · ไม่เก็บรหัสผ่านที่พิมพ์)',
+                    'กิจกรรมของผู้ดูแลระบบ เหตุการณ์สำคัญ และการเข้าสู่ระบบ (ไม่สามารถแก้ไขหรือลบได้ · ไม่จัดเก็บรหัสผ่านที่กรอก)',
                 )}
+            />
+
+            <div className="mb-6">
+                <LoginChartCard days={daily} />
+            </div>
+
+            <TablePanel
+                title={t('บันทึกกิจกรรม')}
+                meta={[t('{{n}} รายการ', { n: logs.total })]}
+                search={{
+                    value: search,
+                    onChange: setSearch,
+                    onSubmit: (value) => apply({ search: value || null }),
+                    placeholder: t('ค้นหาข้อความ แล้วกด Enter'),
+                }}
                 actions={
                     <Button variant="outline" asChild>
                         <a href={exportMethod({ query: query({}) }).url}>
@@ -110,94 +126,79 @@ export default function ActivityLogs({
                         </a>
                     </Button>
                 }
-            />
-
-            <div className="mb-6">
-                <LoginChartCard days={daily} />
-            </div>
-
-            <div className="overflow-hidden rounded-xl border bg-card">
-                <div className="flex flex-wrap gap-2 border-b p-3">
-                    <form
-                        className="min-w-48 flex-1"
-                        onSubmit={(e) => {
-                            e.preventDefault();
-                            apply({ search: search || null });
-                        }}
-                    >
+                toolbar={
+                    <div className="flex flex-wrap items-center gap-2">
+                        <select
+                            aria-label={t('ผู้ใช้')}
+                            className={selectClass}
+                            value={filters.user ?? ''}
+                            onChange={(e) =>
+                                apply({
+                                    user: e.target.value
+                                        ? Number(e.target.value)
+                                        : null,
+                                })
+                            }
+                        >
+                            <option value="">{t('ทุกผู้ใช้')}</option>
+                            {users.map((u) => (
+                                <option key={u.id} value={u.id}>
+                                    {u.name}
+                                </option>
+                            ))}
+                        </select>
+                        <select
+                            aria-label={t('กลุ่ม')}
+                            className={selectClass}
+                            value={filters.group ?? ''}
+                            onChange={(e) =>
+                                apply({ group: e.target.value || null })
+                            }
+                        >
+                            <option value="">{t('ทุกกลุ่ม')}</option>
+                            {groups.map((g) => (
+                                <option key={g} value={g}>
+                                    {GROUP_LABELS[g] ? t(GROUP_LABELS[g]) : g}
+                                </option>
+                            ))}
+                        </select>
+                        <select
+                            aria-label={t('ประเภทข้อมูล')}
+                            className={selectClass}
+                            value={filters.subject ?? ''}
+                            onChange={(e) =>
+                                apply({ subject: e.target.value || null })
+                            }
+                        >
+                            <option value="">{t('ทุกประเภทข้อมูล')}</option>
+                            {subjectTypes.map((s) => (
+                                <option key={s.value} value={s.value}>
+                                    {s.label}
+                                </option>
+                            ))}
+                        </select>
                         <Input
-                            value={search}
-                            onChange={(e) => setSearch(e.target.value)}
-                            placeholder={t('ค้นหาข้อความ แล้วกด Enter')}
-                            aria-label={t('ค้นหา')}
+                            type="date"
+                            className="w-40"
+                            aria-label={t('ตั้งแต่วันที่')}
+                            value={filters.from ?? ''}
+                            onChange={(e) =>
+                                apply({ from: e.target.value || null })
+                            }
                         />
-                    </form>
-                    <select
-                        aria-label={t('ผู้ใช้')}
-                        className={selectClass}
-                        value={filters.user ?? ''}
-                        onChange={(e) =>
-                            apply({
-                                user: e.target.value
-                                    ? Number(e.target.value)
-                                    : null,
-                            })
-                        }
-                    >
-                        <option value="">{t('ทุกผู้ใช้')}</option>
-                        {users.map((u) => (
-                            <option key={u.id} value={u.id}>
-                                {u.name}
-                            </option>
-                        ))}
-                    </select>
-                    <select
-                        aria-label={t('กลุ่ม')}
-                        className={selectClass}
-                        value={filters.group ?? ''}
-                        onChange={(e) =>
-                            apply({ group: e.target.value || null })
-                        }
-                    >
-                        <option value="">{t('ทุกกลุ่ม')}</option>
-                        {groups.map((g) => (
-                            <option key={g} value={g}>
-                                {GROUP_LABELS[g] ? t(GROUP_LABELS[g]) : g}
-                            </option>
-                        ))}
-                    </select>
-                    <select
-                        aria-label={t('ประเภทข้อมูล')}
-                        className={selectClass}
-                        value={filters.subject ?? ''}
-                        onChange={(e) =>
-                            apply({ subject: e.target.value || null })
-                        }
-                    >
-                        <option value="">{t('ทุกประเภทข้อมูล')}</option>
-                        {subjectTypes.map((s) => (
-                            <option key={s.value} value={s.value}>
-                                {s.label}
-                            </option>
-                        ))}
-                    </select>
-                    <Input
-                        type="date"
-                        className="w-40"
-                        aria-label={t('ตั้งแต่วันที่')}
-                        value={filters.from ?? ''}
-                        onChange={(e) =>
-                            apply({ from: e.target.value || null })
-                        }
-                    />
-                    <Input
-                        type="date"
-                        className="w-40"
-                        aria-label={t('ถึงวันที่')}
-                        value={filters.to ?? ''}
-                        onChange={(e) => apply({ to: e.target.value || null })}
-                    />
-                </div>
+                        <Input
+                            type="date"
+                            className="w-40"
+                            aria-label={t('ถึงวันที่')}
+                            value={filters.to ?? ''}
+                            onChange={(e) =>
+                                apply({ to: e.target.value || null })
+                            }
+                        />
+                    </div>
+                }
+                footer={<Pagination page={logs} />}
+            >
                 <Table>
                     <TableHeader>
                         <TableRow>
@@ -256,7 +257,7 @@ export default function ActivityLogs({
                                         <TableCell className="text-xs">
                                             {log.user ?? (
                                                 <span className="text-muted-foreground">
-                                                    {t('ระบบ / ไม่ได้ login')}
+                                                    {t('ระบบ / ไม่ได้เข้าสู่ระบบ')}
                                                 </span>
                                             )}
                                             {log.impersonator && (
@@ -271,7 +272,7 @@ export default function ActivityLogs({
                                             {log.description}
                                             {log.login && (
                                                 <span className="block text-xs text-muted-foreground">
-                                                    {t('ชื่อที่ใช้ login:')}{' '}
+                                                    {t('ชื่อที่ใช้เข้าสู่ระบบ:')}{' '}
                                                     <span>{log.login}</span>
                                                 </span>
                                             )}
@@ -323,47 +324,47 @@ export default function ActivityLogs({
                                             <TableCell />
                                             <TableCell colSpan={6}>
                                                 {log.diff.length > 0 && (
-                                                    <table className="mb-2 w-full text-xs">
-                                                        <thead>
-                                                            <tr className="text-left text-muted-foreground">
-                                                                <th className="w-1/4 py-1 pr-2">
+                                                    <Table className="mb-2 text-xs">
+                                                        <TableHeader>
+                                                            <TableRow>
+                                                                <TableHead className="h-8 w-1/4 px-0 pr-2 text-xs">
                                                                     {t('ฟิลด์')}
-                                                                </th>
-                                                                <th className="py-1 pr-2">
+                                                                </TableHead>
+                                                                <TableHead className="h-8 px-0 pr-2 text-xs">
                                                                     {t('ค่าเดิม')}
-                                                                </th>
-                                                                <th className="py-1">
+                                                                </TableHead>
+                                                                <TableHead className="h-8 px-0 text-xs">
                                                                     {t('ค่าใหม่')}
-                                                                </th>
-                                                            </tr>
-                                                        </thead>
-                                                        <tbody>
+                                                                </TableHead>
+                                                            </TableRow>
+                                                        </TableHeader>
+                                                        <TableBody>
                                                             {log.diff.map(
                                                                 (d) => (
-                                                                    <tr
+                                                                    <TableRow
                                                                         key={
                                                                             d.key
                                                                         }
-                                                                        className="border-t align-top"
+                                                                        className="align-top hover:bg-transparent"
                                                                     >
-                                                                        <td className="py-1 pr-2">
+                                                                        <TableCell className="px-0 py-1 pr-2">
                                                                             {
                                                                                 d.key
                                                                             }
-                                                                        </td>
-                                                                        <td className="py-1 pr-2 break-all text-red-800">
+                                                                        </TableCell>
+                                                                        <TableCell className="px-0 py-1 pr-2 break-all text-red-800">
                                                                             {d.old ??
                                                                                 '—'}
-                                                                        </td>
-                                                                        <td className="py-1 break-all text-emerald-800">
+                                                                        </TableCell>
+                                                                        <TableCell className="px-0 py-1 break-all text-emerald-800">
                                                                             {d.new ??
                                                                                 '—'}
-                                                                        </td>
-                                                                    </tr>
+                                                                        </TableCell>
+                                                                    </TableRow>
                                                                 ),
                                                             )}
-                                                        </tbody>
-                                                    </table>
+                                                        </TableBody>
+                                                    </Table>
                                                 )}
                                                 {Object.entries(log.extra).map(
                                                     ([k, v]) => (
@@ -396,8 +397,7 @@ export default function ActivityLogs({
                         )}
                     </TableBody>
                 </Table>
-                <Pagination page={logs} />
-            </div>
+            </TablePanel>
         </>
     );
 }

@@ -31,7 +31,7 @@ class AdminToolsSummary
     }
 
     /**
-     * @return array<string, int|string|null>
+     * @return array<string, mixed>
      */
     private function database(): array
     {
@@ -75,7 +75,7 @@ class AdminToolsSummary
         $recent = ActivityLog::with('user:id,name')
             ->where('action', 'not like', 'auth.%')
             ->latest('id')
-            ->limit(2)
+            ->limit(6)
             ->get();
 
         return [
@@ -83,6 +83,8 @@ class AdminToolsSummary
             'recent' => $recent->map(fn (ActivityLog $log) => [
                 'id' => $log->id,
                 'description' => $log->description,
+                'action' => $log->action,
+                'by' => $log->user?->name,
                 'at' => $log->created_at?->toIso8601String(),
             ])->all(),
             'lastBy' => $recent->first()?->user?->name,

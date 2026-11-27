@@ -3,6 +3,7 @@ import { DatabaseBackup, ExternalLink, Table2 } from 'lucide-react';
 import { useTranslation } from 'react-i18next';
 import { ADMIN_OVERVIEW, PageHeader } from '@/components/admin/page-header';
 import { formatBytes } from '@/components/announcements/file-meta';
+import { TablePanel } from '@/components/table-panel';
 import { Button } from '@/components/ui/button';
 import {
     Table,
@@ -34,6 +35,8 @@ const MODES: Record<TableSummary['mode'], string> = {
 
 export default function DatabaseIndex({ tables }: { tables: TableSummary[] }) {
     const { t } = useTranslation();
+    const totalRows = tables.reduce((sum, tbl) => sum + tbl.rows, 0);
+
     return (
         <>
             <Head title={t('ฐานข้อมูล')} />
@@ -41,8 +44,22 @@ export default function DatabaseIndex({ tables }: { tables: TableSummary[] }) {
                 back={ADMIN_OVERVIEW}
                 title={t('ฐานข้อมูล')}
                 description={t(
-                    'ดูและแก้ไขข้อมูลเฉพาะตารางที่อนุญาต · คอลัมน์ลับ (รหัสผ่าน, token, 2FA) ไม่แสดงและแก้ไม่ได้ · ไม่มีช่องพิมพ์ SQL · ทุกการแก้ไขบันทึก log และต้องยืนยันรหัสผ่าน',
+                    'ดูและแก้ไขข้อมูลได้เฉพาะตารางที่อนุญาต · คอลัมน์ข้อมูลลับ (รหัสผ่าน, token, 2FA) จะไม่แสดงและไม่สามารถแก้ไขได้ · ไม่มีช่องสำหรับกรอกคำสั่ง SQL · ทุกการแก้ไขจะถูกบันทึกใน Log และต้องยืนยันรหัสผ่าน',
                 )}
+            />
+            <p className="mb-4 rounded-lg border border-sky-200 bg-sky-50 px-4 py-2 text-sm text-sky-900">
+                {t(
+                    'ไฟล์สำรองประกอบด้วย CSV ของทุกตารางในรายการนี้ (ไม่รวมรหัสผ่าน) · หากต้องการสำรองข้อมูลเต็มรูปแบบ (รวมไฟล์แนบ) กรุณาใช้ Backup Manager ของ Plesk',
+                )}
+            </p>
+            <TablePanel
+                title={t('รายการตาราง')}
+                meta={[
+                    t('{{n}} ตาราง', { n: tables.length }),
+                    t('รวม {{n}} แถว', {
+                        n: totalRows.toLocaleString('th-TH'),
+                    }),
+                ]}
                 actions={
                     <Button variant="outline" asChild>
                         <a href={backupDownload().url}>
@@ -50,13 +67,7 @@ export default function DatabaseIndex({ tables }: { tables: TableSummary[] }) {
                         </a>
                     </Button>
                 }
-            />
-            <p className="mb-4 rounded-lg border border-sky-200 bg-sky-50 px-4 py-2 text-sm text-sky-900">
-                {t(
-                    'ไฟล์สำรองเป็น CSV ของทุกตารางในรายการนี้ (ไม่มีรหัสผ่าน) · สำรองเต็มรูปแบบ (รวมไฟล์แนบ) ให้ใช้ Backup Manager ของ Plesk',
-                )}
-            </p>
-            <div className="overflow-hidden rounded-xl border bg-card">
+            >
                 <Table>
                     <TableHeader>
                         <TableRow>
@@ -115,8 +126,8 @@ export default function DatabaseIndex({ tables }: { tables: TableSummary[] }) {
                                 <TableCell className="text-xs">
                                     {t(MODES[tbl.mode])}
                                     {tbl.warn && (
-                                        <span className="ml-1 rounded bg-amber-100 px-1 text-amber-900">
-                                            {t('ระวัง')}
+                                        <span className="ml-1 rounded bg-amber-400 px-1 text-amber-950">
+                                            {t('ข้อควรระวัง')}
                                         </span>
                                     )}
                                 </TableCell>
@@ -135,7 +146,7 @@ export default function DatabaseIndex({ tables }: { tables: TableSummary[] }) {
                         ))}
                     </TableBody>
                 </Table>
-            </div>
+            </TablePanel>
         </>
     );
 }

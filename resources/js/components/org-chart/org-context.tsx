@@ -9,7 +9,7 @@ export const GROUP_COLORS: Record<
     admin_affairs: { main: '#2a78d6', soft: '#e3eefb', ink: '#1c5cab' },
     academic: { main: '#eb6834', soft: '#fde8df', ink: '#a8431b' },
     student_affairs: { main: '#1baf7a', soft: '#dcf4ea', ink: '#0d7a53' },
-    general_admin: { main: '#eda100', soft: '#fcefcc', ink: '#8a5e00' },
+    general_admin: { main: '#ffb900', soft: '#fcefcc', ink: '#8a5e00' },
     policy_planning: { main: '#e87ba4', soft: '#fbe6ee', ink: '#a8436a' },
 };
 

@@ -17,6 +17,7 @@ import { ConfirmDialog } from '@/components/admin/confirm-dialog';
 import { PageHeader } from '@/components/admin/page-header';
 import { Pagination } from '@/components/admin/pagination';
 import { CategoryBadge } from '@/components/announcements/announcement-card';
+import { TablePanel } from '@/components/table-panel';
 import { Button } from '@/components/ui/button';
 import {
     Table,
@@ -54,22 +55,22 @@ const STATES: Record<
     draft: {
         label: 'ร่าง',
         icon: CircleDashed,
-        className: 'bg-muted text-muted-foreground',
+        className: 'text-muted-foreground',
     },
     scheduled: {
         label: 'ตั้งเวลาเผยแพร่',
         icon: CalendarClock,
-        className: 'bg-sky-100 text-sky-900',
+        className: 'text-sky-700',
     },
     live: {
         label: 'เผยแพร่อยู่',
         icon: CircleCheck,
-        className: 'bg-emerald-100 text-emerald-900',
+        className: 'text-emerald-700',
     },
     expired: {
         label: 'หมดอายุ',
         icon: TimerOff,
-        className: 'bg-amber-100 text-amber-900',
+        className: 'text-amber-700',
     },
 };
 
@@ -97,8 +98,16 @@ export default function AnnouncementsIndex({
             <PageHeader
                 title={t('ประกาศ')}
                 description={t(
-                    'ประกาศแสดงบนแดชบอร์ดครูและผู้บริหาร · หมวด “ด่วน” เป็นแถบแดงบนสุดจนกว่าจะหมดอายุ',
+                    'ประกาศจะแสดงบนแดชบอร์ดของครูและผู้บริหาร · ประกาศหมวด “ด่วน” จะแสดงเป็นแถบสีแดงด้านบนสุดจนกว่าจะหมดอายุ',
                 )}
+            />
+
+            <TablePanel
+                title={trashed ? t('ถังขยะ') : t('รายการประกาศ')}
+                meta={[
+                    t('{{n}} รายการ', { n: announcements.total }),
+                    trashed && t('เก็บ {{n}} วัน', { n: trashDays }),
+                ]}
                 actions={
                     <>
                         <Button variant="outline" asChild>
@@ -121,9 +130,8 @@ export default function AnnouncementsIndex({
                         )}
                     </>
                 }
-            />
-
-            <div className="overflow-hidden rounded-xl border bg-card">
+                footer={<Pagination page={announcements} />}
+            >
                 <Table>
                     <TableHeader>
                         <TableRow>
@@ -171,9 +179,9 @@ export default function AnnouncementsIndex({
                                 <TableCell>
                                     <span
                                         className={cn(
-                                            'inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold whitespace-nowrap',
+                                            'inline-flex items-center gap-1 text-xs font-semibold whitespace-nowrap',
                                             trashed
-                                                ? 'bg-muted text-muted-foreground'
+                                                ? 'text-muted-foreground'
                                                 : STATES[a.state].className,
                                         )}
                                     >
@@ -278,14 +286,15 @@ export default function AnnouncementsIndex({
                                     colSpan={6}
                                     className="py-10 text-center text-muted-foreground"
                                 >
-                                    {trashed ? t('ถังขยะว่าง') : t('ยังไม่มีประกาศ')}
+                                    {trashed
+                                        ? t('ไม่มีรายการในถังขยะ')
+                                        : t('ยังไม่มีประกาศ')}
                                 </TableCell>
                             </TableRow>
                         )}
                     </TableBody>
                 </Table>
-                <Pagination page={announcements} />
-            </div>
+            </TablePanel>
 
             <ConfirmDialog
                 open={deleting !== null}
@@ -294,7 +303,7 @@ export default function AnnouncementsIndex({
                     title: deleting?.title ?? '',
                 })}
                 description={t(
-                    'ประกาศจะถูกซ่อนทันทีและย้ายไปถังขยะ กู้คืนได้ภายใน {{n}} วัน',
+                    'ประกาศจะถูกซ่อนทันทีและย้ายไปยังถังขยะ สามารถกู้คืนได้ภายใน {{n}} วัน',
                     { n: trashDays },
                 )}
                 confirmLabel={t('ย้ายไปถังขยะ')}

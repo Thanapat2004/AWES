@@ -1,10 +1,11 @@
-import { FileText, Loader2, Paperclip, X } from 'lucide-react';
+import { Loader2, Paperclip, X } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useEvaluation } from '@/components/evaluation/evaluation-context';
 import { EvidencePreview } from '@/components/evaluation/evidence-preview';
 import { FieldError } from '@/components/evaluation/fields';
 import { xsrfToken } from '@/lib/csrf';
+import { FileTypeIcon } from '@/components/file-type-icon';
 import { cn } from '@/lib/utils';
 import EvidenceController from '@/actions/App/Http/Controllers/Teacher/EvidenceController';
 import type { Evidence } from '@/types/evaluation';
@@ -19,6 +20,12 @@ function formatSize(bytes: number): string {
 }
 
 const isImage = (name: string) => /\.(jpe?g|png)$/i.test(name);
+
+const evidenceUrl = (evaluationId: number, path: string) => {
+    const file = path.split('/').pop() ?? '';
+
+    return EvidenceController.show({ evaluation: evaluationId, file }).url;
+};
 
 type Props = {
     files: Evidence[];
@@ -133,26 +140,16 @@ export function EvidenceField({
                             title={t('เปิดดู {{name}}', { name: file.name })}
                             className="flex min-w-0 items-center gap-2 rounded-md text-left hover:bg-card focus-visible:ring-2 focus-visible:ring-ring"
                         >
-                            {isImage(file.name) ? (
-                                <img
-                                    src={`/storage/${file.path}`}
-                                    alt={file.name}
-                                    loading="lazy"
-                                    className={cn(
-                                        'shrink-0 rounded object-cover',
-                                        readOnly ? 'size-16' : 'size-10',
-                                    )}
-                                />
-                            ) : (
-                                <span
-                                    className={cn(
-                                        'flex shrink-0 items-center justify-center rounded bg-card',
-                                        readOnly ? 'size-16' : 'size-10',
-                                    )}
-                                >
-                                    <FileText className="size-6 text-primary" />
-                                </span>
-                            )}
+                            <FileTypeIcon
+                                name={file.name}
+                                preview={
+                                    isImage(file.name)
+                                        ? evidenceUrl(evaluation.id, file.path)
+                                        : null
+                                }
+                                size={readOnly ? 44 : 32}
+                                className="mr-2"
+                            />
                             <span className="min-w-0">
                                 <span className="block max-w-[14rem] truncate font-medium text-primary underline-offset-2 hover:underline">
                                     {file.name}

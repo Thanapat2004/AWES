@@ -119,7 +119,7 @@ export function LoginChart({ days }: { days: Day[] }) {
             <ChartTooltip tip={tip} />
             <details className="mt-3 text-xs">
                 <summary className="cursor-pointer text-muted-foreground">
-                    {t('ดูเป็นตาราง')}
+                    {t('แสดงเป็นตาราง')}
                 </summary>
                 <table className="mt-2 w-full max-w-md">
                     <thead>

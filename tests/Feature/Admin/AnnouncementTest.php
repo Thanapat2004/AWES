@@ -123,3 +123,19 @@ test('teachers cannot manage announcements', function () {
     $this->actingAs($teacher)->put(route('admin.announcements.update', $a), ['title' => 'x'])->assertRedirect(route('dashboard'));
     expect(Announcement::count())->toBe(1)->and($a->fresh()->title)->toBe('ประชุมครู');
 });
+
+test('a picture-only announcement can be published without text; one with neither is refused', function () {
+    $admin = annUser('admin');
+    $poster = announcement(['title' => '', 'body' => '', 'status' => 'draft', 'published_at' => null]);
+    $payload = ['title' => 'โปสเตอร์กิจกรรม', 'body' => '', 'category' => 'general', 'audience' => 'all', 'status' => 'published'];
+
+    // no text and no picture yet → refused
+    $this->actingAs($admin)->put(route('admin.announcements.update', $poster), $payload)->assertSessionHasErrors('body');
+
+    $this->actingAs($admin)->postJson(route('admin.announcements.attachments.store', $poster), [
+        'file' => UploadedFile::fake()->image('poster.jpg', 1200, 1600),
+    ])->assertCreated();
+
+    $this->actingAs($admin)->put(route('admin.announcements.update', $poster), $payload)->assertSessionHasNoErrors();
+    expect($poster->fresh())->status->toBe('published')->body->toBe('');
+});

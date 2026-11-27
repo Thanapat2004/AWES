@@ -25,11 +25,11 @@ class AnnouncementFiles
         $kind = $this->kindOf($extension, $mime);
 
         if ($kind === null) {
-            throw ValidationException::withMessages(['file' => __('ไม่รองรับไฟล์ชนิดนี้ (หรือเนื้อไฟล์ไม่ตรงกับนามสกุล)')]);
+            throw ValidationException::withMessages(['file' => __('ไม่รองรับไฟล์ชนิดนี้ (หรือเนื้อหาไฟล์ไม่ตรงกับนามสกุลไฟล์)')]);
         }
 
         if ($file->getSize() > $config['types'][$kind]['max_kb'] * 1024) {
-            throw ValidationException::withMessages(['file' => __('ไฟล์ใหญ่เกิน :size MB', ['size' => $config['types'][$kind]['max_kb'] / 1024])]);
+            throw ValidationException::withMessages(['file' => __('ไฟล์มีขนาดเกิน :size MB', ['size' => $config['types'][$kind]['max_kb'] / 1024])]);
         }
 
         $existing = $announcement->attachments()->get(['id', 'size']);

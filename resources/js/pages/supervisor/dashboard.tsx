@@ -4,6 +4,7 @@ import { DashboardAnnouncements } from '@/components/announcements/dashboard-ann
 import { windowSummary } from '@/components/evaluation/period-window';
 import { PersonPhoto } from '@/components/person-photo';
 import { ChartCard, StageLegend } from '@/components/supervisor/chart-kit';
+import { StatusDonut } from '@/components/supervisor/status-donut';
 import { DepartmentTable } from '@/components/supervisor/department-table';
 import {
     DepartmentStackChart,
@@ -74,11 +75,11 @@ export default function SupervisorDashboard(props: SupervisorDashboardProps) {
 
             <div className="mb-6 flex flex-col justify-between gap-4 lg:flex-row lg:items-end">
                 <div>
-                    <h1 className="text-2xl font-semibold">
+                    <h1 className="page-title text-2xl font-semibold">
                         {t('ภาพรวมการประเมินผลการปฏิบัติงาน')}
                     </h1>
                     <p className="text-sm text-muted-foreground">
-                        {t('ข้อมูลจริงจากระบบ · นับเฉพาะครูผู้รับการประเมิน {{n}} คน', {
+                        {t('ข้อมูลจากระบบ · นับเฉพาะครูผู้รับการประเมิน {{n}} คน', {
                             n: totals.total,
                         })}
                     </p>
@@ -157,7 +158,7 @@ export default function SupervisorDashboard(props: SupervisorDashboardProps) {
                             </span>
                         }
                         note={t(
-                            'เรียงจากส่งน้อยไปมาก · เส้นประ = เป้าหมาย {{target}}% · กดที่แถบเพื่อดูเฉพาะกลุ่มนั้น',
+                            'เรียงลำดับจากอัตราการส่งน้อยไปมาก · เส้นประ = เป้าหมาย {{target}}% · คลิกที่แถบเพื่อดูเฉพาะกลุ่มนั้น',
                             { target: props.targetPercent },
                         )}
                     >
@@ -173,7 +174,7 @@ export default function SupervisorDashboard(props: SupervisorDashboardProps) {
                         title={t('สถานะรายกลุ่มสาระ (จำนวนคน)')}
                         aside={<StageLegend />}
                         note={t(
-                            'ชี้หรือกด Tab ที่แถบเพื่อดูตัวเลข · ความยาวแถบ = จำนวนครูในกลุ่ม',
+                            'วางเมาส์หรือกดแป้น Tab ที่แถบเพื่อแสดงตัวเลข · ความยาวแถบ = จำนวนครูในกลุ่ม',
                         )}
                     >
                         <DepartmentStackChart
@@ -185,7 +186,16 @@ export default function SupervisorDashboard(props: SupervisorDashboardProps) {
                     </ChartCard>
                 </div>
 
-                <div className="grid gap-6 xl:grid-cols-[1fr_420px]">
+                <div className="grid gap-6 lg:grid-cols-2 2xl:grid-cols-[340px_minmax(0,1fr)_400px]">
+                    <ChartCard
+                        title={t('สัดส่วนสถานะแบบประเมิน')}
+                        note={t(
+                            'ครูผู้รับการประเมินทั้งหมด {{n}} คน · เลือกสถานะหรือคลิกที่ชิ้นวงกลม',
+                            { n: totals.total },
+                        )}
+                    >
+                        <StatusDonut totals={totals} />
+                    </ChartCard>
                     <ChartCard
                         title={t('ระดับผลการประเมิน')}
                         aside={
@@ -212,18 +222,18 @@ export default function SupervisorDashboard(props: SupervisorDashboardProps) {
                     <PendingQueue {...props} />
                 </div>
 
-                <ChartCard
+                <DepartmentTable
                     title={t('สรุปรายกลุ่มสาระ')}
-                    note={t('ตัวเลขละเอียดของกราฟด้านบน · กดที่แถวเพื่อดูเฉพาะกลุ่มนั้น')}
-                >
-                    <DepartmentTable
-                        rows={departments}
-                        totals={totals}
-                        target={props.targetPercent}
-                        filtered={selectedDepartment !== null}
-                        onSelect={(slug) => applyFilters({ department: slug })}
-                    />
-                </ChartCard>
+                    meta={[
+                        t('{{n}} กลุ่มสาระ', { n: departments.length }),
+                        t('รายละเอียดตัวเลขของกราฟด้านบน · คลิกที่แถวเพื่อดูเฉพาะกลุ่มนั้น'),
+                    ]}
+                    rows={departments}
+                    totals={totals}
+                    target={props.targetPercent}
+                    filtered={selectedDepartment !== null}
+                    onSelect={(slug) => applyFilters({ department: slug })}
+                />
             </div>
         </>
     );
@@ -250,7 +260,7 @@ function PendingQueue({
                 <h2 className="text-lg font-semibold">
                     {t('ส่งแล้ว รอการประเมิน')}
                 </h2>
-                <span className="rounded-full bg-amber-200 px-2 py-0.5 text-xs font-semibold text-amber-900">
+                <span className="rounded-full bg-amber-400 px-2 py-0.5 text-xs font-semibold text-amber-950">
                     {t('{{n}} รายการ', { n: pendingTotal })}
                 </span>
             </div>
@@ -316,7 +326,7 @@ function PendingQueue({
                                         : 'border text-muted-foreground',
                                 )}
                             >
-                                {canEvaluate ? t('ประเมิน') : t('ดู')}
+                                {canEvaluate ? t('ประเมิน') : t('ดูรายละเอียด')}
                             </Link>
                         </li>
                     ))}
@@ -350,7 +360,7 @@ function WindowBanner({
             className={cn(
                 'mb-6 flex flex-wrap items-center gap-x-4 gap-y-1 rounded-xl border px-4 py-3 text-sm',
                 summary.tone === 'error'
-                    ? 'border-amber-300 bg-amber-50 text-amber-950'
+                    ? 'border-amber-500 bg-amber-400 text-amber-950'
                     : 'bg-card',
             )}
         >
@@ -365,7 +375,7 @@ function WindowBanner({
             )}
             {w.reviewClosesAt && (
                 <span>
-                    {t('กำหนดประเมินให้เสร็จ {{date}}', {
+                    {t('กำหนดการประเมินแล้วเสร็จภายใน {{date}}', {
                         date: formatThaiDateTime(w.reviewClosesAt),
                     })}
                 </span>

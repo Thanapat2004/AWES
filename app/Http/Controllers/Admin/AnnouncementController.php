@@ -92,6 +92,7 @@ class AnnouncementController extends Controller
     public function update(SaveAnnouncementRequest $request, Announcement $announcement): RedirectResponse
     {
         $data = $request->validated();
+        $data['body'] ??= ''; // picture-only announcement
         $wasPublished = $announcement->status === 'published';
         $isNew = $announcement->title === '';
         $old = $isNew ? null : $announcement->only(array_keys($data));
@@ -115,8 +116,8 @@ class AnnouncementController extends Controller
         );
 
         Inertia::flash('toast', $data['status'] === 'published'
-            ? ['type' => 'success', 'message' => $announcement->published_at->isFuture() ? __('บันทึกแล้ว — ประกาศจะเผยแพร่ตามเวลาที่ตั้งไว้') : __('เผยแพร่ประกาศแล้ว — ครูจะเห็นเป็นหน้าต่างแจ้งเตือนบนแดชบอร์ด')]
-            : ['type' => 'info', 'message' => __('บันทึกเป็นร่างแล้ว (ครูยังไม่เห็น)')]);
+            ? ['type' => 'success', 'message' => $announcement->published_at->isFuture() ? __('บันทึกเรียบร้อยแล้ว — ประกาศจะเผยแพร่ตามเวลาที่กำหนดไว้') : __('เผยแพร่ประกาศเรียบร้อยแล้ว — ประกาศจะแสดงเป็นหน้าต่างแจ้งเตือนบนแดชบอร์ดของครู')]
+            : ['type' => 'info', 'message' => __('บันทึกเป็นฉบับร่างเรียบร้อยแล้ว (ยังไม่แสดงต่อครู)')]);
 
         return to_route('admin.announcements.index');
     }
@@ -126,7 +127,7 @@ class AnnouncementController extends Controller
         $announcement->delete();
         ActivityLogger::log('announcement.deleted', $announcement, "ลบประกาศ {$announcement->title} (กู้คืนได้ภายใน ".config('admin.announcements.trash_days').' วัน)');
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('ย้ายประกาศไปถังขยะแล้ว')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('ย้ายประกาศไปถังขยะเรียบร้อยแล้ว')]);
 
         return back();
     }
@@ -137,14 +138,14 @@ class AnnouncementController extends Controller
         $model->restore();
         ActivityLogger::log('announcement.restored', $model, "กู้คืนประกาศ {$model->title}");
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('กู้คืนประกาศแล้ว')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('กู้คืนประกาศเรียบร้อยแล้ว')]);
 
         return back();
     }
 
     public function storeAttachment(Request $request, Announcement $announcement): JsonResponse
     {
-        $request->validate(['file' => ['required', 'file']], ['file.required' => __('กรุณาเลือกไฟล์'), 'file.uploaded' => __('อัปโหลดไม่สำเร็จ (ไฟล์อาจใหญ่เกินที่เซิร์ฟเวอร์รับได้)')]);
+        $request->validate(['file' => ['required', 'file']], ['file.required' => __('กรุณาเลือกไฟล์'), 'file.uploaded' => __('อัปโหลดไม่สำเร็จ (ไฟล์อาจมีขนาดเกินกว่าที่เซิร์ฟเวอร์รองรับ)')]);
 
         $attachment = $this->files->store($announcement, $request->file('file'));
         ActivityLogger::log('announcement.attachment_added', $announcement, "แนบไฟล์ {$attachment->original_name} ในประกาศ", new: ['attachment_id' => $attachment->id, 'size' => $attachment->size]);

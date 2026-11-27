@@ -29,7 +29,7 @@ export function PageHeader({
                         <ArrowLeft className="size-4" /> {t(back.label)}
                     </Link>
                 )}
-                <h1 className="text-2xl font-semibold">{title}</h1>
+                <h1 className="page-title text-2xl font-semibold">{title}</h1>
                 {description && (
                     <p className="text-sm text-muted-foreground">
                         {description}

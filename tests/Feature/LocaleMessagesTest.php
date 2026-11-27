@@ -39,7 +39,7 @@ test('a flash toast comes out in the chosen language', function (?string $locale
         ->assertSessionHasNoErrors()
         ->assertSessionHas(SessionKey::FLASH_DATA.'.toast.message', $message);
 })->with([
-    'default Thai' => [null, 'เปลี่ยนรหัสผ่านเรียบร้อย'],
+    'default Thai' => [null, 'เปลี่ยนรหัสผ่านเรียบร้อยแล้ว'],
     'English' => ['en', 'Password changed'],
 ]);
 

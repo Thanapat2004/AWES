@@ -59,7 +59,7 @@ class SavePeriodRequest extends FormRequest
             $period = $this->route('period');
 
             if ($period && $period->form_key !== $this->input('form_key') && $period->teacherEvaluations()->exists()) {
-                $validator->errors()->add('form_key', __('รอบนี้มีแบบประเมินแล้ว เปลี่ยนแบบฟอร์มไม่ได้'));
+                $validator->errors()->add('form_key', __('รอบนี้มีแบบประเมินแล้ว ไม่สามารถเปลี่ยนแบบฟอร์มได้'));
             }
         }];
     }
@@ -90,7 +90,7 @@ class SavePeriodRequest extends FormRequest
     {
         return [
             'closes_at.after' => __('เวลาปิดรับต้องอยู่หลังเวลาเปิดกรอก'),
-            'end_date.after_or_equal' => __('วันสิ้นสุดต้องไม่ก่อนวันเริ่ม'),
+            'end_date.after_or_equal' => __('วันสิ้นสุดต้องไม่อยู่ก่อนวันเริ่มต้น'),
         ];
     }
 }

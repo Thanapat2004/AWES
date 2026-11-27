@@ -162,7 +162,7 @@ class EvaluationController extends Controller
 
         ActivityLogger::log('evaluation.submitted', $evaluation, 'ครูส่งแบบประเมิน');
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('ส่งแบบประเมินเรียบร้อย')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('ส่งแบบประเมินเรียบร้อยแล้ว')]);
 
         return to_route('teacher.dashboard');
     }

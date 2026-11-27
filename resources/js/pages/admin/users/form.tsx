@@ -141,7 +141,7 @@ export default function UserForm({ user, options }: Props) {
                     user
                         ? t('ชื่อผู้ใช้ {{username}}', { username: user.username })
                         : t(
-                              'บัญชีใหม่ใช้รหัสผ่านเริ่มต้นของโรงเรียน และต้องเปลี่ยนรหัสเมื่อเข้าสู่ระบบครั้งแรก',
+                              'บัญชีใหม่ใช้รหัสผ่านเริ่มต้นของโรงเรียน และต้องเปลี่ยนรหัสผ่านเมื่อเข้าสู่ระบบครั้งแรก',
                           )
                 }
                 actions={
@@ -178,11 +178,14 @@ export default function UserForm({ user, options }: Props) {
                         </select>
                         {user?.isSelf && (
                             <p className="text-xs text-muted-foreground">
-                                {t('เปลี่ยนบทบาทของบัญชีตัวเองไม่ได้')}
+                                {t('ไม่สามารถเปลี่ยนบทบาทของบัญชีตนเองได้')}
                             </p>
                         )}
                     </Field>
-                    <Field label={t('ชื่อผู้ใช้ (ใช้ login)')} error={e.username}>
+                    <Field
+                        label={t('ชื่อผู้ใช้ (สำหรับเข้าสู่ระบบ)')}
+                        error={e.username}
+                    >
                         <Input
                             value={data.username}
                             onChange={(ev) =>
@@ -256,14 +259,14 @@ export default function UserForm({ user, options }: Props) {
                             />
                         )}
                         {user?.hasTeacher && !needsTeacher && (
-                            <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
+                            <div className="rounded-lg border border-amber-500 bg-amber-400 p-3 text-sm text-amber-950">
                                 <p className="mb-2 flex items-center gap-2 font-semibold">
                                     <TriangleAlert className="size-4" />
                                     {t('บัญชีนี้มีข้อมูลครูอยู่')}
                                 </p>
                                 <CheckField
                                     label={t(
-                                        'เก็บข้อมูลครูไว้ (แนะนำ — แบบประเมินเดิมยังผูกกับข้อมูลนี้)',
+                                        'เก็บข้อมูลครูไว้ (แนะนำ — แบบประเมินเดิมยังเชื่อมโยงกับข้อมูลนี้)',
                                     )}
                                     checked={data.keep_teacher}
                                     onChange={(v) => setData('keep_teacher', v)}
@@ -419,7 +422,7 @@ export default function UserForm({ user, options }: Props) {
                             />
                         </div>
                         {e.confirm_head_transfer && (
-                            <div className="rounded-lg border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900 sm:col-span-2">
+                            <div className="rounded-lg border border-amber-500 bg-amber-400 p-3 text-sm text-amber-950 sm:col-span-2">
                                 <p className="mb-2">
                                     {e.confirm_head_transfer}
                                 </p>
@@ -428,7 +431,7 @@ export default function UserForm({ user, options }: Props) {
                                     size="sm"
                                     onClick={() => submit(undefined, true)}
                                 >
-                                    {t('ยืนยันย้ายหัวหน้ากลุ่มสาระ แล้วบันทึก')}
+                                    {t('ยืนยันการเปลี่ยนหัวหน้ากลุ่มสาระและบันทึก')}
                                 </Button>
                             </div>
                         )}
@@ -437,7 +440,7 @@ export default function UserForm({ user, options }: Props) {
                             label={t('รูปประจำตัว')}
                             error={e.avatar}
                             hint={t(
-                                'JPG / PNG / WebP ไม่เกิน 5 MB · ระบบครอปเป็นสี่เหลี่ยมจัตุรัส 160×160',
+                                'JPG / PNG / WebP ไม่เกิน 5 MB · ระบบจะตัดภาพเป็นสี่เหลี่ยมจัตุรัสขนาด 160×160',
                             )}
                         >
                             <div className="flex items-center gap-3">

@@ -62,7 +62,7 @@ class DatabaseController extends Controller
     {
         $id = $this->db->create($table, (array) $request->input('values', []), $request->boolean('acknowledge'));
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('เพิ่มแถว #:id แล้ว', ['id' => $id])]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('เพิ่มแถว #:id เรียบร้อยแล้ว', ['id' => $id])]);
 
         return to_route('admin.database.table', ['table' => $table, 'column' => 'id', 'op' => 'eq', 'value' => $id]);
     }
@@ -71,7 +71,7 @@ class DatabaseController extends Controller
     {
         $this->db->update($table, $id, (array) $request->input('values', []), $request->boolean('acknowledge'));
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('บันทึกแถว #:id แล้ว', ['id' => $id])]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('บันทึกแถว #:id เรียบร้อยแล้ว', ['id' => $id])]);
 
         return to_route('admin.database.table', $table);
     }
@@ -80,11 +80,11 @@ class DatabaseController extends Controller
     {
         $request->validate(
             ['confirm_id' => ['required', 'in:'.$id]],
-            ['confirm_id.required' => __('พิมพ์ id ของแถวเพื่อยืนยัน'), 'confirm_id.in' => __('id ที่พิมพ์ไม่ตรงกับแถวที่จะลบ')],
+            ['confirm_id.required' => __('กรุณากรอก id ของแถวเพื่อยืนยัน'), 'confirm_id.in' => __('id ที่กรอกไม่ตรงกับแถวที่จะลบ')],
         );
         $this->db->delete($table, $id);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('ลบแถว #:id แล้ว', ['id' => $id])]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('ลบแถว #:id เรียบร้อยแล้ว', ['id' => $id])]);
 
         return back();
     }

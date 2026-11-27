@@ -163,7 +163,7 @@ export default function OrgChart(props: OrgChartProps) {
             <div className="org-print-page min-w-0 space-y-4">
                 <div className="flex flex-wrap items-end justify-between gap-3">
                     <div>
-                        <h1 className="text-2xl font-semibold">
+                        <h1 className="page-title text-2xl font-semibold">
                             {t('โครงสร้างการบริหารงาน ปีการศึกษา {{year}}', {
                                 year: props.year,
                             })}
@@ -251,7 +251,7 @@ export default function OrgChart(props: OrgChartProps) {
                         </span>
                     ))}
                     <span className="inline-flex items-center gap-1.5">
-                        <i className="inline-block w-5 border-t-2 border-dashed border-[#9aa3c7]" />
+                        <i className="inline-block w-5 border-t-2 border-dashed border-[#a99cc7]" />
                         {t('ความร่วมมือ (ไม่ใช่สายบังคับบัญชา)')}
                     </span>
                 </div>

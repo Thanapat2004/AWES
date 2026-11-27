@@ -6,6 +6,15 @@ import { Markdown } from '@/components/announcements/markdown';
 import { formatThaiDateTime } from '@/lib/thai-date';
 import type { AnnouncementDetail } from '@/types/admin';
 
+/** No text, only pictures — those are shown at full size (school request). */
+export function isImageOnly(a: AnnouncementDetail): boolean {
+    return (
+        a.body.trim() === '' &&
+        a.attachments.length > 0 &&
+        a.attachments.every((f) => f.kind === 'image')
+    );
+}
+
 /** The detail page as teachers see it — also used by the admin preview. */
 export function AnnouncementBody({
     announcement: a,
@@ -35,8 +44,11 @@ export function AnnouncementBody({
                     {a.title || t('ยังไม่มีหัวเรื่อง')}
                 </h1>
             </header>
-            <Markdown>{a.body}</Markdown>
-            <AttachmentGallery attachments={a.attachments} />
+            {a.body.trim() !== '' && <Markdown>{a.body}</Markdown>}
+            <AttachmentGallery
+                attachments={a.attachments}
+                full={isImageOnly(a)}
+            />
         </article>
     );
 }

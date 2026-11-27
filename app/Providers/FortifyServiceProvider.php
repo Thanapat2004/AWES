@@ -108,7 +108,7 @@ class FortifyServiceProvider extends ServiceProvider
                 event(new Lockout($request));
 
                 return back()->withErrors([
-                    Fortify::username() => __('พยายามเข้าสู่ระบบหลายครั้งเกินไป กรุณารอ :seconds วินาทีแล้วลองใหม่', ['seconds' => $headers['Retry-After'] ?? 60]),
+                    Fortify::username() => __('มีการพยายามเข้าสู่ระบบหลายครั้งเกินไป กรุณารอ :seconds วินาที แล้วลองใหม่อีกครั้ง', ['seconds' => $headers['Retry-After'] ?? 60]),
                 ])->onlyInput(Fortify::username());
             });
         });

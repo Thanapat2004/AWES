@@ -62,7 +62,7 @@ class UserController extends Controller
     {
         $user = $this->users->save(null, $request->validated(), $request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('สร้างบัญชี :name แล้ว (ใช้รหัสผ่านเริ่มต้น)', ['name' => $user->name])]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('สร้างบัญชี :name เรียบร้อยแล้ว (ใช้รหัสผ่านเริ่มต้น)', ['name' => $user->name])]);
 
         return to_route('admin.users.show', $user);
     }
@@ -142,7 +142,7 @@ class UserController extends Controller
     {
         $this->users->save($user, $request->validated(), $request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('บันทึกข้อมูลผู้ใช้แล้ว')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('บันทึกข้อมูลผู้ใช้เรียบร้อยแล้ว')]);
 
         return to_route('admin.users.show', $user);
     }
@@ -151,7 +151,7 @@ class UserController extends Controller
     {
         $this->users->delete($user, $request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('ลบผู้ใช้แล้ว')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('ลบผู้ใช้เรียบร้อยแล้ว')]);
 
         return to_route('admin.users.index');
     }
@@ -160,7 +160,7 @@ class UserController extends Controller
     {
         $this->users->setActive($user, ! $user->is_active, $request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => $user->is_active ? __('เปิดใช้งานบัญชีแล้ว') : __('ปิดใช้งานบัญชีแล้ว')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => $user->is_active ? __('เปิดใช้งานบัญชีเรียบร้อยแล้ว') : __('ปิดใช้งานบัญชีเรียบร้อยแล้ว')]);
 
         return back();
     }
@@ -169,7 +169,7 @@ class UserController extends Controller
     {
         $this->users->resetPassword($user, $request->user());
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('รีเซ็ตเป็นรหัสผ่านเริ่มต้นแล้ว — ผู้ใช้ต้องเปลี่ยนรหัสเมื่อเข้าสู่ระบบ')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('รีเซ็ตเป็นรหัสผ่านเริ่มต้นเรียบร้อยแล้ว — ผู้ใช้ต้องเปลี่ยนรหัสผ่านเมื่อเข้าสู่ระบบ')]);
 
         return back();
     }
@@ -178,7 +178,7 @@ class UserController extends Controller
     {
         $this->users->unlock($user);
 
-        Inertia::flash('toast', ['type' => 'success', 'message' => __('ล้างการล็อกการเข้าสู่ระบบแล้ว')]);
+        Inertia::flash('toast', ['type' => 'success', 'message' => __('ล้างการล็อกการเข้าสู่ระบบเรียบร้อยแล้ว')]);
 
         return back();
     }
@@ -224,8 +224,8 @@ class UserController extends Controller
         Inertia::flash('toast', [
             'type' => $skipped > 0 ? 'warning' : 'success',
             'message' => $skipped > 0
-                ? __('ดำเนินการแล้ว :done บัญชี · ข้าม :skipped บัญชี (บัญชีของตัวเองหรือผู้ดูแลคนสุดท้าย)', ['done' => $done, 'skipped' => $skipped])
-                : __('ดำเนินการแล้ว :done บัญชี', ['done' => $done]),
+                ? __('ดำเนินการเรียบร้อยแล้ว :done บัญชี · ข้าม :skipped บัญชี (บัญชีของตนเองหรือผู้ดูแลระบบคนสุดท้าย)', ['done' => $done, 'skipped' => $skipped])
+                : __('ดำเนินการเรียบร้อยแล้ว :done บัญชี', ['done' => $done]),
         ]);
 
         return back();

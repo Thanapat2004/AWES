@@ -12,7 +12,9 @@ export function EvaluationHeader() {
         <div className="mb-6 flex flex-col justify-between gap-4 md:flex-row md:items-end">
             <div>
                 <p className="text-sm text-muted-foreground">{form.title}</p>
-                <h1 className="text-2xl font-semibold">{form.subtitle}</h1>
+                <h1 className="page-title text-2xl font-semibold">
+                    {form.subtitle}
+                </h1>
                 <p className="mt-1 text-sm text-muted-foreground">
                     {t(
                         'รอบการประเมิน {{name}} ({{start}} – {{end}}) · ปีการศึกษา {{year}}',

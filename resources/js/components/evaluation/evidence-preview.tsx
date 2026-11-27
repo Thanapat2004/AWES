@@ -13,6 +13,7 @@ import {
     SheetTitle,
 } from '@/components/ui/sheet';
 import type { Evidence } from '@/types/evaluation';
+import EvidenceController from '@/actions/App/Http/Controllers/Teacher/EvidenceController';
 
 const kind = (name: string) =>
     /\.pdf$/i.test(name)
@@ -23,6 +24,7 @@ const kind = (name: string) =>
 
 type Props = {
     files: Evidence[];
+    evaluationId: number;
     /** index of the open file, null = closed */
     index: number | null;
     onIndexChange: (index: number | null) => void;
@@ -32,10 +34,19 @@ type Props = {
  * Evidence viewer beside the form: PDF / image inline (large), others as download.
  * ‹ › (or ← → keys) move between the files of the same item.
  */
-export function EvidencePreview({ files, index, onIndexChange }: Props) {
+export function EvidencePreview({
+    files,
+    evaluationId,
+    index,
+    onIndexChange,
+}: Props) {
     const { t } = useTranslation();
     const file = index !== null ? files[index] : undefined;
-    const url = file ? `/storage/${file.path}` : '';
+    const fileName = file?.path.split('/').pop() ?? '';
+    const url = file
+        ? EvidenceController.show({ evaluation: evaluationId, file: fileName })
+              .url
+        : '';
     const type = file ? kind(file.name) : 'other';
     const hasMany = files.length > 1;
     const go = (step: number) =>
