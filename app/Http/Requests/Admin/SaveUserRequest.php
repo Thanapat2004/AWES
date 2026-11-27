@@ -29,6 +29,12 @@ class SaveUserRequest extends FormRequest
             'must_change_password' => $this->boolean('must_change_password'),
         ]);
 
+        // ตรวจสอบ role_id ก่อน merge teacher data
+        $roleId = $this->integer('role_id');
+        if ($roleId && ! \App\Models\Role::find($roleId)) {
+            $this->merge(['role_id' => null]);
+        }
+
         if (is_array($teacher = $this->input('teacher'))) {
             $teacher['is_department_head'] = filter_var($teacher['is_department_head'] ?? false, FILTER_VALIDATE_BOOL);
 

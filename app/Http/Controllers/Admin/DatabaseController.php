@@ -22,7 +22,7 @@ use ZipArchive;
  */
 class DatabaseController extends Controller
 {
-    public function __construct(private DatabaseBrowser $db) {}
+    public function __construct(private DatabaseBrowser $db, private Request $request) {}
 
     public function index(): Response
     {
@@ -32,6 +32,7 @@ class DatabaseController extends Controller
     public function table(Request $request, string $table): Response
     {
         abort_unless($this->db->can($table, 'read'), 404);
+        abort_unless($request->user()->isAdmin() || $this->db->can($table, 'read'), 403);
         $filters = $this->filters($request);
         $columns = $this->db->columns($table);
         $rows = $this->db->query($table, $filters)->paginate(config('admin.database.per_page'))->withQueryString();
@@ -46,21 +47,24 @@ class DatabaseController extends Controller
 
     public function create(string $table): Response
     {
-        abort_unless($this->db->can($table, 'create'), 403);
+        abort_unless($request->user()->isAdmin() || $this->db->can($table, 'create'), 403);
+        abort_unless($this->db->can($table, 'create'), 404);
 
         return $this->form($table, null);
     }
 
     public function edit(string $table, int $id): Response
     {
-        abort_unless($this->db->can($table, 'update'), 403);
+        abort_unless($request->user()->isAdmin() || $this->db->can($table, 'update'), 403);
+        abort_unless($this->db->can($table, 'update'), 404);
 
         return $this->form($table, $this->db->find($table, $id) ?? abort(404));
     }
 
     public function store(Request $request, string $table): RedirectResponse
     {
-        $id = $this->db->create($table, (array) $request->input('values', []), $request->boolean('acknowledge'));
+        abort_unless($request->user()->isAdmin() || $this->db->can($table, 'create'), 403);
+        abort_unless($this->db->can($table, 'create'), 404);
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('เพิ่มแถว #:id เรียบร้อยแล้ว', ['id' => $id])]);
 
@@ -69,7 +73,8 @@ class DatabaseController extends Controller
 
     public function update(Request $request, string $table, int $id): RedirectResponse
     {
-        $this->db->update($table, $id, (array) $request->input('values', []), $request->boolean('acknowledge'));
+        abort_unless($request->user()->isAdmin() || $this->db->can($table, 'update'), 403);
+        abort_unless($this->db->can($table, 'update'), 404);
 
         Inertia::flash('toast', ['type' => 'success', 'message' => __('บันทึกแถว #:id เรียบร้อยแล้ว', ['id' => $id])]);
 
@@ -78,6 +83,8 @@ class DatabaseController extends Controller
 
     public function destroy(Request $request, string $table, int $id): RedirectResponse
     {
+        abort_unless($request->user()->isAdmin() || $this->db->can($table, 'delete'), 403);
+        abort_unless($this->db->can($table, 'delete'), 404);
         $request->validate(
             ['confirm_id' => ['required', 'in:'.$id]],
             ['confirm_id.required' => __('กรุณากรอก id ของแถวเพื่อยืนยัน'), 'confirm_id.in' => __('id ที่กรอกไม่ตรงกับแถวที่จะลบ')],
@@ -94,6 +101,7 @@ class DatabaseController extends Controller
      */
     public function export(Request $request, string $table): StreamedResponse
     {
+        abort_unless($request->user()->isAdmin() || $this->db->can($table, 'read'), 403);
         abort_unless($this->db->can($table, 'read'), 404);
         $filters = $this->filters($request);
         $columns = collect($this->db->columns($table))->pluck('name')->all();
@@ -117,6 +125,7 @@ class DatabaseController extends Controller
      */
     public function backup(): BinaryFileResponse
     {
+        abort_unless($request->user()->isAdmin(), 403);
         $path = storage_path('app/backup-'.Str::random(12).'.zip');
         $zip = new ZipArchive;
         $zip->open($path, ZipArchive::CREATE | ZipArchive::OVERWRITE);

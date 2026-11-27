@@ -62,9 +62,13 @@ class AnnouncementController extends Controller
 
         $headers = ['Cache-Control' => 'private, max-age=3600', 'X-Content-Type-Options' => 'nosniff'];
 
-        if ($mode === 'download' || ! in_array($attachment->kind, ['image', 'pdf'], true)) {
-            return $disk->download($path, $attachment->original_name, $headers);
+        // ตรวจสอบ MIME type ก่อน download
+        if ($mode === 'download') {
+            $allowedMimes = ['image/*', 'application/pdf', 'application/msword', 'application/vnd.ms-word', 'application/vnd.openxmlformats-officedocument.wordprocessingml.document'];
+            abort_unless(in_array($attachment->mime, $allowedMimes, true), 403, 'ไฟล์นี้ไม่สามารถดาวน์โหลดได้');
         }
+
+        return $disk->download($path, $attachment->original_name, $headers);
 
         return $disk->response($path, $attachment->original_name, [...$headers, 'Content-Type' => $mode === 'thumb' ? 'image/webp' : $attachment->mime]);
     }
