@@ -1,6 +1,13 @@
 import type { RequestPayload } from '@inertiajs/core';
 import { Head, router, usePage } from '@inertiajs/react';
-import { Loader2, Save, Send } from 'lucide-react';
+import {
+    Loader2,
+    Save,
+    Send,
+    ChevronLeft,
+    ChevronRight,
+    Check,
+} from 'lucide-react';
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { toast } from 'sonner';
@@ -16,13 +23,10 @@ import { StepGeneral } from '@/components/evaluation/step-general';
 import { StepPart1 } from '@/components/evaluation/step-part1';
 import { StepPart2 } from '@/components/evaluation/step-part2';
 import { StepSummary } from '@/components/evaluation/step-summary';
-import {
-    SECTIONS,
-    SectionNav,
-    sectionId,
-} from '@/components/evaluation/stepper';
+import { SECTIONS, sectionId } from '@/components/evaluation/stepper';
 import { xsrfToken } from '@/lib/csrf';
 import { resetSection } from '@/lib/evaluation-reset';
+import { cn } from '@/lib/utils';
 import type {
     EvaluationPageProps,
     InstructionKey,
@@ -37,6 +41,7 @@ type Props = EvaluationPageProps & {
 };
 
 const AUTOSAVE_MS = 3000;
+const TOTAL_STEPS = 6;
 
 /** Instruction section shown at the top of each form section (1–6). */
 const SECTION_INSTRUCTIONS: InstructionKey[] = [
@@ -55,30 +60,11 @@ function sectionOf(key: string): number {
     if (key.startsWith('c1.')) return 3;
     if (key.startsWith('c2.')) return 4;
     if (key.startsWith('c3.')) return 5;
-
     return 6;
 }
 
-function scrollToSection(n: number) {
-    document
-        .getElementById(sectionId(n))
-        ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
-/** First field on the page (document order) that has an error. */
-function scrollToFirstError(errors: Record<string, string>) {
-    requestAnimationFrame(() => {
-        const first = Array.from(
-            document.querySelectorAll<HTMLElement>('[data-error-for]'),
-        ).find((el) => el.dataset.errorFor && errors[el.dataset.errorFor]);
-
-        if (first) {
-            first.scrollIntoView({ behavior: 'smooth', block: 'center' });
-        } else {
-            const keys = Object.keys(errors);
-            if (keys.length) scrollToSection(Math.min(...keys.map(sectionOf)));
-        }
-    });
+function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
 /**
@@ -92,7 +78,6 @@ const draftKey = (id: number) => `awes:evaluation-draft:${id}`;
 function readDraft(id: number): LocalDraft | null {
     try {
         const raw = localStorage.getItem(draftKey(id));
-
         return raw ? (JSON.parse(raw) as LocalDraft) : null;
     } catch {
         return null;
@@ -135,7 +120,7 @@ export default function EditEvaluation(props: Props) {
 
     // A local draft newer than the server copy wins (edits made just before the page was closed).
     const [state, setState] = useState<EvaluationState>(props.state);
-    const [active, setActive] = useState(props.step);
+    const [activeStep, setActiveStep] = useState(props.step);
     const [certified, setCertified] = useState(false);
     const [saving, setSaving] = useState(false);
     const [submitting, setSubmitting] = useState(false);
@@ -161,7 +146,6 @@ export default function EditEvaluation(props: Props) {
                 preserveScroll: true,
                 onSuccess: () => {
                     setSavedAt(new Date());
-
                     if (version.current === savingVersion) {
                         clearDraft(id);
                     }
@@ -179,7 +163,6 @@ export default function EditEvaluation(props: Props) {
         if (!dirty.current) {
             return;
         }
-
         const flushingVersion = version.current;
         dirty.current = false;
         void fetch(EvaluationController.update(id).url, {
@@ -207,7 +190,6 @@ export default function EditEvaluation(props: Props) {
                 const next = structuredClone(current);
                 mutate(next);
                 writeDraft(id, next);
-
                 return next;
             });
             version.current += 1;
@@ -220,7 +202,6 @@ export default function EditEvaluation(props: Props) {
     // server copy wins — edits made just before the page was closed or while offline.
     useEffect(() => {
         const draft = readDraft(id);
-
         if (
             draft &&
             draft.at > serverUpdatedAt &&
@@ -232,10 +213,6 @@ export default function EditEvaluation(props: Props) {
         } else if (draft) {
             clearDraft(id);
         }
-
-        if (props.step > 1) {
-            scrollToSection(props.step);
-        }
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, []);
 
@@ -244,16 +221,12 @@ export default function EditEvaluation(props: Props) {
         if (!dirty.current) {
             return;
         }
-
         if (saveRequested.current) {
             saveRequested.current = false;
             save();
-
             return;
         }
-
         const timer = setTimeout(save, AUTOSAVE_MS);
-
         return () => clearTimeout(timer);
     }, [state, save]);
 
@@ -267,34 +240,12 @@ export default function EditEvaluation(props: Props) {
         const removeRouterListener = router.on('before', (event) => {
             if (event.detail.visit.method === 'get') flush();
         });
-
         return () => {
             window.removeEventListener('pagehide', flush);
             document.removeEventListener('visibilitychange', onHidden);
             removeRouterListener();
         };
     }, [flush]);
-
-    // Highlight the section currently on screen in the side nav.
-    useEffect(() => {
-        const observer = new IntersectionObserver(
-            (entries) => {
-                const visible = entries.filter((e) => e.isIntersecting);
-                if (visible.length) {
-                    setActive(
-                        Number(visible[0].target.id.replace('section-', '')),
-                    );
-                }
-            },
-            { rootMargin: '-80px 0px -60% 0px' },
-        );
-        SECTIONS.forEach((_, i) => {
-            const el = document.getElementById(sectionId(i + 1));
-            if (el) observer.observe(el);
-        });
-
-        return () => observer.disconnect();
-    }, []);
 
     const submit = () => {
         dirty.current = false;
@@ -327,6 +278,27 @@ export default function EditEvaluation(props: Props) {
         },
     };
 
+    const goToStep = (step: number) => {
+        const nextStep = Math.min(TOTAL_STEPS, Math.max(1, step));
+        setActiveStep(nextStep);
+        scrollToTop();
+    };
+
+    const goPrev = () => goToStep(activeStep - 1);
+    const goNext = () => {
+        if (activeStep === TOTAL_STEPS) {
+            submit();
+        } else {
+            goToStep(activeStep + 1);
+        }
+    };
+
+    const canGoNext = useMemo(() => {
+        if (activeStep === TOTAL_STEPS) return true;
+        // Check if current step has errors
+        return !errorSections.includes(activeStep);
+    }, [activeStep, errorSections]);
+
     const sections = [
         <StepGeneral key={1} />,
         <StepPart1 key={2} />,
@@ -343,130 +315,286 @@ export default function EditEvaluation(props: Props) {
     return (
         <EvaluationContext.Provider value={context}>
             <Head title={t('แบบประเมินผลการปฏิบัติงาน')} />
-            <div className="pb-24">
-                <EvaluationHeader />
-                <InstructionPanel
-                    sectionKey="overview"
-                    section={props.instructions.overview}
-                />
+            <div className="min-h-screen bg-background pb-32 lg:pb-24">
+                {/* Header */}
+                <header className="bg-surface/95 border-outline sticky top-0 z-30 border-b backdrop-blur-sm">
+                    <div className="mx-auto max-w-[1280px] px-4 py-3 md:px-6">
+                        <EvaluationHeader />
+                    </div>
+                </header>
 
-                {props.evaluation.status === 'returned' &&
-                    props.evaluation.returnedReason && (
-                        <div className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900">
-                            <b>{t('ผู้บังคับบัญชาส่งกลับให้แก้ไข:')}</b>{' '}
-                            {props.evaluation.returnedReason}
-                            <span className="block text-xs">
-                                {t('แก้ไขแล้วกด "ส่งแบบประเมิน" อีกครั้ง')}
-                            </span>
+                {/* Main content */}
+                <main className="mx-auto max-w-[1280px] px-4 py-6 md:px-6">
+                    {/* Progress indicator / Stepper */}
+                    <nav
+                        aria-label={t('ขั้นตอนการกรอกแบบประเมิน')}
+                        className="mb-6 overflow-x-auto lg:overflow-visible"
+                    >
+                        <ol className="flex min-w-max gap-2 lg:grid lg:grid-cols-6">
+                            {SECTIONS.map((label, i) => {
+                                const n = i + 1;
+                                const done = n < 6 && props.progress.steps[n];
+                                const hasError = errorSections.includes(n);
+                                const isActive = n === activeStep;
+                                return (
+                                    <li
+                                        key={n}
+                                        className={cn(
+                                            'relative flex-1 shrink-0',
+                                            n === 6 && 'lg:flex-1',
+                                        )}
+                                    >
+                                        <button
+                                            type="button"
+                                            disabled={
+                                                !done &&
+                                                n > activeStep + 1 &&
+                                                n !== 6
+                                            }
+                                            onClick={() => goToStep(n)}
+                                            aria-current={
+                                                isActive ? 'step' : undefined
+                                            }
+                                            className={cn(
+                                                'group relative flex w-full flex-col items-center gap-1.5 px-2 py-2 text-xs transition-colors',
+                                                isActive
+                                                    ? 'text-primary'
+                                                    : done
+                                                      ? 'text-green-700'
+                                                      : hasError
+                                                        ? 'text-destructive'
+                                                        : 'text-muted-foreground hover:text-foreground',
+                                            )}
+                                        >
+                                            <span
+                                                className={cn(
+                                                    'flex size-8 shrink-0 items-center justify-center rounded-full border-2 font-semibold transition-all',
+                                                    isActive
+                                                        ? 'border-primary bg-primary text-primary-foreground'
+                                                        : done
+                                                          ? 'border-green-600 bg-green-600 text-white'
+                                                          : hasError
+                                                            ? 'border-destructive bg-destructive text-white'
+                                                            : 'border-outline bg-card',
+                                                )}
+                                            >
+                                                {done &&
+                                                !hasError &&
+                                                !isActive ? (
+                                                    <Check className="size-4" />
+                                                ) : (
+                                                    n
+                                                )}
+                                            </span>
+                                            <span className="text-center font-medium whitespace-nowrap">
+                                                {t(label)}
+                                            </span>
+                                            {n === 2 && (
+                                                <span
+                                                    className={cn(
+                                                        'text-[0.65rem]',
+                                                        isActive
+                                                            ? 'opacity-80'
+                                                            : 'text-muted-foreground',
+                                                    )}
+                                                >
+                                                    {t(
+                                                        'ทำแล้ว {{done}}/{{total}}',
+                                                        {
+                                                            done: props.progress
+                                                                .part1Done,
+                                                            total: props
+                                                                .progress
+                                                                .part1Total,
+                                                        },
+                                                    )}
+                                                </span>
+                                            )}
+                                        </button>
+                                        {/* Connecting line */}
+                                        {n < 6 && (
+                                            <div
+                                                className={cn(
+                                                    'absolute top-4 left-full h-1 w-full -translate-y-1/2 lg:top-[1.75rem] lg:left-1/2 lg:h-full lg:w-1',
+                                                    done
+                                                        ? 'bg-green-600'
+                                                        : 'bg-outline',
+                                                )}
+                                            />
+                                        )}
+                                    </li>
+                                );
+                            })}
+                        </ol>
+                    </nav>
+
+                    {/* Error banner */}
+                    {errorSections.length > 0 && (
+                        <div
+                            className="mb-4 rounded-lg border border-destructive/40 bg-error-container px-4 py-3 text-sm text-destructive"
+                            role="alert"
+                        >
+                            {t(
+                                'ยังกรอกข้อมูลไม่ครบ {{n}} รายการ — ขั้นตอนที่มีเครื่องหมายสีแดง',
+                                {
+                                    n: Object.keys(errors).length,
+                                },
+                            )}
                         </div>
                     )}
 
-                {errorSections.length > 0 && (
-                    <div className="mb-4 rounded-lg border border-destructive/40 bg-error-container px-4 py-3 text-sm text-destructive">
-                        {t(
-                            'ยังกรอกข้อมูลไม่ครบ {{n}} รายการ — ดูส่วนที่มีเครื่องหมายสีแดง',
-                            { n: Object.keys(errors).length },
-                        )}
-                    </div>
-                )}
-
-                <div className="grid gap-6 lg:grid-cols-[240px_1fr]">
-                    <div className="min-w-0 lg:sticky lg:top-20 lg:self-start">
-                        <SectionNav
-                            active={active}
-                            onSelect={scrollToSection}
-                            progress={props.progress}
-                            errorSections={errorSections}
-                        />
-                    </div>
-                    <div className="min-w-0 space-y-8">
-                        {sections.map((section, i) => (
+                    {/* Returned notice */}
+                    {props.evaluation.status === 'returned' &&
+                        props.evaluation.returnedReason && (
                             <div
-                                key={i}
-                                id={sectionId(i + 1)}
-                                className="scroll-mt-20"
+                                className="mb-4 rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-900"
+                                role="alert"
                             >
-                                <InstructionPanel
-                                    sectionKey={SECTION_INSTRUCTIONS[i]}
-                                    section={
-                                        props.instructions[
-                                            SECTION_INSTRUCTIONS[i]
-                                        ]
-                                    }
-                                />
-                                {i < 5 && (
-                                    <div className="mb-2 flex justify-end">
-                                        <ClearSectionButton
-                                            sectionName={SECTIONS[i]}
-                                            onConfirm={() => {
-                                                update((d) =>
-                                                    resetSection(
-                                                        d,
-                                                        i + 1,
-                                                        props.defaults,
-                                                    ),
-                                                );
-                                                toast.success(
-                                                    t(
-                                                        'ล้างข้อมูล “{{name}}” แล้ว',
-                                                        {
-                                                            name: t(
-                                                                SECTIONS[i],
-                                                            ),
-                                                        },
-                                                    ),
-                                                );
-                                            }}
-                                        />
-                                    </div>
-                                )}
-                                {section}
+                                <b>{t('ผู้บังคับบัญชาส่งกลับให้แก้ไข:')}</b>{' '}
+                                {props.evaluation.returnedReason}
+                                <span className="block text-xs">
+                                    {t('แก้ไขแล้วกด "ส่งแบบประเมิน" อีกครั้ง')}
+                                </span>
                             </div>
-                        ))}
-                    </div>
-                </div>
-            </div>
-
-            <div className="fixed right-0 bottom-0 left-0 z-40 flex flex-col gap-2 border-t bg-card px-4 py-3 sm:flex-row sm:items-center sm:justify-between lg:left-[300px] lg:px-6">
-                <span className="flex items-center gap-2 text-xs text-muted-foreground">
-                    {saving ? (
-                        <>
-                            <Loader2 className="size-3.5 animate-spin" />{' '}
-                            {t('กำลังบันทึก…')}
-                        </>
-                    ) : savedAt ? (
-                        t(
-                            'บันทึกร่างอัตโนมัติ · ล่าสุด {{time}} น. — ยังไม่ส่งก็กลับมาทำต่อได้',
-                            { time: timeFormat.format(savedAt) },
-                        )
-                    ) : (
-                        t('ยังไม่ได้บันทึก')
-                    )}
-                </span>
-                <div className="flex gap-2">
-                    <button
-                        type="button"
-                        disabled={saving}
-                        onClick={save}
-                        className="inline-flex items-center gap-1 rounded-lg border border-primary px-4 py-2 text-sm text-primary"
-                    >
-                        <Save className="size-4" /> {t('บันทึกร่าง')}
-                    </button>
-                    <button
-                        type="button"
-                        disabled={submitting}
-                        onClick={submit}
-                        className="inline-flex items-center gap-1 rounded-lg bg-primary px-4 py-2 text-sm text-primary-foreground disabled:opacity-60"
-                    >
-                        {submitting ? (
-                            <Loader2 className="size-4 animate-spin" />
-                        ) : (
-                            <Send className="size-4" />
                         )}
-                        {t('ส่งแบบประเมิน')}
-                    </button>
+
+                    {/* Form step content */}
+                    <div className="space-y-6">
+                        {/* Instruction panel for current step */}
+                        <InstructionPanel
+                            sectionKey={SECTION_INSTRUCTIONS[activeStep - 1]}
+                            section={
+                                props.instructions[
+                                    SECTION_INSTRUCTIONS[activeStep - 1]
+                                ]
+                            }
+                        />
+
+                        {/* Current step content */}
+                        <div
+                            id={sectionId(activeStep)}
+                            className="animate-fade-in scroll-mt-20"
+                        >
+                            {sections[activeStep - 1]}
+                        </div>
+
+                        {/* Clear section button for steps 1-5 */}
+                        {activeStep < 6 && (
+                            <div className="flex justify-end">
+                                <ClearSectionButton
+                                    sectionName={SECTIONS[activeStep - 1]}
+                                    onConfirm={() => {
+                                        update((d) =>
+                                            resetSection(
+                                                d,
+                                                activeStep,
+                                                props.defaults,
+                                            ),
+                                        );
+                                        toast.success(
+                                            t('ล้างข้อมูล “{{name}}” แล้ว', {
+                                                name: t(
+                                                    SECTIONS[activeStep - 1],
+                                                ),
+                                            }),
+                                        );
+                                    }}
+                                />
+                            </div>
+                        )}
+                    </div>
+                </main>
+
+                {/* Sticky bottom action bar */}
+                <div className="fixed right-0 bottom-0 left-0 z-40 border-t bg-card/95 px-4 py-3 backdrop-blur-sm sm:px-6 lg:right-0 lg:left-0 lg:mx-auto lg:max-w-[1280px]">
+                    <div className="mx-auto flex max-w-[1280px] flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                        <div className="flex items-center gap-2 text-xs text-muted-foreground">
+                            {saving ? (
+                                <>
+                                    <Loader2 className="size-3.5 animate-spin" />{' '}
+                                    {t('กำลังบันทึก…')}
+                                </>
+                            ) : savedAt ? (
+                                t(
+                                    'บันทึกร่างอัตโนมัติ · ล่าสุด {{time}} น. — ยังไม่ส่งก็กลับมาทำต่อได้',
+                                    {
+                                        time: timeFormat.format(savedAt),
+                                    },
+                                )
+                            ) : (
+                                t('ยังไม่ได้บันทึก')
+                            )}
+                        </div>
+                        <div className="flex gap-2">
+                            {activeStep > 1 && (
+                                <button
+                                    type="button"
+                                    disabled={saving || submitting}
+                                    onClick={goPrev}
+                                    className="border-outline inline-flex items-center gap-1.5 rounded-lg border px-4 py-2 text-sm font-medium hover:bg-accent disabled:opacity-50"
+                                >
+                                    <ChevronLeft className="size-4" />
+                                    {t('ย้อนกลับ')}
+                                </button>
+                            )}
+                            <button
+                                type="button"
+                                disabled={saving || submitting}
+                                onClick={save}
+                                className="inline-flex items-center gap-1.5 rounded-lg border border-primary px-4 py-2 text-sm font-medium text-primary hover:bg-primary/5 disabled:opacity-50"
+                            >
+                                <Save className="size-4" />
+                                {t('บันทึกร่าง')}
+                            </button>
+                            <button
+                                type="button"
+                                disabled={
+                                    submitting ||
+                                    (activeStep < TOTAL_STEPS && !canGoNext)
+                                }
+                                onClick={goNext}
+                                className="inline-flex items-center gap-1.5 rounded-lg bg-primary px-4 py-2 text-sm font-medium text-primary-foreground disabled:cursor-not-allowed disabled:opacity-50"
+                            >
+                                {activeStep === TOTAL_STEPS ? (
+                                    <>
+                                        {submitting ? (
+                                            <Loader2 className="size-4 animate-spin" />
+                                        ) : (
+                                            <Send className="size-4" />
+                                        )}
+                                        {t('ส่งแบบประเมิน')}
+                                    </>
+                                ) : (
+                                    <>
+                                        {t('ถัดไป')}
+                                        <ChevronRight className="size-4" />
+                                    </>
+                                )}
+                            </button>
+                        </div>
+                    </div>
                 </div>
             </div>
         </EvaluationContext.Provider>
     );
+}
+
+function scrollToFirstError(errors: Record<string, string>) {
+    requestAnimationFrame(() => {
+        const first = Array.from(
+            document.querySelectorAll<HTMLElement>('[data-error-for]'),
+        ).find((el) => el.dataset.errorFor && errors[el.dataset.errorFor]);
+
+        if (first) {
+            first.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        } else {
+            const keys = Object.keys(errors);
+            if (keys.length) {
+                const targetSection = Math.min(...keys.map(sectionOf));
+                // Navigate to the section with errors by updating the URL
+                window.location.hash = sectionId(targetSection);
+                scrollToTop();
+            }
+        }
+    });
 }

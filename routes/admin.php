@@ -7,6 +7,7 @@ use App\Http\Controllers\Admin\DatabaseController;
 use App\Http\Controllers\Admin\ImpersonateController;
 use App\Http\Controllers\Admin\LogController;
 use App\Http\Controllers\Admin\PeriodController;
+use App\Http\Controllers\Admin\SarTemplateController;
 use App\Http\Controllers\Admin\UserController;
 use App\Http\Controllers\Admin\UserImportController;
 use App\Services\Admin\DatabaseBrowser;
@@ -59,6 +60,13 @@ Route::middleware(['auth', 'verified', 'role:admin', 'can:admin'])->prefix('admi
         Route::put('messages/{message}', [ContactMessageController::class, 'update'])->name('messages.update');
         Route::delete('messages/{message}', [ContactMessageController::class, 'destroy'])->name('messages.destroy');
 
+        // เทมเพลต SAR Infographic
+        Route::post('sar-templates', [SarTemplateController::class, 'store'])->name('sar-templates.store');
+        Route::put('sar-templates/{sarForm}', [SarTemplateController::class, 'update'])->name('sar-templates.update');
+        Route::post('sar-templates/{sarForm}/toggle', [SarTemplateController::class, 'toggle'])->name('sar-templates.toggle');
+        Route::post('sar-templates/{sarForm}/default', [SarTemplateController::class, 'setDefault'])->name('sar-templates.default');
+        Route::delete('sar-templates/{sarForm}', [SarTemplateController::class, 'destroy'])->name('sar-templates.destroy');
+
         // ฐานข้อมูล — every write needs a fresh password confirmation
         Route::middleware('password.confirm')->prefix('database/{table}/rows')->name('database.rows.')->whereIn('table', array_keys(DatabaseBrowser::tables()))->group(function () {
             Route::post('/', [DatabaseController::class, 'store'])->name('store');
@@ -73,6 +81,7 @@ Route::middleware(['auth', 'verified', 'role:admin', 'can:admin'])->prefix('admi
     Route::get('messages', [ContactMessageController::class, 'index'])->name('messages.index');
     Route::get('messages/{message}', [ContactMessageController::class, 'show'])->name('messages.show');
     Route::get('announcements/{announcement}/edit', [AnnouncementController::class, 'edit'])->name('announcements.edit');
+    Route::get('sar-templates', [SarTemplateController::class, 'index'])->name('sar-templates.index');
 
     Route::get('logs/activity', [LogController::class, 'activity'])->name('logs.activity');
     Route::get('logs/activity/export', [LogController::class, 'activityExport'])->name('logs.activity.export');

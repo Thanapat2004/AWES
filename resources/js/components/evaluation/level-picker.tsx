@@ -22,7 +22,7 @@ type Props = {
     editable?: boolean;
 };
 
-/** Segmented radio 1..max. */
+/** Segmented radio 1..max with tooltip support. */
 export function LevelPicker({
     value,
     onChange,
@@ -55,10 +55,10 @@ export function LevelPicker({
                         disabled={readOnly}
                         onClick={() => onChange(value === level ? null : level)}
                         className={cn(
-                            'flex size-9 items-center justify-center rounded-lg border text-sm font-semibold transition-colors disabled:cursor-default',
+                            'flex size-10 items-center justify-center rounded-lg border-2 text-sm font-semibold transition-all disabled:cursor-default',
                             value === level
-                                ? 'border-primary bg-primary text-primary-foreground'
-                                : 'bg-card hover:border-primary/60',
+                                ? 'border-primary bg-primary text-primary-foreground shadow-sm'
+                                : 'border-outline bg-card hover:border-primary/60 hover:bg-primary/5',
                         )}
                     >
                         {level}
@@ -68,7 +68,9 @@ export function LevelPicker({
                 return labels?.[level] ? (
                     <Tooltip key={level}>
                         <TooltipTrigger asChild>{button}</TooltipTrigger>
-                        <TooltipContent>{labels[level]}</TooltipContent>
+                        <TooltipContent side="top" align="center">
+                            <p className="text-xs">{labels[level]}</p>
+                        </TooltipContent>
                     </Tooltip>
                 ) : (
                     <span key={level}>{button}</span>
@@ -111,7 +113,7 @@ export function SupervisorLevel({
                 className={cn(
                     compact ? '' : 'text-center',
                     differs &&
-                        'rounded-lg bg-amber-400 p-1 ring-2 ring-amber-500',
+                        'rounded-lg bg-amber-50 p-1 ring-2 ring-amber-300',
                 )}
             >
                 {!compact && (
@@ -129,7 +131,7 @@ export function SupervisorLevel({
                     onChange={onChange}
                 />
                 {differs && (
-                    <p className="mt-1 flex items-center justify-center gap-1 text-[0.7rem] font-medium text-amber-950">
+                    <p className="mt-1 flex items-center justify-center gap-1 text-[0.7rem] font-medium text-amber-800">
                         <TriangleAlert className="size-3" />{' '}
                         {t('ต่างจากการประเมินตนเอง ({{self}})', { self })}
                     </p>
@@ -145,7 +147,7 @@ export function SupervisorLevel({
                     {t('ผู้บังคับบัญชา')}
                 </p>
             )}
-            <p className="flex h-9 min-w-9 items-center justify-center font-semibold text-muted-foreground">
+            <p className="flex h-10 min-w-10 items-center justify-center font-semibold text-muted-foreground">
                 {value ?? '—'}
             </p>
         </div>

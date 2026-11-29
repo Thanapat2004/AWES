@@ -4,6 +4,7 @@ use App\Http\Controllers\AnnouncementController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\EvaluationExportController;
+use App\Http\Controllers\GoogleLoginController;
 use App\Http\Controllers\LocaleController;
 use App\Http\Controllers\ManualController;
 use App\Http\Controllers\Settings\SecurityController;
@@ -18,10 +19,23 @@ use App\Http\Controllers\Teacher\DepartmentController;
 use App\Http\Controllers\Teacher\EvaluationController;
 use App\Http\Controllers\Teacher\EvidenceController;
 use App\Http\Controllers\Teacher\GuideController;
+use App\Http\Controllers\Teacher\SarController;
 use Illuminate\Support\Facades\Route;
 
 // No public landing page: guests go to login, signed-in users to their overview.
 Route::get('/', fn () => auth()->check() ? to_route('dashboard') : to_route('login'))->name('home');
+
+// Google OAuth routes (guests can use it)
+Route::middleware('guest')->group(function () {
+    Route::get('oauth/google', [GoogleLoginController::class, 'redirectToProvider'])->name('oauth.google');
+    Route::get('oauth/google/callback', [GoogleLoginController::class, 'handleProviderCallback'])->name('oauth.google.callback');
+    Route::get('oauth/google/unauthorized', [GoogleLoginController::class, 'unauthorized'])->name('oauth.google.unauthorized');
+    Route::get('oauth/google/not-registered', [GoogleLoginController::class, 'notRegistered'])->name('oauth.google.not-registered');
+});
+
+// ป้องกันการเข้าถึงหน้าลืมรหัสผ่าน / รีเซ็ตรหัสผ่านโดยบังเอิญ
+Route::any('forgot-password', fn () => to_route('login'));
+Route::any('reset-password/{any?}', fn () => to_route('login'))->where('any', '.*');
 
 // Screen language (th / en / zh) — guests too, so the sign-in page can switch.
 Route::post('locale', LocaleController::class)->middleware('throttle:30,1')->name('locale.update');
@@ -90,8 +104,12 @@ Route::middleware(['auth', 'verified'])->group(function () {
         Route::post('evaluations/{evaluation}/evidence', [EvidenceController::class, 'store'])->name('evaluations.evidence.store');
         Route::delete('evaluations/{evaluation}/evidence', [EvidenceController::class, 'destroy'])->name('evaluations.evidence.destroy');
 
-        // Placeholder until the SAR screen is built.
-        Route::inertia('sar', 'teacher/coming-soon', ['title' => 'ส่ง SAR'])->name('sar.index');
+        // รายงานผลการปฏิบัติงาน (SAR Infographic — พิมพ์ออกเป็น Infographic ได้ทันที)
+        Route::get('sar', [SarController::class, 'index'])->name('sar.index');
+        Route::put('sar', [SarController::class, 'update'])->name('sar.update');
+        Route::post('sar/photos', [SarController::class, 'uploadPhoto'])->name('sar.photos.store');
+        Route::put('sar-drafts/{sarForm}', [SarController::class, 'storeDraft'])->name('sar.drafts.store');
+        Route::delete('sar-drafts/{sarForm}', [SarController::class, 'destroyDraft'])->name('sar.drafts.destroy');
     });
 });
 

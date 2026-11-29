@@ -11,6 +11,7 @@ import {
     Inbox,
     KeyRound,
     LayoutDashboard,
+    LayoutTemplate,
     LogOut,
     MessageSquareText,
     Megaphone,
@@ -55,7 +56,7 @@ const TEACHER_NAV: SidebarItem[] = [
     { title: 'แบบประเมินของฉัน', href: evaluationsIndex(), icon: ClipboardList },
     { title: 'กลุ่มสาระ', href: myDepartment(), icon: Network },
     { title: 'ปฏิทิน', href: teacherCalendar(), icon: CalendarDays },
-    { title: 'ส่ง SAR', href: sarIndex(), icon: FileCheck2 },
+    { title: 'รายงาน SAR', href: sarIndex(), icon: FileCheck2 },
 ];
 
 const SUPERVISOR_NAV: SidebarItem[] = [
@@ -73,6 +74,11 @@ const ADMIN_NAV: SidebarItem[] = [
     { title: 'ผู้ใช้งาน', href: adminUsers(), icon: Users },
     { title: 'รอบการประเมิน', href: adminPeriods(), icon: CalendarRange },
     { title: 'จัดการประกาศ', href: adminAnnouncements(), icon: Megaphone },
+    {
+        title: 'เทมเพลต SAR',
+        href: '/admin/sar-templates',
+        icon: LayoutTemplate,
+    },
     { title: 'ข้อความจากผู้ใช้', href: adminMessages(), icon: Inbox },
 ];
 

@@ -1,4 +1,4 @@
-import { Loader2, Paperclip, X } from 'lucide-react';
+import { Loader2, Paperclip, X, Eye, Download } from 'lucide-react';
 import { useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useEvaluation } from '@/components/evaluation/evaluation-context';
@@ -23,7 +23,6 @@ const isImage = (name: string) => /\.(jpe?g|png)$/i.test(name);
 
 const evidenceUrl = (evaluationId: number, path: string) => {
     const file = path.split('/').pop() ?? '';
-
     return EvidenceController.show({ evaluation: evaluationId, file }).url;
 };
 
@@ -125,13 +124,21 @@ export function EvidenceField({
         }).catch(() => undefined);
     };
 
+    const download = (file: Evidence) => {
+        const url = evidenceUrl(evaluation.id, file.path);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = file.name;
+        a.click();
+    };
+
     return (
         <div data-error-for={name} className="space-y-2">
             <div className="flex flex-wrap items-center gap-2">
                 {files.map((file, index) => (
                     <span
                         key={file.path}
-                        className="inline-flex max-w-full items-center gap-1 rounded-lg border bg-muted p-1 pr-2 text-xs"
+                        className="inline-flex max-w-full items-center gap-1.5 rounded-lg border bg-muted p-1.5 pr-2 text-xs"
                     >
                         {/* the whole chip (thumbnail + name) opens the viewer */}
                         <button
@@ -148,7 +155,7 @@ export function EvidenceField({
                                         : null
                                 }
                                 size={readOnly ? 44 : 32}
-                                className="mr-2"
+                                className="mr-1"
                             />
                             <span className="min-w-0">
                                 <span className="block max-w-[14rem] truncate font-medium text-primary underline-offset-2 hover:underline">
@@ -174,7 +181,8 @@ export function EvidenceField({
                     </span>
                 ))}
                 {required && files.length === 0 && (
-                    <span className="rounded bg-error-container px-2 py-1 text-xs font-semibold text-destructive">
+                    <span className="inline-flex items-center gap-1 rounded bg-error-container px-2 py-1 text-xs font-semibold text-destructive">
+                        <Paperclip className="size-3" />
                         {t('ต้องแนบ')}
                     </span>
                 )}

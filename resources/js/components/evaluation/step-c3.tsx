@@ -1,11 +1,11 @@
 import { useTranslation } from 'react-i18next';
 import { useEvaluation } from '@/components/evaluation/evaluation-context';
 import { Card } from '@/components/evaluation/fields';
+import { LevelLegend } from '@/components/evaluation/step-part1';
 import {
     LevelPicker,
     SupervisorLevel,
 } from '@/components/evaluation/level-picker';
-import { LevelLegend } from '@/components/evaluation/step-part1';
 import { levelLabels } from '@/lib/level-hints';
 import { component3Raw, component3Score, fmt } from '@/lib/evaluation-scoring';
 

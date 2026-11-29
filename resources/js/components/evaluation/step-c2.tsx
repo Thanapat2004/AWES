@@ -1,3 +1,5 @@
+import { Check, ChevronDown, ChevronRight } from 'lucide-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { AssignedRolesCard } from '@/components/evaluation/assigned-roles';
 import { useEvaluation } from '@/components/evaluation/evaluation-context';
@@ -40,14 +42,13 @@ export function StepC2() {
                     { title: form.c2.title },
                 )}
             >
-                <div className="grid gap-4 md:grid-cols-2">
-                    <div className="rounded-lg border p-4">
-                        <h3 className="mb-3 font-semibold">
-                            {t('ก) การมาทำงาน – ลา – มาสาย')}{' '}
-                            <span className="text-sm font-normal text-muted-foreground">
-                                {t('(08.00 – 16.30 น.)')}
-                            </span>
-                        </h3>
+                <div className="space-y-4">
+                    {/* ก) การมาทำงาน – ลา – มาสาย */}
+                    <CollapsibleCard
+                        title={t('ก) การมาทำงาน – ลา – มาสาย')}
+                        subtitle={t('(08.00 – 16.30 น.)')}
+                        defaultOpen
+                    >
                         <div className="grid grid-cols-3 gap-3">
                             <div className="text-sm">
                                 <p className="mb-1 font-medium text-secondary-foreground">
@@ -93,12 +94,13 @@ export function StepC2() {
                                 }
                             />
                         </div>
-                    </div>
+                    </CollapsibleCard>
 
-                    <div className="rounded-lg border p-4">
-                        <h3 className="mb-3 font-semibold">
-                            {t('ข) ครูเวรประจำวัน (จ–ศ)')}
-                        </h3>
+                    {/* ข) ครูเวรประจำวัน */}
+                    <CollapsibleCard
+                        title={t('ข) ครูเวรประจำวัน (จ–ศ)')}
+                        defaultOpen
+                    >
                         <p className="mb-1 text-sm font-medium text-secondary-foreground">
                             {t('จุดเวร')}
                         </p>
@@ -166,7 +168,7 @@ export function StepC2() {
                                     done: duty.done_times ?? 0,
                                     assigned: duty.assigned_times,
                                 })}{' '}
-                                <b>{dutyPercent}%</b>
+                                <b className="text-primary">{dutyPercent}%</b>
                             </p>
                         )}
                         <div className="mt-3">
@@ -185,12 +187,87 @@ export function StepC2() {
                                 }
                             />
                         </div>
-                    </div>
+                    </CollapsibleCard>
                 </div>
             </Card>
 
             <AssignedRolesCard />
 
+            {/* ค) การปฏิบัติหน้าที่ที่ได้รับมอบหมาย */}
+            <Card title={t('ค) การปฏิบัติหน้าที่ที่ได้รับมอบหมาย')}>
+                <div className="mb-3 flex flex-wrap gap-3 text-xs">
+                    <span className="rounded-full bg-green-100 px-3 py-1 font-semibold text-green-700">
+                        ✓ {t('หัวหน้างาน 2 งานขึ้นไป (2 งาน)')}
+                    </span>
+                    <span className="rounded-full bg-muted px-3 py-1 text-muted-foreground">
+                        ☐ {t('รองหัวหน้างาน 2 งานขึ้นไป (1 งาน)')}
+                    </span>
+                </div>
+                <div className="overflow-x-auto">
+                    <table className="w-full text-sm">
+                        <thead className="bg-muted text-xs text-secondary-foreground">
+                            <tr>
+                                <th className="p-2 text-left">
+                                    {t('งาน (จาก sub_tasks)')}
+                                </th>
+                                <th className="p-2 text-left">{t('ตำแหน่ง')}</th>
+                                <th className="p-2 text-left">
+                                    {t('คำสั่งแต่งตั้ง')}
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody className="divide-y divide-border">
+                            {c2.assigned_roles.map((role, i) => (
+                                <tr key={i}>
+                                    <td className="p-2">{role.title}</td>
+                                    <td className="p-2">
+                                        <span
+                                            className={cn(
+                                                'rounded px-2 py-0.5 text-xs font-medium',
+                                                role.role === 'head'
+                                                    ? 'bg-primary/10 text-primary'
+                                                    : 'bg-muted text-muted-foreground',
+                                            )}
+                                        >
+                                            {role.role === 'head'
+                                                ? t('หัวหน้างาน')
+                                                : t('รองหัวหน้างาน')}
+                                        </span>
+                                    </td>
+                                    <td className="p-2">
+                                        {role.evidence.length > 0 ? (
+                                            <span className="text-primary">
+                                                {role.evidence[0].name}
+                                            </span>
+                                        ) : (
+                                            <span className="text-error rounded bg-error-container px-2 py-0.5 text-xs">
+                                                {t('ต้องแนบ')}
+                                            </span>
+                                        )}
+                                    </td>
+                                </tr>
+                            ))}
+                        </tbody>
+                    </table>
+                </div>
+                <div className="mt-3">
+                    <EvidenceField
+                        name="c2.assigned_roles.evidence"
+                        files={[]}
+                        onChange={() => {}}
+                    />
+                </div>
+                {!readOnly && (
+                    <AddButton
+                        label={t('เพิ่มงาน')}
+                        onClick={() => {
+                            // This would need backend support
+                        }}
+                    />
+                )}
+            </Card>
+
+            {/* ง) พัฒนาคุณประโยชน์ให้กับองค์กร */}
             <Card title={t('ง) พัฒนาคุณประโยชน์ให้กับองค์กร')}>
                 {c2.contributions.length === 0 && (
                     <p className="text-sm text-muted-foreground">
@@ -274,6 +351,7 @@ export function StepC2() {
                 )}
             </Card>
 
+            {/* ระดับการประเมินตนเอง */}
             <Card>
                 <div className="grid gap-4 md:grid-cols-[1fr_2fr] md:items-end">
                     <Field label={t('ร้อยละงานที่ได้รับมอบหมายแล้วเสร็จ')}>
@@ -349,3 +427,45 @@ export function StepC2() {
         </div>
     );
 }
+
+function CollapsibleCard({
+    title,
+    subtitle,
+    children,
+    defaultOpen = false,
+}: {
+    title: string;
+    subtitle?: string;
+    children: React.ReactNode;
+    defaultOpen?: boolean;
+}) {
+    const [open, setOpen] = useState(defaultOpen);
+    return (
+        <details open={open} className="group rounded-lg border bg-card">
+            <summary
+                onClick={(e) => {
+                    e.preventDefault();
+                    setOpen(!open);
+                }}
+                className="flex cursor-pointer list-none items-center justify-between gap-4 p-4"
+            >
+                <div>
+                    <h3 className="font-semibold">{title}</h3>
+                    {subtitle && (
+                        <p className="text-sm text-muted-foreground">
+                            {subtitle}
+                        </p>
+                    )}
+                </div>
+                {open ? (
+                    <ChevronDown className="size-5 text-muted-foreground" />
+                ) : (
+                    <ChevronRight className="size-5 text-muted-foreground" />
+                )}
+            </summary>
+            <div className="animate-slide-down px-4 pb-4">{children}</div>
+        </details>
+    );
+}
+
+import { cn } from '@/lib/utils';

@@ -22,7 +22,9 @@ export function ScoreSummary() {
 
     const rows = [
         {
-            name: 'องค์ประกอบที่ 1 ประสิทธิภาพและประสิทธิผลการปฏิบัติงานตามมาตรฐานตำแหน่ง',
+            name: t(
+                'องค์ประกอบที่ 1 ประสิทธิภาพและประสิทธิผลการปฏิบัติงานตามมาตรฐานตำแหน่ง',
+            ),
             detail: t('ตอนที่ 1 {{p1}}/60 · ตอนที่ 2 {{p2}}/20', {
                 p1: part1Score(state),
                 p2: fmt(part2Score(state, form)),
@@ -32,13 +34,15 @@ export function ScoreSummary() {
             supervisor: component1Score(state, form, 'supervisor'),
         },
         {
-            name: 'องค์ประกอบที่ 2 การมีส่วนร่วมในการพัฒนาการศึกษา',
+            name: t('องค์ประกอบที่ 2 การมีส่วนร่วมในการพัฒนาการศึกษา'),
             full: 10,
             self: component2Score(state),
             supervisor: component2Score(state, 'supervisor'),
         },
         {
-            name: 'องค์ประกอบที่ 3 การปฏิบัติตนในการรักษาวินัย คุณธรรม จริยธรรม และจรรยาบรรณวิชาชีพ',
+            name: t(
+                'องค์ประกอบที่ 3 การปฏิบัติตนในการรักษาวินัย คุณธรรม จริยธรรม และจรรยาบรรณวิชาชีพ',
+            ),
             full: 10,
             self: component3Score(state),
             supervisor: component3Score(state, 'supervisor'),
@@ -54,24 +58,28 @@ export function ScoreSummary() {
                             <th className="p-3 text-left">
                                 {t('องค์ประกอบการประเมิน')}
                             </th>
-                            <th className="p-3">{t('คะแนนเต็ม')}</th>
-                            <th className="p-3">{t('ประเมินตนเอง')}</th>
-                            <th className="p-3">{t('ผู้บังคับบัญชา')}</th>
+                            <th className="p-3 text-center">{t('คะแนนเต็ม')}</th>
+                            <th className="p-3 text-center">
+                                {t('ประเมินตนเอง')}
+                            </th>
+                            <th className="p-3 text-center">
+                                {t('ผู้บังคับบัญชา')}
+                            </th>
                         </tr>
                     </thead>
                     <tbody className="divide-y">
                         {rows.map((row) => (
                             <tr key={row.name}>
                                 <td className="p-3">
-                                    {t(row.name)}
+                                    {row.name}
                                     {row.detail && (
-                                        <p className="text-xs text-muted-foreground">
+                                        <p className="mt-1 text-xs text-muted-foreground">
                                             {row.detail}
                                         </p>
                                     )}
                                 </td>
                                 <td className="p-3 text-center">{row.full}</td>
-                                <td className="p-3 text-center font-semibold">
+                                <td className="p-3 text-center text-lg font-semibold">
                                     {fmt(row.self)}
                                 </td>
                                 <td className="p-3 text-center">
@@ -84,7 +92,7 @@ export function ScoreSummary() {
                         <tr className="bg-accent font-bold">
                             <td className="p-3">{t('คะแนนรวม')}</td>
                             <td className="p-3 text-center">100</td>
-                            <td className="p-3 text-center text-lg text-primary">
+                            <td className="p-3 text-center text-xl text-primary">
                                 {fmt(total)}
                             </td>
                             <td className="p-3 text-center">
@@ -94,15 +102,19 @@ export function ScoreSummary() {
                     </tfoot>
                 </table>
             </div>
-            <p className="mt-3 text-sm">
-                {t('ระดับผลประเมิน (ตนเอง):')}{' '}
-                <b className="text-primary">{t(resultLevel(total))}</b>{' '}
-                <span className="text-xs text-muted-foreground">
-                    {t(
-                        '(ดีเด่น ≥90 · ดีมาก 80–89.99 · ดี 70–79.99 · พอใช้ 60–69.99 · ปรับปรุง ≤59.99)',
-                    )}
-                </span>
-            </p>
+            <div className="mt-4 rounded-lg border border-primary/20 bg-primary/5 p-4">
+                <p className="text-sm">
+                    {t('ระดับผลประเมิน (ตนเอง):')}{' '}
+                    <span className="text-lg font-bold text-primary">
+                        {t(resultLevel(total))}
+                    </span>
+                    <span className="ml-2 text-xs text-muted-foreground">
+                        {t(
+                            '(ดีเด่น ≥90 · ดีมาก 80–89.99 · ดี 70–79.99 · พอใช้ 60–69.99 · ปรับปรุง ≤59.99)',
+                        )}
+                    </span>
+                </p>
+            </div>
         </Card>
     );
 }

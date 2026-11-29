@@ -1,3 +1,5 @@
+import { ChevronDown, ChevronRight } from 'lucide-react';
+import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { useEvaluation } from '@/components/evaluation/evaluation-context';
 import { EvidenceField } from '@/components/evaluation/evidence-field';
@@ -44,39 +46,102 @@ export function StepPart1() {
             {form.part1.map((domain) => {
                 const start = offset;
                 offset += domain.indicators.length;
-                const score = state.c1.part1
-                    .slice(start, start + domain.indicators.length)
-                    .reduce((sum, answer) => sum + (answer.self ?? 0), 0);
+                const answers = state.c1.part1.slice(
+                    start,
+                    start + domain.indicators.length,
+                );
+                const score = answers.reduce(
+                    (sum, answer) => sum + (answer.self ?? 0),
+                    0,
+                );
+                const maxScore = domain.indicators.length * 4;
+                const completed = answers.filter((a) => a.self !== null).length;
 
                 return (
-                    <section
+                    <DomainSection
                         key={domain.title}
-                        className="rounded-xl border bg-card"
-                    >
-                        <div className="flex items-center justify-between gap-4 p-5">
-                            <h3 className="font-semibold">{domain.title}</h3>
-                            <span className="shrink-0 text-sm text-muted-foreground">
-                                {t('คะแนนด้านนี้')}{' '}
-                                <b className="text-primary">
-                                    {score} / {domain.indicators.length * 4}
-                                </b>
-                            </span>
-                        </div>
-                        <div className="space-y-3 px-5 pb-5">
-                            {domain.indicators.map((indicator, ii) => (
-                                <IndicatorCard
-                                    key={indicator.code}
-                                    index={start + ii}
-                                    code={indicator.code}
-                                    title={indicator.title}
-                                    description={indicator.description}
-                                />
-                            ))}
-                        </div>
-                    </section>
+                        domain={domain}
+                        start={start}
+                        answers={answers}
+                        score={score}
+                        maxScore={maxScore}
+                        completed={completed}
+                    />
                 );
             })}
         </div>
+    );
+}
+
+function DomainSection({
+    domain,
+    start,
+    answers,
+    score,
+    maxScore,
+    completed,
+}: {
+    domain: {
+        title: string;
+        indicators: Array<{ code: string; title: string; description: string }>;
+    };
+    start: number;
+    answers: Array<{
+        self: number | null;
+        supervisor: number | null;
+        evidence: any[];
+        note: string | null;
+    }>;
+    score: number;
+    maxScore: number;
+    completed: number;
+}) {
+    const { t } = useTranslation();
+    const { state, update, form, readOnly, compactCriteria } = useEvaluation();
+    const [open, setOpen] = useState(completed > 0 || score > 0);
+
+    return (
+        <section className="rounded-xl border bg-card">
+            <details open={open} className="group">
+                <summary
+                    onClick={(e) => {
+                        e.preventDefault();
+                        setOpen(!open);
+                    }}
+                    className="flex cursor-pointer list-none items-center justify-between gap-4 p-5"
+                >
+                    <h3 className="flex-1 font-semibold">{domain.title}</h3>
+                    <div className="flex shrink-0 items-center gap-4">
+                        <span className="text-sm text-muted-foreground">
+                            {t('คะแนนด้านนี้')}{' '}
+                            <b className="text-primary">
+                                {score} / {maxScore}
+                            </b>
+                        </span>
+                        <span className="text-xs text-muted-foreground">
+                            {completed}/{domain.indicators.length}
+                        </span>
+                        {open ? (
+                            <ChevronDown className="size-5 text-muted-foreground" />
+                        ) : (
+                            <ChevronRight className="size-5 text-muted-foreground" />
+                        )}
+                    </div>
+                </summary>
+                <div className="animate-slide-down space-y-3 px-5 pb-5">
+                    {domain.indicators.map((indicator, ii) => (
+                        <IndicatorCard
+                            key={indicator.code}
+                            index={start + ii}
+                            code={indicator.code}
+                            title={indicator.title}
+                            description={indicator.description}
+                            answer={answers[ii]}
+                        />
+                    ))}
+                </div>
+            </details>
+        </section>
     );
 }
 
@@ -85,15 +150,21 @@ function IndicatorCard({
     code,
     title,
     description,
+    answer,
 }: {
     index: number;
     code: string;
     title: string;
     description: string;
+    answer: {
+        self: number | null;
+        supervisor: number | null;
+        evidence: any[];
+        note: string | null;
+    };
 }) {
     const { t } = useTranslation();
     const { state, update, form, readOnly, compactCriteria } = useEvaluation();
-    const answer = state.c1.part1[index];
 
     return (
         <div className="rounded-lg border p-4">

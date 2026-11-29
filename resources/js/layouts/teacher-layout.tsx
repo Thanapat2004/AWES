@@ -4,11 +4,11 @@ import type { CSSProperties, ReactNode } from 'react';
 import { useEffect, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { LocaleSync } from '@/components/language-switcher';
+import { SystemFooter } from '@/components/system-footer';
 import { TeacherSidebar } from '@/components/teacher/teacher-sidebar';
 import { TeacherTopbar } from '@/components/teacher/teacher-topbar';
 import { useCurrentUrl } from '@/hooks/use-current-url';
 import { leave as leaveImpersonation } from '@/routes/admin/impersonate';
-import { displayYear } from '@/i18n';
 import { manual } from '@/routes';
 import { edit as passwordEdit } from '@/routes/teacher/password';
 import {
@@ -122,7 +122,7 @@ export default function TeacherLayout({ children }: { children: ReactNode }) {
                     )}
                     {children}
                 </section>
-                <SchoolFooter />
+                <SystemFooter />
                 {showNotice && (
                     <div
                         role="status"
@@ -151,16 +151,5 @@ export default function TeacherLayout({ children }: { children: ReactNode }) {
                 )}
             </main>
         </div>
-    );
-}
-
-/** Small school line at the bottom of every signed-in page (the sign-in pages have their own). */
-function SchoolFooter() {
-    const { school } = usePage().props;
-
-    return (
-        <footer className="border-t px-4 py-4 text-center text-xs text-muted-foreground lg:px-6 print:hidden">
-            © {displayYear()} {school.name} {school.address}
-        </footer>
     );
 }
